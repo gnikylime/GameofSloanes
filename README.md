@@ -16,10 +16,10 @@ $$\Phi \in \text{argmin}\lbrace \mu(\Psi) \text{ } : \text{ }  \Psi \text{ } n \
 For a review of results about complex Grassmannian frames, see the paper [JKM19].<br></p>
 
 <h3>Submissions</h3>
-<p>If you have a collection of $n$ vectors in $C^d$ which has a better coherence (to at least the eighth decimal point) than what is listed above, we welcome you to submit it.  We will accept sporadic packings for $d$ and $n$ not listed above if there is evidence that the packing is truly optimal. <br>
+<p>If you have a collection of $n$ vectors in $C^d$ which has a better coherence (to at least the eighth decimal point) than the current record, we welcome you to submit it.  We will accept sporadic packings for $d$ and $n$ not listed above if there is evidence that the packing is truly optimal. <br>
 Submissions must be in the following format. A .txt file consisting of a newline-separated list of the $2 d n$ entries of the (unit-norm) vectors, starting with the real parts of the components of the first vector, then the real parts of the components of the second vector, and so on before working through the imaginary parts of each vector.<br>
 The filenames must be of the form `dxn_init.txt`, where `d` is the dimension, `n` is the number of vectors and `init` is a label of three to five letters (A–Z or a–z) for the Creator column. For example, `5x85_BGMPV.txt` lists `BGMPV` as the creator.<br>
-Please make a branch of the repository and put the new packings in the SubmittedPackings directory.  Then do a pull request.  If you would like to send additional information, write to our Gmail account asongofvectorsandangles.</p>
+See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researchers and AI assistants</a>. Open a pull request adding only new files in <code>SubmittedPackings/</code>.  If you would like to send additional information, write to our Gmail account asongofvectorsandangles.</p>
 
 <h3>Open Problems</h3>
 <p>
@@ -52,7 +52,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
               <li> orth: The maximal known set of vectors in $`C^d`$ which saturate the orthoplex bound.  When $`d`$ is a prime power, this collection is a maximal set of mutually unbiased bases consisting of $`d^2 + d`$ vectors.  See, e.g., [KlRo04] and the reference therein.</li>
               <li> Lev: A set of vectors which saturate the (second) Levenstein bound.</li>
               <li> B-C: A set of vectors which saturate the Bukh-Cox bound.</li>
-              <li> AUTO: Removing a vector from the best known packing for $d$ and $n+1$ results in a better coherence than any of the submitted packings for $d$ and $n$.</li>
+              <li> AUTO (historically in Creator, now in Notes): Removing a vector from the best known packing for $d$ and $n+1$ results in a better coherence than any of the submitted packings for $d$ and $n$.</li>
               <li> njas: Grassmannian frames in $C^2$ are equivalent to optimal spherical codes in $S^2$.  The configurations labeled with njas are best known spherical codes in $S^2$ downloaded from <a href="#Sloane1">[Sloane1]</a>.</li>
               <li> dgm, ejk, and JJ: Dustin G. Mixon, Emily J. King, and John Jasper, respectively.</li>
               <li> hlc: Henry Cohn.</li>

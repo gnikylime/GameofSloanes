@@ -1,0 +1,34 @@
+name: Evaluate submitted packings
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+    paths: ['SubmittedPackings/**']
+concurrency:
+  group: evaluate-packing-${{ github.event.number }}
+  cancel-in-progress: true
+permissions: {}
+jobs:
+  evaluate:
+    if: github.repository == 'gnikylime/GameofSloanes' && github.event.pull_request.changed_files <= 10
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Trusted main only. Never check out, import or execute PR code or artifacts.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Evaluate numeric blobs and propose reviewed changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python engine/submission.py

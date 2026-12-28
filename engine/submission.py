@@ -1,0 +1,122 @@
+"""Process a coordinate-only PR using trusted base code. Never check out the fork."""
+import base64
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from intake import LIMIT, unpack
+from packings import evaluate, read
+from update_board import check, update, REPO
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def gh(*args):
+    return subprocess.check_output(["gh", *args], text=True).strip()
+
+
+def api(route):
+    return json.loads(gh("api", f"repos/{REPO}/{route}"))
+
+
+def metadata(body):
+    result = {}
+    for field in ("Claim", "Paper", "GitHub"):
+        matches = re.findall(rf"^{field}:[ \t]*([^\r\n]*)", body or "", re.M | re.I)
+        if len(matches) > 1:
+            raise ValueError(f"Duplicate {field} field")
+        result[field.lower()] = matches[0].strip() if matches else ""
+    result["claim"] = result["claim"] or "ordinary"
+    return result
+
+
+def prepare(root, pr, files, get_blob):
+    if len(files) != pr["changed_files"] or not 1 <= len(files) <= 10:
+        raise ValueError("Submit 1–10 new text files per request.")
+    options = metadata(pr["body"])
+    if len(files) > 1 and options["claim"] != "ordinary":
+        raise ValueError("Submit each optimality claim separately.")
+    report = ["|Packing|Old|Candidate|Result|", "|---|---:|---:|---|"]
+    wins = []
+    with tempfile.TemporaryDirectory() as tmp:
+        inputs = {}
+        for item in files:
+            path = Path(item["filename"])
+            if (item["status"] != "added" or path.parent != Path("SubmittedPackings")
+                    or not re.fullmatch("[0-9a-f]{40}", item["sha"])
+                    or item["additions"] > 100001):
+                raise ValueError("Only new packing files in SubmittedPackings are allowed.")
+            blob = get_blob(item["sha"])
+            if blob["size"] > LIMIT or blob["encoding"] != "base64":
+                raise ValueError("Invalid or oversized file.")
+            coordinates = base64.b64decode(blob["content"]).decode("utf-8-sig")
+            source = unpack(dict(file=path.name, coordinates=coordinates, **options), tmp)
+            x, _creator, _err = read(source)
+            size = x.shape
+            if size in inputs:
+                raise ValueError("Submit one packing per size.")
+            inputs[size] = (x, source)
+        # Larger submissions can improve the baseline for smaller ones.
+        for size in sorted(inputs, reverse=True):
+            x, source = inputs[size]
+            scores = check(root)
+            for key, _, value, status in evaluate(x, scores):
+                old = f"{scores[key]:.14g}" if key in scores else "—"
+                report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
+            wins.extend(update(root, source, options["claim"], options["paper"], options["github"]))
+    report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before merging.")
+    if not wins:
+        report.append("No automatic update. Unlisted sizes need maintainer review.")
+    check(root)
+    return wins, "\n".join(report)
+
+
+def main():
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    num = int(event["number"])
+    pr = event["pull_request"]
+    head = pr["head"]["sha"]
+    if pr["base"]["repo"]["full_name"] != REPO or pr["base"]["ref"] != "main":
+        raise RuntimeError("Unexpected target")
+    files = api(f"pulls/{num}/files?per_page=100")
+    if not any(f["filename"].startswith("SubmittedPackings/") for f in files):
+        return
+    if api(f"pulls/{num}")["head"]["sha"] != head:
+        raise RuntimeError("Submission changed. Use the latest run.")
+    try:
+        wins, report = prepare(ROOT, pr, files, lambda sha: api(f"git/blobs/{sha}"))
+    except ValueError as exc:
+        # Never interpolate contributor text into shell commands or comments.
+        message = re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
+        gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message)
+        raise
+    Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report)
+    if not wins:
+        gh("pr", "comment", str(num), "--repo", REPO, "--body", report)
+        return
+    current = api(f"pulls/{num}")
+    if current["state"] != "open" or current["head"]["sha"] != head or current["body"] != pr["body"]:
+        raise RuntimeError("Submission changed during review.")
+    branch = f"packing/submission-{num}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+    title = f"Update packing records from #{num}"
+    def git(*args):
+        return subprocess.check_output(["git", *args], text=True).strip()
+    if api("commits/main")["sha"] != git("rev-parse", "HEAD"):
+        raise RuntimeError("Leaderboard changed. Rerun against current main.")
+    git("switch", "-c", branch)
+    git("add", "-A", "--", "README.md", "CurrentBestPackings", "packing-history.jsonl")
+    git("diff", "--cached", "--check")
+    git("-c", "user.name=github-actions[bot]", "-c",
+        "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", title)
+    git("push", "origin", "HEAD:refs/heads/" + branch)
+    url = gh("pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head", branch,
+             "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n{report}")
+    gh("pr", "comment", str(num), "--repo", REPO, "--body",
+       f"Review the generated draft {url}. Do not merge this input PR.\n\n{report}")
+
+
+if __name__ == "__main__":
+    main()

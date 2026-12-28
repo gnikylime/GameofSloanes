@@ -54,3 +54,31 @@ After verifying claims, use the same command with --pr in place of --preview to 
 The loopback server is for local testing. Before public deployment, use a production WSGI server with intake.application(intake.ROOT, private_directory), HTTPS, rate limits, request timeouts, restricted storage and disk quotas. Keep GitHub credentials off this server. Reload workers after board updates because scores are audited and loaded at startup. Current intake limits are 2 MB encoded JSON, n at most 512 and dn at most 50,000. Larger or unlisted sizes need manual review.
 
 The Packing checks workflow runs read-only on pushes and pull requests involving main or dev/packing-engine. It tests the board, updater and submission endpoints. It does not publish entries.
+
+## GitHub-only operation
+
+The GitHub workflow is independent of the optional Python web server. GitHub Pages serves a static checker. Submissions go through public pull requests. No server credentials or personal tokens are needed.
+
+### Activation after review
+
+1. Review the branch and merge into main when ready. The submission workflow uses trusted main and listens only for input PRs affecting SubmittedPackings/. In Settings → Actions → General, allow GitHub Actions to create pull requests if permitted. Do not grant write tokens to fork workflows. The submission workflow declares only the permissions it needs.
+2. In Settings → Pages select GitHub Actions as source. In Settings → Secrets and variables → Actions → Variables set PACKING_PAGES to true. Run Publish Game of Sloanes on main once. Later pushes to main rebuild the site. The repository variable prevents deployment until explicitly enabled.
+3. First test with a renamed incumbent and expect a no-improvement comment. Test a winner in a disposable copy before relying on unattended draft creation. The repository guard in submissions.yml must match the copy for such a test.
+
+### Review procedure
+
+The input PR supplies data only. Never merge it. The trusted workflow reads file blobs through the GitHub API, validates numeric content and recomputes scores. No head checkout or fork scripts run in the privileged workflow. The read-only regression workflow runs separately. A winning input produces a draft targeting main and a comment on the original. GitHub may prompt you to approve checks on the generated draft.
+
+Verify the source head, latest description, attribution, proposed changes, current baseline, links and any mathematical evidence. Review all AUTO rows and the history log. If the submission or baseline changes, close superseded drafts, update the input branch against main and rerun. Merge only the final generated change. Close the original with a link to the merged draft. Unlisted sizes and very close comparisons need manual attention. The older CLI --pr command still targets dev/packing-engine for development trials.
+
+### Local site and regression checks
+
+Run from the root using a fresh output directory, Python 3.12, NumPy 2.3.5 and Node 20 or later.
+
+    python engine/test_packings.py .
+    python -m unittest discover -s engine
+    python engine/build_site.py _site
+    node engine/test_site.cjs _site
+    python -m http.server 8000 --bind 127.0.0.1 --directory _site
+
+Open http://127.0.0.1:8000/ to inspect the static output. Do not commit the generated directory.
