@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit a packing · Game of Sloanes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#182e36;font:16px/1.55 system-ui}
+main{max-width:820px;margin:auto;padding:34px 20px 64px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b6c5bf;padding-bottom:18px}
+b{font:600 21px Georgia}a{color:#10635d}h1{font:normal clamp(36px,6vw,56px) Georgia;margin:38px 0 6px;letter-spacing:-1px}
+h2{font:normal 26px Georgia;margin:0 0 16px}p{margin:0 0 18px}section{background:white;border:1px solid #cdd8d2;padding:clamp(16px,4vw,30px);border-radius:14px;margin:24px 0}
+small,summary{color:#43605d}summary{cursor:pointer}details{margin:16px 0}details p{margin:8px 0}
+label{display:block;font-weight:600;margin-bottom:15px}input,select,button{font:inherit;border:1px solid #a2b9b3;border-radius:7px;padding:11px}
+input,select{width:100%;margin-top:6px;background:white;color:inherit}input[type=file]{background:#eff8f3;border:dashed 1px #568479;padding:20px}
+button,::file-selector-button{cursor:pointer;background:#115c55;color:white;border:none;border-radius:7px;padding:12px 18px;font-weight:600}
+::file-selector-button{margin-right:12px}button:hover{background:#083e39}button:disabled{opacity:.6;cursor:wait}
+table{border-collapse:collapse;width:100%;font:14px/1.5 monospace;white-space:nowrap}th,td{text-align:left;border-bottom:1px solid #dae3dd;padding:10px 12px 10px 0}
+#message{font-weight:600;overflow-wrap:anywhere}#message.error{color:#9b341e}code{background:#f0f2ee;padding:2px}
+</style>
+<main>
+<header><b>Game of Sloanes</b><a href="https://github.com/gnikylime/GameofSloanes">Leaderboard ↗</a></header>
+<h1>Submit a packing</h1>
+<p>Compare your complex unit vectors with the records loaded by this server. An improvement must lower coherence by at least 10⁻⁸.</p>
+<section>
+<h2>1. Check your vectors</h2>
+<label>Coordinates (.txt)<input id="file" type="file" accept=".txt"></label>
+<p>Name the file <code>dxn_init.txt</code>, for example <code>5x85_BGMPV.txt</code>. Use three to five letters for the creator.</p>
+<details><summary>How to order the 2dn entries</summary><p>Enter one real number per line. Write the d real components of vector 1, then vector 2, through vector n. Repeat in the same order for imaginary components, including zeros. Each vector must have norm 1 within 10⁻⁸.</p></details>
+<button id="check">Check coherence</button>
+</section>
+<p role="status" id="message"></p>
+<section id="results" hidden><h2>2. Comparison</h2><div style="overflow:auto"><table>
+<thead><tr><th>Size</th><th>Your score</th><th>Record</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+<small>Scores are displayed to 12 decimal places. AUTO marks an improvement obtained by deleting a vector.</small></section>
+<section id="metadata" hidden>
+<h2>3. Credit and supporting work</h2>
+<form>
+<label>Optimality at the submitted size<select id="claim"><option value="ordinary">No claim</option><option value="conjectural">△ Conjecturally optimal</option><option value="proven">○ Provably optimal</option></select></label>
+<label>Paper (required for either claim)<input type="url" id="paper" placeholder="https://arxiv.org/abs/… or https://doi.org/…"></label>
+<label>GitHub repository (optional)<input type="url" id="github" placeholder="https://github.com/owner/repository"></label>
+<p>Sending saves your coordinates and links for maintainer review. Accepted entries will be published with your creator label. Optimality claims do not transfer to derived packings.</p>
+<button id="submit">Send for review</button></form></section>
+<small>Checking sends your file to this server for calculation. Only “Send for review” adds it to the review folder.</small>
+</main>
+<script>
+const el=id=>document.getElementById(id), file=el('file'), msg=el('message');
+let candidate;
+function status(text,error=false){msg.textContent=text;msg.className=error?'error':''}
+function reset(){candidate=null;el('results').hidden=el('metadata').hidden=true;status('');document.querySelector('form').reset();el('paper').required=false}
+file.onchange=reset;
+el('claim').onchange=()=>el('paper').required=el('claim').value!=='ordinary';
+async function request(send){
+  file.disabled=el('check').disabled=el('submit').disabled=true;
+  try{
+    if(!send){
+      reset();
+      const f=file.files[0];
+      if(!f)throw Error('Choose a text file first.');
+      if(f.size>2000000)throw Error('Choose a file under 2 MB.');
+      candidate={file:f.name,coordinates:await f.text()};
+    }
+    status(send?'Sending…':'Checking…');
+    const response=await fetch(send?'/submit':'/check',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...candidate,claim:el('claim').value,paper:el('paper').value.trim(),github:el('github').value.trim()})});
+    const result=await response.json();
+    if(!response.ok)throw Error(result.error);
+    if(send){
+      el('metadata').hidden=true;
+      status('Saved for review. Receipt '+result.ticket+'.');
+    }else{
+      const body=document.querySelector('tbody');body.replaceChildren();
+      const label={submitted:'Improved',AUTO:'AUTO',stop:'No improvement','missing record':'Manual review'};
+      for(const row of result.rows){
+        const tr=body.insertRow();
+        for(const value of [row.size,row.candidate.toFixed(12),row.current?.toFixed(12)??'—',label[row.status]])tr.insertCell().textContent=value;
+      }
+      el('results').hidden=false;
+      const first=result.rows[0].status;
+      el('metadata').hidden=first!=='submitted';
+      status(first==='submitted'?'Your packing improves the record. Add details below.':first==='stop'?'The submitted size did not beat the record by 10⁻⁸.':'This size needs manual review.');
+    }
+  }catch(e){status(e.message,true)}
+  finally{file.disabled=el('check').disabled=el('submit').disabled=false;msg.scrollIntoView({block:'nearest'})}
+}
+el('check').onclick=()=>request(false);
+document.querySelector('form').onsubmit=e=>{e.preventDefault();request(true)};
+</script>
+</html>

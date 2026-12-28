@@ -36,3 +36,21 @@ Additional options apply to both preview and publication.
 After reviewing the preview, replacing `--preview review` with `--pr` requests a fresh clone of dev/packing-engine, recomputation, a push to a new packing branch and a draft pull request targeting dev/packing-engine. This requires Git with a configured author and HTTPS push access plus an authenticated GitHub CLI. A losing submission creates no branch. The command checks for a changed base before pushing. Recheck against any later base changes before merging. If draft creation fails after the push, use the printed branch name to recover. No automatic merge is performed.
 
 Run this command only in a trusted maintainer environment. Public upload handling, resource limits, automated triggering and independent verification of mathematical claims are outside this CLI.
+
+## Contributor interface and review queue
+
+Start a local demo from the repository root with Python 3.12 and NumPy 2.3.5.
+
+    python engine/intake.py --spool ../private-packing-queue
+
+Open http://127.0.0.1:8080/ and select a text file. Checking transmits coordinates for calculation without creating a ticket. A winning contributor may add supporting links and send the packing for review. No GitHub account is needed. The server validates the submission again and stores a private JSON file named after the receipt. This does not open a PR.
+
+On a trusted maintainer machine, substitute the actual receipt filename and a new preview directory.
+
+    python engine/intake.py --review ../private-packing-queue/RECEIPT.json --preview review
+
+After verifying claims, use the same command with --pr in place of --preview to recompute against the remote development branch and open a draft. Keep the queue outside any published directory. Archive processed tickets privately.
+
+The loopback server is for local testing. Before public deployment, use a production WSGI server with intake.application(intake.ROOT, private_directory), HTTPS, rate limits, request timeouts, restricted storage and disk quotas. Keep GitHub credentials off this server. Reload workers after board updates because scores are audited and loaded at startup. Current intake limits are 2 MB encoded JSON, n at most 512 and dn at most 50,000. Larger or unlisted sizes need manual review.
+
+The Packing checks workflow runs read-only on pushes and pull requests involving main or dev/packing-engine. It tests the board, updater and submission endpoints. It does not publish entries.
