@@ -14,3 +14,25 @@ After each win, try deleting either endpoint of a maximizing pair. Any other del
 
 ## Snapshot e43ad02ab7830cb7d0352d9e415c99f7f2014077
 296/296 published coherences match. All 296 deletion minima agree with exhaustive search. 14 packings improve by at least 1e-8 on deletion, including zero of the 61 AUTO files. No existing smaller record is beaten. Six legacy files have been normalized and the 5x85_BGMPV.txt link corrected in the accompanying repository update. Lower bounds, paper claims, the submission website and publication workflow are outside this numerical check.
+
+## Prepare a leaderboard change
+
+Run from the repository root with Python and NumPy. Start with a new preview directory.
+
+    python engine/update_board.py /path/to/3x8_ABCDE.txt --preview review
+    python engine/test_update_board.py
+    python engine/test_packings.py .
+
+The preview copies the board, README and any existing history. It evaluates one file against the local checkout. Discard the preview if any step fails. A successful update replaces only winning records, keeps existing lower bounds and adds one JSON line per win to packing-history.jsonl. Each line records the original one-based indices, source and parent, old and new scores, creator and supporting links. A missing size needs separate review. A comparison within 1e-14 of the improvement threshold stops for precision review.
+
+Additional options apply to both preview and publication.
+
+- `--github https://github.com/OWNER/REPOSITORY` links the code.
+- `--paper https://arxiv.org/abs/YYMM.NNNNN` or an HTTPS doi.org link adds a paper link to Notes and the Papers section.
+- `--claim conjectural` or `--claim proven` requires a paper. The default is ordinary. Check the paper and claim manually. Link validation only checks format. Derived rows cite the source without inheriting optimality.
+
+### Maintainer publication
+
+After reviewing the preview, replacing `--preview review` with `--pr` requests a fresh clone of dev/packing-engine, recomputation, a push to a new packing branch and a draft pull request targeting dev/packing-engine. This requires Git with a configured author and HTTPS push access plus an authenticated GitHub CLI. A losing submission creates no branch. The command checks for a changed base before pushing. Recheck against any later base changes before merging. If draft creation fails after the push, use the printed branch name to recover. No automatic merge is performed.
+
+Run this command only in a trusted maintainer environment. Public upload handling, resource limits, automated triggering and independent verification of mathematical claims are outside this CLI.
