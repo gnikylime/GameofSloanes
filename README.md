@@ -18,7 +18,7 @@ For a review of results about complex Grassmannian frames, see the paper [JKM19]
 <h3>Submissions</h3>
 <p>If you have a collection of $n$ vectors in $C^d$ which has a better coherence (to at least the eighth decimal point) than what is listed above, we welcome you to submit it.  We will accept sporadic packings for $d$ and $n$ not listed above if there is evidence that the packing is truly optimal. <br>
 Submissions must be in the following format. A .txt file consisting of a newline-separated list of the $2 d n$ entries of the (unit-norm) vectors, starting with the real parts of the components of the first vector, then the real parts of the components of the second vector, and so on before working through the imaginary parts of each vector.<br>
-The filenames must be of the form `dxn_init.txt`, where `d` is the dimension, `n` is the number of vectors and `init` is a three- or four-character (i.e., only alphabet characters) string to list in the Creator column.<br>
+The filenames must be of the form `dxn_init.txt`, where `d` is the dimension, `n` is the number of vectors and `init` is a label of three to five letters (A–Z or a–z) for the Creator column. For example, `5x85_BGMPV.txt` lists `BGMPV` as the creator.<br>
 Please make a branch of the repository and put the new packings in the SubmittedPackings directory.  Then do a pull request.  If you would like to send additional information, write to our Gmail account asongofvectorsandangles.</p>
 
 <h3>Open Problems</h3>
@@ -46,7 +46,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
           <li> The Grassmannian frames for $d = n$ are orthonormal bases and for $d+1 = n$ are regular simplices, hence we do not list them.</li>
           <li> <b>Best Coherence</b> gives the best coherence of the packings which have been submitted for that $d$ and $n$. A new packing is considered better if it beats the previous packing in at least the eighth decimal place.</li>
           <li> <b>Lower Bound</b> gives the maximum of whichever of the Bukh-Cox, Welch-Rankin, orthoplex, and/or Levenstein bounds are valid and largest for that $d$ and $n$.</li>
-          <li> <b>Creator</b> gives a 3&ndash;4 character string indicating the creator of the packing.
+          <li> <b>Creator</b> identifies the creator of the packing. New submissions use three to five letters.
             <ul>
               <li> etf: A known equiangular tight frame.  See, e.g., [FM16] and the references therein.</li>
               <li> orth: The maximal known set of vectors in $`C^d`$ which saturate the orthoplex bound.  When $`d`$ is a prime power, this collection is a maximal set of mutually unbiased bases consisting of $`d^2 + d`$ vectors.  See, e.g., [KlRo04] and the reference therein.</li>
@@ -275,7 +275,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>48</td><td>0.54097140</td><td>0.50578054</td><td>hlc</td><td><a href="CurrentBestPackings/5x48_hlc.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>49</td><td>0.54164128</td><td>0.50751922</td><td>oai</td><td><a href="CurrentBestPackings/5x49_oai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>50</td><td>0.55173030</td><td>0.50917508</td><td>hlc</td><td><a href="CurrentBestPackings/5x50_hlc.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>85</td><td>0.57735027</td><td>0.54006172</td><td>BGMP</td><td><a href="CurrentBestPackings/5x85_BGMP.txt">File</a></td><td>&#9651;[BGM+22]</td></tr>
+<tr><td>5</td><td>85</td><td>0.57735027</td><td>0.54006172</td><td>BGMPV</td><td><a href="CurrentBestPackings/5x85_BGMPV.txt">File</a></td><td>&#9651;[BGM+22]</td></tr>
 <tr><td>6</td><td>8</td><td>0.22400924</td><td>0.22400924</td><td>B-C</td><td><a href="CurrentBestPackings/6x8_B-C.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>9</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/6x9_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>10</td><td>0.27220315</td><td>0.27216553</td><td>hlc</td><td><a href="CurrentBestPackings/6x10_hlc.txt">File</a></td><td></td></tr>

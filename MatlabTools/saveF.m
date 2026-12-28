@@ -5,7 +5,7 @@
 %
 % INPUTS:
 % F = matrix with unit-norm columns
-% init = string of three-four characters, labeling the sbumission
+% init = string of three to five letters identifying the creator
 %
 % For more information, see https://www.math.colostate.edu/~king/GameofSloanes.html
 % and the paper "Game of Sloanes: Best known packings in complex projective space"
