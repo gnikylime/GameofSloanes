@@ -1,4 +1,4 @@
-"""Prepare one packing submission in a disposable checkout or a fresh preview."""
+"""Preview one packing submission against a fresh copy of the board."""
 import argparse
 import csv
 import datetime
@@ -7,16 +7,12 @@ import json
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import tempfile
-import uuid
 
 import numpy as np
 from packings import audit, evaluate, read, STEP
 
 REPO = "gnikylime/GameofSloanes"
-URL = f"https://github.com/{REPO}.git"
-BASE = "dev/packing-engine"
 SYMBOL = {"ordinary": "", "conjectural": "&#9651;", "proposed": "&#9671;", "proven": "&#9675;"}
 PAPERS = "<h3>Papers</h3>"
 
@@ -113,58 +109,27 @@ def update(root, source, claim="ordinary", paper="", code="", *, publication=Non
     return changes
 
 
-def command(root, *args):
-    return subprocess.check_output(args, cwd=root, text=True).strip()
-
-
-def publish(root, changes, summary):
-    branch = "packing/" + uuid.uuid4().hex[:12]
-    title = f"Update {len(changes)} packing record(s) from {changes[0]['file']}"
-    def git(*args):
-        return command(root, "git", *args)
-    git("switch", "-c", branch)
-    git("add", "-A", "--", "README.md", "CurrentBestPackings", "packing-history.jsonl")
-    git("diff", "--cached", "--check")
-    git("commit", "-m", title)
-    if git("ls-remote", URL, "refs/heads/" + BASE).split()[0] != git("rev-parse", "HEAD^"):
-        raise RuntimeError("Base changed. Re-run against the latest records.")
-    git("push", URL, "HEAD:refs/heads/" + branch)
-    print("Pushed", branch)
-    print(command(root, "gh", "pr", "create", "--repo", REPO, "--draft",
-                  "--base", BASE, "--head", branch, "--title", title, "--body", summary))
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file", type=Path)
     p.add_argument("--claim", choices=SYMBOL, default="ordinary")
     p.add_argument("--paper", default="")
     p.add_argument("--github", default="")
-    mode = p.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--preview", type=Path, help="New directory for review")
-    mode.add_argument("--pr", action="store_true", help=f"Push and open a draft targeting {BASE}")
+    p.add_argument("--preview", type=Path, required=True, help="New directory for review")
     a = p.parse_args()
-    with tempfile.TemporaryDirectory() as tmp:
-        if a.pr:
-            root = Path(tmp) / "checkout"
-            command(tmp, "git", "clone", "--single-branch", "--branch", BASE, URL, str(root))
-        else:
-            root = a.preview
-            root.mkdir()
-            repo = Path(__file__).resolve().parents[1]
-            shutil.copytree(repo / "CurrentBestPackings", root / "CurrentBestPackings")
-            for name in ("README.md", "packing-history.jsonl"):
-                if (repo / name).exists():
-                    shutil.copy(repo / name, root)
-        changes = update(root, a.file, a.claim, a.paper, a.github)
-        if changes:
-            summary = "\n".join(
-                f"- {c['file']} ({c['status']}): {c['previous']:.14g} → {c['coherence']:.14g}"
-                for c in changes)
-            summary += f"\n\nClaim for submitted size only: {a.claim}. Review supporting evidence before merge."
-            print(summary)
-            if a.pr:
-                publish(root, changes, summary)
+    root = a.preview
+    root.mkdir()
+    repo = Path(__file__).resolve().parents[1]
+    shutil.copytree(repo / "CurrentBestPackings", root / "CurrentBestPackings")
+    for name in ("README.md", "packing-history.jsonl"):
+        if (repo / name).exists():
+            shutil.copy(repo / name, root)
+    changes = update(root, a.file, a.claim, a.paper, a.github)
+    if changes:
+        print("\n".join(
+            f"- {c['file']} ({c['status']}): {c['previous']:.14g} → {c['coherence']:.14g}"
+            for c in changes))
+        print(f"\nClaim for submitted size only: {a.claim}. Review supporting evidence before merge.")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 import numpy as np
-from update_board import check, publish, update, validate
+from update_board import check, update, validate
 
 
 class BoardTests(unittest.TestCase):
@@ -61,20 +60,6 @@ class BoardTests(unittest.TestCase):
         self.board.write_text(self.board.read_text().replace("1.00000000", "0.90000000"))
         with self.assertRaises(ValueError):
             check(self.root)
-
-    @patch("update_board.command")
-    def test_stale_base(self, run):
-        run.side_effect = ["", "", "", "", "new refs/heads/dev/packing-engine", "old"]
-        with self.assertRaises(RuntimeError):
-            publish(self.root, [{"file": self.source.name}], "review")
-        self.assertEqual(run.call_count, 6)
-
-    @patch("update_board.command", return_value="same")
-    def test_draft_only(self, run):
-        publish(self.root, [{"file": self.source.name}], "review")
-        args = run.call_args.args
-        self.assertIn("--draft", args)
-        self.assertEqual(args[args.index("--base")+1], "dev/packing-engine")
 
 
 if __name__ == "__main__":

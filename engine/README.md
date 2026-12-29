@@ -25,17 +25,13 @@ Run from the repository root with Python and NumPy. Start with a new preview dir
 
 The preview copies the board, README and any existing history. It evaluates one file against the local checkout. Discard the preview if any step fails. A successful update replaces only winning records, keeps existing lower bounds and adds one JSON line per win to packing-history.jsonl. Each line records the original one-based indices, source and parent, old and new scores, creator and supporting links. A missing size needs separate review. A comparison within 1e-14 of the improvement threshold stops for precision review.
 
-Additional options apply to both preview and publication.
+Additional options:
 
 - `--github https://github.com/OWNER/REPOSITORY` links the code. The same option accepts a MinMax Arena complex packing problem or instance URL.
 - `--paper https://arxiv.org/abs/YYMM.NNNNN` or an HTTPS DOI or Zenodo paper record link adds a paper link to Notes and the Papers section.
 - `--claim conjectural`, `--claim proposed` (◇) or `--claim proven` (○) requires a paper. Reserve ○ for a proof published in a peer-reviewed journal or verified in Lean. The default is ordinary. Check the paper and claim manually. Link validation only checks format. Derived rows cite the source without inheriting optimality.
 
-### Maintainer publication
-
-After reviewing the preview, replacing `--preview review` with `--pr` requests a fresh clone of dev/packing-engine, recomputation, a push to a new packing branch and a draft pull request targeting dev/packing-engine. This requires Git with a configured author and HTTPS push access plus an authenticated GitHub CLI. A losing submission creates no branch. The command checks for a changed base before pushing. Recheck against any later base changes before merging. If draft creation fails after the push, use the printed branch name to recover. No automatic merge is performed.
-
-Run this command only in a trusted maintainer environment. Public upload handling, resource limits, automated triggering and independent verification of mathematical claims are outside this CLI.
+The preview never touches the repository. To publish a record, submit the file through a pull request to SubmittedPackings/ as described under GitHub-only operation.
 
 ## Contributor interface and review queue
 
@@ -49,11 +45,11 @@ On a trusted maintainer machine, substitute the actual receipt filename and a ne
 
     python engine/intake.py --review ../private-packing-queue/RECEIPT.json --preview review
 
-After verifying claims, use the same command with --pr in place of --preview to recompute against the remote development branch and open a draft. Keep the queue outside any published directory. Archive processed tickets privately.
+To publish a reviewed ticket, submit its coordinates through a pull request to SubmittedPackings/ with the ticket's claim and links. Keep the queue outside any published directory. Archive processed tickets privately.
 
 The loopback server is for local testing. Before public deployment, use a production WSGI server with intake.application(intake.ROOT, private_directory), HTTPS, rate limits, request timeouts, restricted storage and disk quotas. Keep GitHub credentials off this server. Reload workers after board updates because scores are audited and loaded at startup. Current intake limits are 2 MB encoded JSON, n at most 512 and dn at most 50,000. Larger or unlisted sizes need manual review.
 
-The Packing checks workflow runs read-only on pushes and pull requests involving main or dev/packing-engine. It tests the board, updater and submission endpoints. It does not publish entries.
+The Packing checks workflow runs read-only on pushes and pull requests involving main. It tests the board, updater and submission endpoints. It does not publish entries.
 
 ## GitHub-only operation
 
@@ -69,7 +65,7 @@ The GitHub workflow is independent of the optional Python web server. GitHub Pag
 
 The input PR supplies data only. The required audit rejects additions and edits under SubmittedPackings on input PRs, independently of numerical results. Cleanup deletions are allowed. Never merge an input PR. The trusted workflow reads file blobs through the GitHub API, validates numeric content and recomputes scores. No head checkout or fork scripts run in the privileged workflow. The read-only regression workflow runs separately. A winning input produces a draft targeting main and a comment on the original. GitHub may prompt you to approve checks on the generated draft.
 
-Verify the source head, latest description, attribution, proposed changes, current baseline, links and any mathematical evidence. Review all AUTO rows and the history log. If the submission or baseline changes, close superseded drafts, update the input branch against main and rerun. Merge only the final generated change. After Pages succeeds, the acknowledgement job checks the merged bot draft, input commit and description against the publication receipt in the history log. It thanks the submitter and closes the unchanged original without deleting the branch. For older submissions without a receipt, close the original manually. Re-running Pages retries incomplete acknowledgements. Unlisted sizes and very close comparisons need manual attention. The older CLI --pr command still targets dev/packing-engine for development trials.
+Verify the source head, latest description, attribution, proposed changes, current baseline, links and any mathematical evidence. Review all AUTO rows and the history log. If the submission or baseline changes, close superseded drafts, update the input branch against main and rerun. Merge only the final generated change. After Pages succeeds, the acknowledgement job checks the merged bot draft, input commit and description against the publication receipt in the history log. It thanks the submitter and closes the unchanged original without deleting the branch. For older submissions without a receipt, close the original manually. Re-running Pages retries incomplete acknowledgements. Unlisted sizes and very close comparisons need manual attention.
 
 ### Local site and regression checks
 
