@@ -58,7 +58,7 @@ def replace_row(text, d, n, score, creator, filename, notes):
     return text[:m.start()] + row + text[m.end():], m[3]
 
 
-def update(root, source, claim="ordinary", paper="", code=""):
+def update(root, source, claim="ordinary", paper="", code="", *, publication=None):
     """Only call on an isolated copy. Failures may leave a partial preview."""
     validate(claim, paper, code)
     x, creator, _ = read(source)
@@ -105,6 +105,8 @@ def update(root, source, claim="ordinary", paper="", code=""):
     readme.write_text(text)
     with (root / "packing-history.jsonl").open("a") as stream:
         for change in changes:
+            if publication and change["status"] == "submitted":
+                change["publication"] = publication
             print(json.dumps(change, sort_keys=True), file=stream)
     check(root)
     return changes
