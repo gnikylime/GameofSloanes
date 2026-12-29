@@ -78,11 +78,12 @@ def update(root, source, claim="ordinary", paper="", code="", *, publication=Non
             break
         name = f"{d}x{n}_{creator}.txt"
         auto = status == "AUTO"
-        notes = ["AUTO" if auto else SYMBOL[claim]]
+        display_creator = "AUTO" if auto else creator
+        notes = [] if auto else [SYMBOL[claim]]
         for link, label in [(paper, "Source paper" if auto else "Paper"), (code, "minmaxarena.com" if code.startswith("https://minmaxarena.com/") else "GitHub")]:
             if link:
                 notes.append(f'<a href="{html.escape(link)}">{label}</a>')
-        text, old = replace_row(text, d, n, score, creator, name, " ".join(filter(None, notes)))
+        text, old = replace_row(text, d, n, score, display_creator, name, " ".join(filter(None, notes)))
         y = x[ids]
         (folder / old).unlink()
         np.savetxt(folder / name, np.r_[y.real.ravel(), y.imag.ravel()], fmt="%.17g")

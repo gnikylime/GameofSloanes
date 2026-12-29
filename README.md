@@ -65,7 +65,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
               <li> Lev: A packing attaining the second Levenshtein bound.</li>
               <li> <b>Lev+</b> A packing attaining a higher order Levenshtein bound. [GPTIver]</li>
               <li> B-C: A set of vectors which saturate the Bukh-Cox bound [BC20].</li>
-              <li> AUTO (historically in Creator, now in Notes): Removing a vector from the best known packing for $d$ and $n+1$ results in a better coherence than any of the submitted packings for $d$ and $n$.</li>
+              <li> AUTO (in the Creator column): Deleting one vector from a record with $n+1$ vectors improved the record for $n$ vectors in the same dimension.</li>
               <li> njas: Grassmannian frames in $C^2$ are equivalent to optimal spherical codes in $S^2$.  The configurations labeled with njas are best known spherical codes in $S^2$ downloaded from <a href="#Sloane1">[Sloane1]</a>.</li>
               <li> dgm, ejk, and JJ: Dustin G. Mixon, Emily J. King, and John Jasper, respectively.</li>
               <li> hlc: Henry Cohn.</li>
