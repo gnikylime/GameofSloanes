@@ -210,7 +210,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>4</td><td>8</td><td>0.37796447</td><td>0.37796447</td><td>etf</td><td><a href="CurrentBestPackings/4x8_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>4</td><td>9</td><td>0.40185012</td><td>0.39528471</td><td>hlc</td><td><a href="CurrentBestPackings/4x9_hlc.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>10</td><td>0.41077812</td><td>0.40824829</td><td>hlc</td><td><a href="CurrentBestPackings/4x10_hlc.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>11</td><td>0.42514727</td><td>0.41833001</td><td>bmem</td><td><a href="CurrentBestPackings/4x11_bmem.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>11</td><td>0.42514704</td><td>0.41833001</td><td>JdW</td><td><a href="CurrentBestPackings/4x11_JdW.txt">File</a></td><td><a href="https://minmaxarena.com/en/problems/complex-projective-packing">minmaxarena.com</a></td></tr>
 <tr><td>4</td><td>12</td><td>0.42774232</td><td>0.42640143</td><td>JJ</td><td><a href="CurrentBestPackings/4x12_JJ.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>13</td><td>0.43301270</td><td>0.43301270</td><td>etf</td><td><a href="CurrentBestPackings/4x13_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>4</td><td>14</td><td>0.44721360</td><td>0.44721360</td><td>AUTO</td><td><a href="CurrentBestPackings/4x14_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
@@ -302,7 +302,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>12</td><td>0.30151134</td><td>0.30151134</td><td>etf</td><td><a href="CurrentBestPackings/6x12_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>13</td><td>0.31182456</td><td>0.31180478</td><td>hlc</td><td><a href="CurrentBestPackings/6x13_hlc.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>14</td><td>0.32031664</td><td>0.32025631</td><td>hlc</td><td><a href="CurrentBestPackings/6x14_hlc.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>15</td><td>0.32739651</td><td>0.32732684</td><td>hlc</td><td><a href="CurrentBestPackings/6x15_hlc.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>15</td><td>0.32739047</td><td>0.32732684</td><td>JdW</td><td><a href="CurrentBestPackings/6x15_JdW.txt">File</a></td><td><a href="https://minmaxarena.com/en/problems/complex-projective-packing">minmaxarena.com</a></td></tr>
 <tr><td>6</td><td>16</td><td>0.33333333</td><td>0.33333333</td><td>etf</td><td><a href="CurrentBestPackings/6x16_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>17</td><td>0.33933198</td><td>0.33850160</td><td>jrr</td><td><a href="CurrentBestPackings/6x17_jrr.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>18</td><td>0.34498346</td><td>0.34299717</td><td>hlc</td><td><a href="CurrentBestPackings/6x18_hlc.txt">File</a></td><td></td></tr>
@@ -413,7 +413,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
     </tbody>
   </table>
 </div>
-<div><p>Last updated: 2026-12-28.</p></div>
+<div><p>Last updated: 2026-12-29.</p></div>
 
 
 
