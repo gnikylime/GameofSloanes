@@ -420,7 +420,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 
 
 <h3>Code</h3>
-<p>See the readme file in the Matlab directory.  We also encourage submission of code in other languages.  Please create a branch and add a directory named `LanguageTools` where `Language` is the language the code is written in.
+<p>See the readme file in the Matlab directory. </p>
 <h3>Papers</h3>
 <h4>Review Paper</h4>
 <p>
