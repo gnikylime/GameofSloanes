@@ -38,6 +38,23 @@ class Submissions(unittest.TestCase):
         self.assertEqual(wins, [])
         self.assertIn("No automatic update", report)
 
+    def test_feedback_and_cleanup(self):
+        event = self.root/"event"
+        self.pr["body"] = "GitHub: https://example.org"
+        event.write_text(json.dumps(dict(number=42, pull_request=self.pr)))
+        with patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)), \
+                patch.object(sub, "api", side_effect=[self.files,self.pr,self.blob]), \
+                patch.object(sub, "gh") as gh:
+            with self.assertRaises(ValueError):
+                sub.main()
+            self.assertIn("retry", gh.call_args.args[-1])
+            self.assertIn("Do not merge", gh.call_args.args[-1])
+        self.files[0]["status"] = "removed"
+        with patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)), \
+                patch.object(sub, "api", return_value=self.files), patch.object(sub, "gh") as gh:
+            sub.main()
+            gh.assert_not_called()
+
     def test_draft(self):
         folder = self.root/"CurrentBestPackings"
         folder.mkdir()

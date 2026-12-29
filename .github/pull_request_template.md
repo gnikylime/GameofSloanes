@@ -8,4 +8,4 @@ Paper:
 GitHub/minmaxarena.com:
 
 <!-- For proven, include peer-reviewed journal publication or Lean verification details.
-Add any mathematical context below. Do not merge the input PR. -->
+Add any mathematical context below. The audit blocks this input PR by design. Read the evaluator comment. Only merge the separate reviewed leaderboard update. -->
