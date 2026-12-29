@@ -19,6 +19,11 @@ function render(){
   for(const r of rows){
     const tr=body.insertRow();
     for(const v of [r.d,r.n,r.mu.toFixed(8),r.bound,r.creator])tr.insertCell().textContent=v;
+    if(r.d===2 && r.n>=7 && r.n<=49 && r.n!==12){
+      const cell=tr.cells[3];
+      cell.replaceChildren();
+      link(cell,'#tammes',r.bound).title='Sources for this lower bound';
+    }
     const notes=tr.insertCell();
     const label=r.links.length?r.notes.replace(/Source paper|Paper|GitHub/g,'').trim():r.notes;
     for(const part of label.split(/(\[[A-Za-z0-9+.]+\])/)){

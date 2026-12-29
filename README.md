@@ -56,7 +56,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
         <ul>
           <li> The Grassmannian frames for $d = n$ are orthonormal bases and for $d+1 = n$ are regular simplices, hence we do not list them.</li>
           <li> <b>Best Coherence</b> gives the best coherence of the packings which have been submitted for that $d$ and $n$. A new packing is considered better if it beats the previous packing in at least the eighth decimal place.</li>
-          <li> <b>Lower Bound</b> gives the maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and van den Berg [vdB26] bounds. The volume bound is $\mu \geq 1-2n^{-1/(d-1)}$.</li>
+          <li> <b>Lower Bound</b> gives the maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and van den Berg [vdB26] bounds. For dimension two we also use spherical codes. The volume bound is $\mu \geq 1-2n^{-1/(d-1)}$.</li>
           <li> <b>Creator</b> identifies the creator of the packing. New submissions use three to five letters.
             <ul>
               <li> etf: A known equiangular tight frame.  See, e.g., [FM16] and the references therein.</li>
@@ -86,7 +86,11 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
             </ul>
           </li>
           <li>For Julia code with optimal packings (and code to compute further packings) when $n=d^2$, see [Zauner.jl]. See also [FSDH], [Grassl], and [Flamm].</li>
-          <li> For lists of spherical codes, see [Sphere].</li>
+          <li>For ℂ², the Bloch sphere correspondence gives <i>μ</i>(2, <i>n</i>) = cos(<i>T</i>(<i>n</i>)/2), where <i>T</i>(<i>n</i>) is the largest possible minimum angle for <i>n</i> points on S². An upper bound on this angle gives a lower bound on coherence.<ul>
+<li>Exact optima for 7–9 [SW51], 10–11 [Dan86], 13 [MT12], 14 [MT15] and 24 points [Rob61]. See also [Sphere].</li>
+<li>For 15–17 points we use [BV08], Table 5.3. For 22 points we use [DK21], Table 1.</li>
+<li>For 18–21 and 23 points we use [Rob61], §9.1. For 25–49 points we use §9.5. See [Star], equations (15) and (16).</li>
+</ul></li>
         </ul>
 </p>
 
@@ -111,49 +115,49 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>2</td><td>4</td><td>0.57735027</td><td>0.57735027</td><td>etf</td><td><a href="CurrentBestPackings/2x4_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>2</td><td>5</td><td>0.70710678</td><td>0.70710678</td><td>AUTO</td><td><a href="CurrentBestPackings/2x5_AUTO.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>2</td><td>6</td><td>0.70710678</td><td>0.70710678</td><td>orth</td><td><a href="CurrentBestPackings/2x6_orth.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>7</td><td>0.77786191</td><td>0.75434448</td><td>njas</td><td><a href="CurrentBestPackings/2x7_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>8</td><td>0.79410449</td><td>0.78380915</td><td>njas</td><td><a href="CurrentBestPackings/2x8_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>9</td><td>0.81649658</td><td>0.80308715</td><td>njas</td><td><a href="CurrentBestPackings/2x9_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>10</td><td>0.83797205</td><td>0.82409270</td><td>njas</td><td><a href="CurrentBestPackings/2x10_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>11</td><td>0.85065081</td><td>0.83934465</td><td>njas</td><td><a href="CurrentBestPackings/2x11_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>7</td><td>0.77786191</td><td>0.77786191</td><td>njas</td><td><a href="CurrentBestPackings/2x7_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>8</td><td>0.79410449</td><td>0.79410449</td><td>njas</td><td><a href="CurrentBestPackings/2x8_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>9</td><td>0.81649658</td><td>0.81649658</td><td>njas</td><td><a href="CurrentBestPackings/2x9_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>10</td><td>0.83797205</td><td>0.83797205</td><td>njas</td><td><a href="CurrentBestPackings/2x10_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>11</td><td>0.85065081</td><td>0.85065081</td><td>njas</td><td><a href="CurrentBestPackings/2x11_njas.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>2</td><td>12</td><td>0.85065081</td><td>0.85065081</td><td>njas</td><td><a href="CurrentBestPackings/2x12_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>13</td><td>0.87824726</td><td>0.86295207</td><td>njas</td><td><a href="CurrentBestPackings/2x13_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>14</td><td>0.88429359</td><td>0.87293046</td><td>njas</td><td><a href="CurrentBestPackings/2x14_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>15</td><td>0.89235808</td><td>0.88097551</td><td>njas</td><td><a href="CurrentBestPackings/2x15_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>16</td><td>0.89785706</td><td>0.88750181</td><td>njas</td><td><a href="CurrentBestPackings/2x16_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>17</td><td>0.90224565</td><td>0.89442719</td><td>njas</td><td><a href="CurrentBestPackings/2x17_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>18</td><td>0.90793607</td><td>0.90032053</td><td>njas</td><td><a href="CurrentBestPackings/2x18_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>19</td><td>0.91463569</td><td>0.90532099</td><td>njas</td><td><a href="CurrentBestPackings/2x19_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>20</td><td>0.91555370</td><td>0.90957509</td><td>njas</td><td><a href="CurrentBestPackings/2x20_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>21</td><td>0.92181843</td><td>0.91407006</td><td>njas</td><td><a href="CurrentBestPackings/2x21_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>22</td><td>0.92474490</td><td>0.91807080</td><td>njas</td><td><a href="CurrentBestPackings/2x22_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>23</td><td>0.92812903</td><td>0.92160947</td><td>njas</td><td><a href="CurrentBestPackings/2x23_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>24</td><td>0.92819138</td><td>0.92473282</td><td>njas</td><td><a href="CurrentBestPackings/2x24_njas.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>2</td><td>25</td><td>0.93471884</td><td>0.92749131</td><td>njas</td><td><a href="CurrentBestPackings/2x25_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>26</td><td>0.93655704</td><td>0.93037036</td><td>njas</td><td><a href="CurrentBestPackings/2x26_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>27</td><td>0.93765378</td><td>0.93298620</td><td>njas</td><td><a href="CurrentBestPackings/2x27_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>28</td><td>0.94160243</td><td>0.93535421</td><td>njas</td><td><a href="CurrentBestPackings/2x28_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>29</td><td>0.94347269</td><td>0.93749464</td><td>njas</td><td><a href="CurrentBestPackings/2x29_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>30</td><td>0.94380927</td><td>0.93942943</td><td>njas</td><td><a href="CurrentBestPackings/2x30_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>31</td><td>0.94633995</td><td>0.94144140</td><td>njas</td><td><a href="CurrentBestPackings/2x31_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>32</td><td>0.94699963</td><td>0.94330944</td><td>njas</td><td><a href="CurrentBestPackings/2x32_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>33</td><td>0.95036772</td><td>0.94503726</td><td>njas</td><td><a href="CurrentBestPackings/2x33_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>34</td><td>0.95157352</td><td>0.94663163</td><td>njas</td><td><a href="CurrentBestPackings/2x34_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>35</td><td>0.95287401</td><td>0.94810111</td><td>njas</td><td><a href="CurrentBestPackings/2x35_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>36</td><td>0.95321776</td><td>0.94945506</td><td>njas</td><td><a href="CurrentBestPackings/2x36_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>37</td><td>0.95522052</td><td>0.95085314</td><td>njas</td><td><a href="CurrentBestPackings/2x37_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>38</td><td>0.95566293</td><td>0.95216527</td><td>njas</td><td><a href="CurrentBestPackings/2x38_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>39</td><td>0.95759890</td><td>0.95339368</td><td>njas</td><td><a href="CurrentBestPackings/2x39_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>40</td><td>0.95842633</td><td>0.95454186</td><td>njas</td><td><a href="CurrentBestPackings/2x40_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>41</td><td>0.95948849</td><td>0.95561403</td><td>njas</td><td><a href="CurrentBestPackings/2x41_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>42</td><td>0.96003426</td><td>0.95661484</td><td>njas</td><td><a href="CurrentBestPackings/2x42_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>43</td><td>0.96104341</td><td>0.95764540</td><td>njas</td><td><a href="CurrentBestPackings/2x43_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>44</td><td>0.96130156</td><td>0.95862419</td><td>njas</td><td><a href="CurrentBestPackings/2x44_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>45</td><td>0.96287317</td><td>0.95955173</td><td>njas</td><td><a href="CurrentBestPackings/2x45_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>46</td><td>0.96372563</td><td>0.96042922</td><td>njas</td><td><a href="CurrentBestPackings/2x46_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>47</td><td>0.96413753</td><td>0.96125837</td><td>njas</td><td><a href="CurrentBestPackings/2x47_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>48</td><td>0.96418159</td><td>0.96204127</td><td>njas</td><td><a href="CurrentBestPackings/2x48_njas.txt">File</a></td><td></td></tr>
-<tr><td>2</td><td>49</td><td>0.96609820</td><td>0.96278018</td><td>njas</td><td><a href="CurrentBestPackings/2x49_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>13</td><td>0.87824726</td><td>0.87824726</td><td>njas</td><td><a href="CurrentBestPackings/2x13_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>14</td><td>0.88429359</td><td>0.88429359</td><td>njas</td><td><a href="CurrentBestPackings/2x14_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>15</td><td>0.89235808</td><td>0.88688992</td><td>njas</td><td><a href="CurrentBestPackings/2x15_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>16</td><td>0.89785706</td><td>0.89388055</td><td>njas</td><td><a href="CurrentBestPackings/2x16_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>17</td><td>0.90224565</td><td>0.89997666</td><td>njas</td><td><a href="CurrentBestPackings/2x17_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>18</td><td>0.90793607</td><td>0.90390578</td><td>njas</td><td><a href="CurrentBestPackings/2x18_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>19</td><td>0.91463569</td><td>0.90909389</td><td>njas</td><td><a href="CurrentBestPackings/2x19_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>20</td><td>0.91555370</td><td>0.91372327</td><td>njas</td><td><a href="CurrentBestPackings/2x20_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>21</td><td>0.92181843</td><td>0.91788362</td><td>njas</td><td><a href="CurrentBestPackings/2x21_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>22</td><td>0.92474490</td><td>0.92181843</td><td>njas</td><td><a href="CurrentBestPackings/2x22_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>23</td><td>0.92812903</td><td>0.92506627</td><td>njas</td><td><a href="CurrentBestPackings/2x23_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>24</td><td>0.92819138</td><td>0.92819138</td><td>njas</td><td><a href="CurrentBestPackings/2x24_njas.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>25</td><td>0.93471884</td><td>0.93105879</td><td>njas</td><td><a href="CurrentBestPackings/2x25_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>26</td><td>0.93655704</td><td>0.93369949</td><td>njas</td><td><a href="CurrentBestPackings/2x26_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>27</td><td>0.93765378</td><td>0.93613961</td><td>njas</td><td><a href="CurrentBestPackings/2x27_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>28</td><td>0.94160243</td><td>0.93840144</td><td>njas</td><td><a href="CurrentBestPackings/2x28_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>29</td><td>0.94347269</td><td>0.94050409</td><td>njas</td><td><a href="CurrentBestPackings/2x29_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>30</td><td>0.94380927</td><td>0.94246404</td><td>njas</td><td><a href="CurrentBestPackings/2x30_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>31</td><td>0.94633995</td><td>0.94429558</td><td>njas</td><td><a href="CurrentBestPackings/2x31_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>32</td><td>0.94699963</td><td>0.94601111</td><td>njas</td><td><a href="CurrentBestPackings/2x32_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>33</td><td>0.95036772</td><td>0.94762150</td><td>njas</td><td><a href="CurrentBestPackings/2x33_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>34</td><td>0.95157352</td><td>0.94913630</td><td>njas</td><td><a href="CurrentBestPackings/2x34_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>35</td><td>0.95287401</td><td>0.95056390</td><td>njas</td><td><a href="CurrentBestPackings/2x35_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>36</td><td>0.95321776</td><td>0.95191175</td><td>njas</td><td><a href="CurrentBestPackings/2x36_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>37</td><td>0.95522052</td><td>0.95318645</td><td>njas</td><td><a href="CurrentBestPackings/2x37_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>38</td><td>0.95566293</td><td>0.95439391</td><td>njas</td><td><a href="CurrentBestPackings/2x38_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>39</td><td>0.95759890</td><td>0.95553938</td><td>njas</td><td><a href="CurrentBestPackings/2x39_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>40</td><td>0.95842633</td><td>0.95662759</td><td>njas</td><td><a href="CurrentBestPackings/2x40_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>41</td><td>0.95948849</td><td>0.95766281</td><td>njas</td><td><a href="CurrentBestPackings/2x41_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>42</td><td>0.96003426</td><td>0.95864886</td><td>njas</td><td><a href="CurrentBestPackings/2x42_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>43</td><td>0.96104341</td><td>0.95958921</td><td>njas</td><td><a href="CurrentBestPackings/2x43_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>44</td><td>0.96130156</td><td>0.96048702</td><td>njas</td><td><a href="CurrentBestPackings/2x44_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>45</td><td>0.96287317</td><td>0.96134515</td><td>njas</td><td><a href="CurrentBestPackings/2x45_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>46</td><td>0.96372563</td><td>0.96216621</td><td>njas</td><td><a href="CurrentBestPackings/2x46_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>47</td><td>0.96413753</td><td>0.96295258</td><td>njas</td><td><a href="CurrentBestPackings/2x47_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>48</td><td>0.96418159</td><td>0.96370644</td><td>njas</td><td><a href="CurrentBestPackings/2x48_njas.txt">File</a></td><td></td></tr>
+<tr><td>2</td><td>49</td><td>0.96609820</td><td>0.96442980</td><td>njas</td><td><a href="CurrentBestPackings/2x49_njas.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>5</td><td>0.43425855</td><td>0.41406779</td><td>dgm</td><td><a href="CurrentBestPackings/3x5_dgm.txt">File</a></td><td>&#9671; [MMA26]</td></tr>
 <tr><td>3</td><td>6</td><td>0.44721360</td><td>0.44721360</td><td>etf</td><td><a href="CurrentBestPackings/3x6_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>7</td><td>0.47140452</td><td>0.47140452</td><td>etf</td><td><a href="CurrentBestPackings/3x7_etf.txt">File</a></td><td>&#9675;</td></tr>
@@ -442,6 +446,20 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 [Sphere] Henry Cohn: <a href="https://spherical-codes.org/">Spherical Codes</a></br>
 [TDHS05] Joel A. Tropp, Inderjit S. Dhillon, Robert W. Heath, Jr., and Thomas Strohmer: &ldquo;Designing structured tight frames via alternating projection.&rdquo; <i>IEEE Trans. Info. Theory</i> 51(1), 188&ndash;209 (2005)</br>
 [vdB26] Franciscus G. A. van den Berg. <a href="https://zenodo.org/records/24783190">Removing up to <i>d</i>−2 lines from a SIC is optimal (with a proof of Cohn’s conjecture on 8 lines in ℂ³)</a>. Zenodo, v5 (3 December 2026). Preprint and Lean 4 formalization. The author acknowledges substantial AI assistance.</br>
+[BV08] C. Bachoc and F. Vallentin. New upper bounds for kissing numbers from semidefinite programming. <i>J. Amer. Math. Soc.</i> 21, 909–924 (2008), Table 5.3. <a href="https://doi.org/10.1090/S0894-0347-07-00589-9">DOI</a></br>
+[Dan86] L. Danzer. Finite point-sets on S² with minimum distance as large as possible. <i>Discrete Math.</i> 60, 3–66 (1986). <a href="https://doi.org/10.1016/0012-365X(86)90002-6">DOI</a></br>
+[DK21] M. Dostert and A. Kolpakov. Kissing number in non-Euclidean spaces of constant sectional curvature. <i>Math. Comp.</i> 90, 2507–2525 (2021), Table 1. <a href="https://doi.org/10.1090/mcom/3622">DOI</a></br>
+[Hash26] K. Hashimoto. Algebraic Positivity, Arnoldi–Fekete Conditioning, and Denominator-Bounded Rational Semidefinite Certificates for Spherical Codes and Kissing Numbers. Zenodo (2026), Table 4. <a href="https://doi.org/10.5281/zenodo.24815980">DOI</a></br>
+[Kep26] K. Kępiński. The Tammes problem for sixteen points: a computer-assisted proof candidate. Zenodo (2026). <a href="https://doi.org/10.5281/zenodo.23312437">DOI</a></br>
+[MT12] O. R. Musin and A. S. Tarasov. The Strong Thirteen Spheres Problem. <i>Discrete Comput. Geom.</i> 48, 128–141 (2012). <a href="https://doi.org/10.1007/s00454-011-9392-2">DOI</a></br>
+[MT15] O. R. Musin and A. S. Tarasov. The Tammes Problem for N = 14. <i>Exp. Math.</i> 24, 460–468 (2015). <a href="https://doi.org/10.1080/10586458.2015.1022842">DOI</a></br>
+[mt0] mt0-svg. The Tammes problem for fifteen points. Zenodo (2026). <a href="https://doi.org/10.5281/zenodo.23450670">DOI</a></br>
+[NO26] U. Nyam-Osor. New upper bounds for the Tammes problem with 17 and 19 to 23 points. Zenodo, v8 (2026). <a href="https://doi.org/10.5281/zenodo.24769066">DOI</a></br>
+[Rob61] R. M. Robinson. Arrangement of 24 points on a sphere. <i>Math. Ann.</i> 144, 17–48 (1961), §§9.1 and 9.5. <a href="https://doi.org/10.1007/BF01396539">DOI</a></br>
+[SW51] K. Schütte and B. L. van der Waerden. Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit Mindestabstand Eins Platz? <i>Math. Ann.</i> 123, 96–124 (1951). <a href="https://doi.org/10.1007/BF02054944">DOI</a></br>
+[Uy26] J. M. Uy. Sixteen Points on a Sphere: An independent verification of the Tammes problem for N = 16. Zenodo (2026). <a href="https://doi.org/10.5281/zenodo.24498046">DOI</a></br>
+[Xia26] H. Xia. Research notes on twenty-five new bounds and exact values: certificates and commitments. Zenodo, v2 (2026). <a href="https://doi.org/10.5281/zenodo.25289780">DOI</a></br>
+[Star] E. L. Starostin. <a href="https://discovery.ucl.ac.uk/id/eprint/1396/1/GEOM444_2.pdf">On the Number of Tubes Touching a Sphere or a Tube</a>, equations (15)–(16).</br>
 [Zauner.jl] Steve Flammia et al.: <a href="https://github.com/sflammia/Zauner.jl">Zauner.jl GitHub</a>
 </p>
 
