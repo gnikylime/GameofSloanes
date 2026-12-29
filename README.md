@@ -56,7 +56,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
         <ul>
           <li> The Grassmannian frames for $d = n$ are orthonormal bases and for $d+1 = n$ are regular simplices, hence we do not list them.</li>
           <li> <b>Best Coherence</b> gives the best coherence of the packings which have been submitted for that $d$ and $n$. A new packing is considered better if it beats the previous packing in at least the eighth decimal place.</li>
-          <li> <b>Lower Bound</b> gives the maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and van den Berg [vdB26] bounds. For dimension two we also use spherical codes. The volume bound is $\mu \geq 1-2n^{-1/(d-1)}$.</li>
+          <li> <b>Lower Bound</b> gives the maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and van den Berg [vdB26] bounds. The volume bound is $\mu \geq 1-2n^{-1/(d-1)}$. For dimension two we also use <a href="#tammes">spherical codes</a>. In that case, there are preprints containing not-yet-verified bounds for some <i>n</i>. As they are not yet verified, we have not included them in the table. <a href="#tammes">See below</a>.</li>
           <li> <b>Creator</b> identifies the creator of the packing. New submissions use three to five letters.
             <ul>
               <li> etf: A known equiangular tight frame.  See, e.g., [FM16] and the references therein.</li>
@@ -86,7 +86,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
             </ul>
           </li>
           <li>For Julia code with optimal packings (and code to compute further packings) when $n=d^2$, see [Zauner.jl]. See also [FSDH], [Grassl], and [Flamm].</li>
-          <li>For ℂ², the Bloch sphere correspondence gives <i>μ</i>(2, <i>n</i>) = cos(<i>T</i>(<i>n</i>)/2), where <i>T</i>(<i>n</i>) is the largest possible minimum angle for <i>n</i> points on S². An upper bound on this angle gives a lower bound on coherence.<ul>
+          <li><a name="tammes"></a>For ℂ², the Bloch sphere correspondence gives <i>μ</i>(2, <i>n</i>) = cos(<i>T</i>(<i>n</i>)/2), where <i>T</i>(<i>n</i>) is the largest possible minimum angle for <i>n</i> points on S². An upper bound on this angle gives a lower bound on coherence.<ul>
 <li>Exact optima for 7–9 [SW51], 10–11 [Dan86], 13 [MT12], 14 [MT15] and 24 points [Rob61]. See also [Sphere].</li>
 <li>For 15–17 points we use [BV08], Table 5.3. For 22 points we use [DK21], Table 1.</li>
 <li>For 18–21 and 23 points we use [Rob61], §9.1. For 25–49 points we use §9.5. See [Star], equations (15) and (16).</li>
