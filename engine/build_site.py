@@ -15,6 +15,7 @@ def references(readme, page, rows):
     review = entries.pop("JKM19")
     urls = {}
     def entry(key, body):
+        body = body.replace('href="site/papers/', 'href="papers/')
         body = body.replace("</br>", "").replace("</i></i>", "</i>")
         body = body.replace("$p$", "<i>p</i>").replace("$3$", "3")
         for url in re.findall(r'href="([^"]+)"', body):

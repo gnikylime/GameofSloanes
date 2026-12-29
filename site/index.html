@@ -39,7 +39,7 @@
 <p>The leaderboard covers 2 ≤ <i>d</i> ≤ 7 and <i>d</i> + 2 ≤ <i>n</i> ≤ 49, plus selected other sizes. We omit <i>n</i> = <i>d</i> and <i>n</i> = <i>d</i> + 1 because orthonormal bases and regular simplices, respectively, are optimal.</p>
 <dl>
 <dt>Coherence</dt><dd>The smallest coherence submitted for this dimension and number of vectors. A new record must lower it by at least 10⁻⁸ before rounding.</dd>
-<dt>Lower bound</dt><dd>The largest applicable bound among the Bukh–Cox, Welch–Rankin, orthoplex and Levenshtein bounds.</dd>
+<dt>Lower bound</dt><dd>The maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]) and volume bounds. The volume bound is <span style="white-space:nowrap"><i>μ</i> ≥ 1 − 2<i>n</i><sup>−1/(<i>d</i>−1)</sup></span>.</dd>
 <dt>Creator</dt><dd>New submissions use three to five letters. Some historical labels identify a construction or source.</dd>
 <dt>Notes</dt><dd>○ indicates proven optimality and △ indicates conjectured optimality. References link to supporting papers or websites.</dd>
 <dt>Coordinates</dt><dd>Download 2<i>dn</i> real numbers, one per line. The real components of all unit vectors appear in vector order, followed by their imaginary components in the same order.</dd>
@@ -49,6 +49,7 @@
 <dt>etf</dt><dd>An equiangular tight frame. See [FM16] and references therein.</dd>
 <dt>orth</dt><dd>A largest known collection in ℂ<sup><i>d</i></sup> attaining the orthoplex bound. For prime-power <i>d</i>, a complete set of mutually unbiased bases gives <i>d</i>² + <i>d</i> vectors [KlRo04].</dd>
 <dt>Lev</dt><dd>A packing attaining the second Levenshtein bound.</dd>
+<dt>Lev+</dt><dd>A packing attaining a higher order Levenshtein bound. [GPTIver]</dd>
 <dt>B-C</dt><dd>A packing attaining the Bukh–Cox bound [BC20].</dd>
 <dt>AUTO</dt><dd>Deleting one vector from a record with <i>n</i> + 1 vectors improved the record for <i>n</i> vectors. Older entries list AUTO as the creator. New entries keep the original creator and show AUTO in Notes.</dd>
 <dt>njas</dt><dd>In ℂ², optimal line packings correspond to optimal spherical codes on S². These entries use Neil J. A. Sloane’s best-known codes [Sloane1].</dd>
