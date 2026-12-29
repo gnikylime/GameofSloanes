@@ -99,20 +99,17 @@ if __name__ == "__main__":
     parser.add_argument("--spool", type=Path)
     parser.add_argument("--review", type=Path)
     parser.add_argument("--port", type=int, default=8080)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--preview", type=Path)
-    mode.add_argument("--pr", action="store_true")
+    parser.add_argument("--preview", type=Path)
     args = parser.parse_args()
-    if args.review and (args.preview or args.pr):
+    if args.review and args.preview:
         data = json.loads(args.review.read_text())
         with tempfile.TemporaryDirectory() as tmp:
             path = unpack(data, tmp)
-            action = ["--pr"] if args.pr else ["--preview", str(args.preview)]
             subprocess.run([sys.executable, str(ROOT/"engine/update_board.py"), str(path),
                             "--claim", data["claim"], "--github", data["github"],
-                            "--paper", data["paper"], *action], check=True)
-    elif args.spool and not (args.review or args.preview or args.pr):
+                            "--paper", data["paper"], "--preview", str(args.preview)], check=True)
+    elif args.spool and not (args.review or args.preview):
         with make_server("127.0.0.1", args.port, application(ROOT, args.spool)) as server:
             server.serve_forever()
     else:
-        parser.error("Choose --spool DIR or --review FILE with --preview DIR or --pr")
+        parser.error("Choose --spool DIR or --review FILE with --preview DIR")
