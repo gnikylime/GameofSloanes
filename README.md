@@ -425,6 +425,13 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <p>
 [JKM19] John Jasper, Emily J. King, and Dustin G. Mixon: &ldquo;Game of Sloanes: Best known packings in complex projective space.&rdquo; <i>Wavelets and Sparsity XVIII</i>, <i>SPIE Proceedings</i> 11138, 416&ndash;425 <a href="http://arxiv.org/abs/1907.07848">[arXiv]</a></br>
 </p>
+<h4>Related repositories</h4>
+<ul>
+<li><a href="https://minmaxarena.com/en">MinMax Arena</a> — A live competition platform for open extremal geometry puzzles.</li>
+<li><a href="https://github.com/gskopp/SubspacePackingsDatabase">Subspace Packings Database</a> — A database of optimal packings with exact algebraic entries.</li>
+<li><a href="https://github.com/BeaconLight-Research/real-etf-repository">Real ETF Repository</a> — A repository of real equiangular tight frames.</li>
+<li id="ref-Sloane2"><a href="https://neilsloane.com/grass/index.html">How to pack lines, planes, 3-spaces, etc.</a> — Neil Sloane’s repository of numerical packings in real Grassmannian spaces. Sloane is the namesake of Game of Sloanes.</li>
+</ul>
 <h4>Further Literature and Websites</h4>
 <p>
 [BC20] Boris Bukh and Christopher Cox: &ldquo;Nearly orthogonal vectors and small antipodal spherical codes.&rdquo; <i>Israel Journal of Mathematics</i> 238(1), 359&ndash;388 (2020)</br>
@@ -442,7 +449,6 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 [MeDa14b] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems.&rdquo; <a href="http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html">http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html</a></br>
 [RJRR25] <a name="ref-RJRR25"></a>S. Roca-Jerat and J. Román-Roche. &ldquo;A genetic algorithm to generate maximally orthogonal frames in complex space.&rdquo; <i>Mach. Learn.: Sci. Technol.</i> <b>6</b>, 035022 (2025). <a href="https://doi.org/10.1088/2632-2153/adf53d">DOI</a></br>
 [Sloane1] Neil J. A. Sloane: &ldquo;Spherical codes.&rdquo; <a href="http://neilsloane.com/packings/">http://neilsloane.com/packings/</a></br>
-[Sloane2] Neil J. A. Sloane: &ldquo;How to pack lines, planes, $3$-spaces, etc.&rdquo; <a href="http://neilsloane.com/grass/">http://neilsloane.com/grass/</a></br>
 [Sphere] Henry Cohn: <a href="https://spherical-codes.org/">Spherical Codes</a></br>
 [TDHS05] Joel A. Tropp, Inderjit S. Dhillon, Robert W. Heath, Jr., and Thomas Strohmer: &ldquo;Designing structured tight frames via alternating projection.&rdquo; <i>IEEE Trans. Info. Theory</i> 51(1), 188&ndash;209 (2005)</br>
 [vdB26] Franciscus G. A. van den Berg. <a href="https://zenodo.org/records/24783190">Removing up to <i>d</i>−2 lines from a SIC is optimal (with a proof of Cohn’s conjecture on 8 lines in ℂ³)</a>. Zenodo, v5 (3 December 2026). Preprint and Lean 4 formalization. The author acknowledges substantial AI assistance.</br>

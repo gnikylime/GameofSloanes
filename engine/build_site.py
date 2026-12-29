@@ -21,7 +21,10 @@ def references(readme, page, rows):
         for url in re.findall(r'href="([^"]+)"', body):
             urls[url.replace("http://", "https://")] = key
         return f'<div class="reference" id="ref-{key}"><strong>[{key}]</strong><div>{body}</div></div>'
-    content = [entry("JKM19", review), "<h3>Further literature and websites</h3>"]
+    related = papers.split("<h4>Related repositories</h4>", 1)[1].split(
+        "<h4>Further Literature and Websites</h4>", 1)[0].strip()
+    content = [entry("JKM19", review), "<h3>Related repositories</h3>",
+               related, "<h3>Further literature and websites</h3>"]
     content.extend(entry(key, body) for key, body in entries.items())
     def add_paper(url):
         if url not in urls:
