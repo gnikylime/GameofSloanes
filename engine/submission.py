@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 
+from creator_notes import add_credit, parse_note
 from publication import digest
 from submission_guard import HELP, DIRECTIONS
 from intake import LIMIT, unpack
@@ -34,10 +35,11 @@ def metadata(body):
         if len(matches) > 1:
             raise ValueError(f"Duplicate {field} field")
         if not matches:
-            raise ValueError(f"Missing {field} field. Copy the three-line template and leave unused links blank.")
+            raise ValueError(f"Missing {field} field. Copy the submission template and leave unused links blank.")
         result[field.lower()] = matches[0].strip()
     if not result["claim"]:
         raise ValueError("Choose ordinary, conjectural, proposed or proven for Claim.")
+    result["note"] = parse_note(body)
     return result
 
 
@@ -45,6 +47,7 @@ def prepare(root, pr, files, get_blob, publication=None):
     if len(files) != pr["changed_files"] or not 1 <= len(files) <= 10:
         raise ValueError("Submit 1–10 new text files per request.")
     options = metadata(pr["body"])
+    note = options.pop("note")
     if len(files) > 1 and options["claim"] != "ordinary":
         raise ValueError("Submit each optimality claim separately.")
     report = ["|Packing|Old|Candidate|Result|", "|---|---:|---:|---|"]
@@ -76,6 +79,12 @@ def prepare(root, pr, files, get_blob, publication=None):
                 report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
             wins.extend(update(root, source, options["claim"], options["paper"], options["github"],
                                publication=publication))
+    if note and wins:
+        labels = {win["creator"] for win in wins if win["status"] == "submitted"}
+        if len(labels) != 1:
+            raise ValueError("Use separate requests for different creator labels when adding a note")
+        readme = root / "README.md"
+        readme.write_text(add_credit(readme.read_text(), labels.pop(), note))
     report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before accepting a record.")
     if not wins:
         report.append("No automatic update. Unlisted sizes need maintainer review.")

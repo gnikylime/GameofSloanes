@@ -57,11 +57,12 @@ class Submissions(unittest.TestCase):
             gh.assert_not_called()
 
     def test_draft(self):
+        self.pr["body"] += "\r\nAdditional note: Ada, with Claude."
         folder = self.root/"CurrentBestPackings"
         folder.mkdir()
         np.savetxt(folder/"2x4_OLD.txt", np.r_[np.tile([1,0],4),np.zeros(8)])
         (self.root/"README.md").write_text(
-            '<tr><td>2</td><td>4</td><td>1.00000000</td><td>0.57735027</td>'
+            '<!-- creator credits -->\n<tr><td>2</td><td>4</td><td>1.00000000</td><td>0.57735027</td>'
             '<td>OLD</td><td><a href="CurrentBestPackings/2x4_OLD.txt">File</a></td>'
             '<td></td></tr>\nLast updated: 2026-01-01')
         event = self.root/"event"
@@ -76,6 +77,7 @@ class Submissions(unittest.TestCase):
         receipt = json.loads((self.root/"packing-history.jsonl").read_text())["publication"]
         self.assertEqual(receipt, dict(number=42, sha="a"*40, description=sub.digest(self.pr["body"]),
                                        branch="packing/submission-42-51-1"))
+        self.assertIn('data-creator="ABCDE">Ada, with Claude.', (self.root/"README.md").read_text())
         self.assertIn("--draft",gh.call_args_list[0].args)
         self.assertIn("HEAD:refs/heads/packing/submission-42-51-1",git.call_args.args[0])
         self.assertTrue((folder/"2x4_ABCDE.txt").exists())
@@ -180,3 +182,29 @@ class Publication(unittest.TestCase):
             exists.return_value = False
             self.pub.main()
             finish.assert_called_once()
+
+
+class CreatorNotes(unittest.TestCase):
+    def test_optional_and_length(self):
+        from creator_notes import parse_note
+        template = (sub.ROOT / ".github/pull_request_template.md").read_text()
+        self.assertEqual(sub.metadata(template)["note"], "")
+        self.assertEqual(sub.metadata("Claim: ordinary\nPaper:\nGitHub:")["note"], "")
+        self.assertEqual(parse_note("Additional note: " + "é"*100), "é"*100)
+        for bad in ("X"*101, "https://example.org", "www.example.org", "<b>Joe</b>",
+                    "[link](url)", "name\u202e", "Joe\nAdditional note: Ana"):
+            with self.assertRaises(ValueError):
+                parse_note("Additional note: " + bad)
+
+    def test_credit_preserves_sources(self):
+        from creator_notes import add_credit, render_credits
+        readme = (sub.ROOT / "README.md").read_text()
+        page = (sub.ROOT / "site/index.html").read_text()
+        self.assertEqual(add_credit(readme, "SGO", "Shivang Goria, with Claude."), readme)
+        note = "Zoë O’Neil & José, with GPT-5.6"
+        changed = add_credit(readme, "SGO", note)
+        self.assertEqual(add_credit(changed, "SGO", note), changed)
+        result = render_credits(changed, page)
+        self.assertIn("Zoë O’Neil &amp; José", result)
+        self.assertIn("https://github.com/shivanggoria/24-lines", result)
+        self.assertEqual(result.count("<dt>SGO</dt>"), 1)
