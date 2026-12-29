@@ -27,7 +27,7 @@ jobs:
           python engine/test_packings.py .
           cd engine
           python -c "from update_board import check, Path; check(Path('..'))"
-          python -m unittest test_update_board test_intake test_submission
+          python -m unittest test_update_board test_intake test_submission test_refresh
       - name: Compare browser scores with every Python record
         run: |
           python engine/build_site.py _site

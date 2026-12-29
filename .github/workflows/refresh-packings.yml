@@ -1,0 +1,33 @@
+name: Refresh packing drafts
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: refresh-packing-drafts
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  refresh:
+    if: github.repository == 'gnikylime/GameofSloanes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recompute pending proposals from trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python engine/refresh_drafts.py
