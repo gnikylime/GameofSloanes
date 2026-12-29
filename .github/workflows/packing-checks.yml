@@ -4,6 +4,9 @@ on:
     branches: [dev/packing-engine, main]
   pull_request:
     branches: [dev/packing-engine, main]
+    # Skip the entire workflow for upload-only PRs. Required audit stays pending
+    # and blocks merging. A skipped job inside a running workflow would pass.
+    paths-ignore: ['SubmittedPackings/**']
 permissions:
   contents: read
 jobs:
