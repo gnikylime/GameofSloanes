@@ -290,7 +290,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>33</td><td>0.49090274</td><td>0.46291005</td><td>seng</td><td><a href="CurrentBestPackings/5x33_seng.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>34</td><td>0.49695254</td><td>0.46732302</td><td>lfrg</td><td><a href="CurrentBestPackings/5x34_lfrg.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>35</td><td>0.49849441</td><td>0.47140452</td><td>seng</td><td><a href="CurrentBestPackings/5x35_seng.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>36</td><td>0.49927022</td><td>0.47519096</td><td>seng</td><td><a href="CurrentBestPackings/5x36_seng.txt">File</a></td><td></td></tr>
+<tr><td>5</td><td>36</td><td>0.49919937</td><td>0.47519096</td><td>JJK</td><td><a href="CurrentBestPackings/5x36_JJK.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>37</td><td>0.49947368</td><td>0.47871355</td><td>kfr</td><td><a href="CurrentBestPackings/5x37_kfr.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>38</td><td>0.49997808</td><td>0.48199920</td><td>lfrg</td><td><a href="CurrentBestPackings/5x38_lfrg.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>39</td><td>0.50000000</td><td>0.48507125</td><td>AUTO</td><td><a href="CurrentBestPackings/5x39_AUTO.txt">File</a></td><td></td></tr>
@@ -304,7 +304,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>47</td><td>0.52899064</td><td>0.50395263</td><td>sol</td><td><a href="CurrentBestPackings/5x47_sol.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>48</td><td>0.53470523</td><td>0.50578054</td><td>krf</td><td><a href="CurrentBestPackings/5x48_krf.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>49</td><td>0.54003193</td><td>0.50751922</td><td>krf</td><td><a href="CurrentBestPackings/5x49_krf.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>50</td><td>0.54310553</td><td>0.50917508</td><td>seng</td><td><a href="CurrentBestPackings/5x50_seng.txt">File</a></td><td></td></tr>
+<tr><td>5</td><td>50</td><td>0.54310545</td><td>0.50917508</td><td>JJK</td><td><a href="CurrentBestPackings/5x50_JJK.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>85</td><td>0.57735027</td><td>0.55455001</td><td>BGMPV</td><td><a href="CurrentBestPackings/5x85_BGMPV.txt">File</a></td><td>&#9651;[BGM+22]</td></tr>
 <tr><td>6</td><td>8</td><td>0.22400924</td><td>0.22400924</td><td>B-C</td><td><a href="CurrentBestPackings/6x8_B-C.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>9</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/6x9_etf.txt">File</a></td><td>&#9675;</td></tr>
