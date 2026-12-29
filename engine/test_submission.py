@@ -42,7 +42,7 @@ class Submissions(unittest.TestCase):
         event = self.root/"event"
         self.pr["body"] = "Claim: ordinary\nPaper:\nGitHub: https://example.org"
         event.write_text(json.dumps(dict(number=42, pull_request=self.pr)))
-        with patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)), \
+        with patch.dict(os.environ, GITHUB_EVENT_PATH=str(event), GITHUB_RUN_ID="51", GITHUB_RUN_ATTEMPT="1"), \
                 patch.object(sub, "api", side_effect=[self.files,self.pr,self.blob]), \
                 patch.object(sub, "gh") as gh:
             with self.assertRaises(ValueError):
@@ -73,6 +73,9 @@ class Submissions(unittest.TestCase):
                 patch.object(sub,"gh",return_value="draft") as gh, \
                 patch.object(sub.subprocess,"check_output",return_value="base") as git:
             sub.main()
+        receipt = json.loads((self.root/"packing-history.jsonl").read_text())["publication"]
+        self.assertEqual(receipt, dict(number=42, sha="a"*40, description=sub.digest(self.pr["body"]),
+                                       branch="packing/submission-42-51-1"))
         self.assertIn("--draft",gh.call_args_list[0].args)
         self.assertIn("HEAD:refs/heads/packing/submission-42-51-1",git.call_args.args[0])
         self.assertTrue((folder/"2x4_ABCDE.txt").exists())
@@ -124,3 +127,56 @@ class SubmissionGuard(unittest.TestCase):
                 sub.metadata(body)
         template = (sub.ROOT / ".github/pull_request_template.md").read_text()
         self.assertEqual(sub.metadata(template)["claim"], "ordinary")
+
+
+class Publication(unittest.TestCase):
+    def setUp(self):
+        import publication
+        self.pub = publication
+        self.pr = dict(number=42, state="open", head={"sha":"a"*40}, base={"ref":"main"}, body="Claim: ordinary")
+        self.receipt = dict(number=42, branch="packing/submission-42-51-1", sha="a"*40,
+                            description=sub.digest(self.pr["body"]))
+        self.draft = dict(number=43, merged_at="2026-12-29", user={"login":publication.BOT},
+                          head=dict(ref=self.receipt["branch"], repo=dict(full_name=sub.REPO)),
+                          body=f"Source #42 at {'a'*40}. Review only the latest proposal.")
+
+    def test_acknowledge_and_close(self):
+        with patch.object(self.pub, "api", side_effect=[[self.draft], [], self.pr, {}, self.pr, {}]) as api:
+            self.pub.finish(self.receipt)
+        comment = api.call_args_list[3]
+        self.assertEqual(comment.args, ("issues/42/comments",))
+        self.assertIn(self.pub.SITE, comment.kwargs["body"])
+        self.assertIn("#43", comment.kwargs["body"])
+        api.assert_called_with("pulls/42", state="closed")
+
+    def test_retry_after_comment(self):
+        prior = dict(user={"login":self.pub.BOT}, body="<!-- packing-published-43 -->")
+        with patch.object(self.pub, "api", side_effect=[[self.draft], [prior], self.pr, self.pr, {}]) as api:
+            self.pub.finish(self.receipt)
+        self.assertEqual([c.kwargs for c in api.call_args_list if c.kwargs], [{"state":"closed"}])
+
+    def test_skip_changed_and_unmerged(self):
+        for changed in [dict(body="new"), dict(head={"sha":"b"*40}), dict(state="closed")]:
+            with patch.object(self.pub, "api", side_effect=[[self.draft], [], self.pr | changed]) as api:
+                self.pub.finish(self.receipt)
+            self.assertFalse(any(c.kwargs for c in api.call_args_list))
+        for changed in [dict(merged_at=None), dict(user={"login":"other"}), dict(body="wrong source")]:
+            with patch.object(self.pub, "api", return_value=[self.draft | changed]) as api:
+                self.pub.finish(self.receipt)
+            self.assertEqual(api.call_count, 1)
+
+    def test_revision_after_comment(self):
+        with patch.object(self.pub, "api", side_effect=[[self.draft], [], self.pr, {}, self.pr | {"body":"new"}]) as api:
+            self.pub.finish(self.receipt)
+        self.assertFalse(any("state" in c.kwargs for c in api.call_args_list))
+
+    def test_reconcile_only_published_records(self):
+        row = dict(status="submitted", file="2x4_ABC.txt", publication=self.receipt)
+        with patch.object(Path, "read_text", return_value="{}\n"+json.dumps(row)), \
+                patch.object(Path, "is_file", return_value=True) as exists, \
+                patch.object(self.pub, "api", return_value=[self.pr]), patch.object(self.pub, "finish") as finish:
+            self.pub.main()
+            finish.assert_called_once_with(self.receipt)
+            exists.return_value = False
+            self.pub.main()
+            finish.assert_called_once()

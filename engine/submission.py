@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 
+from publication import digest
 from submission_guard import HELP, DIRECTIONS
 from intake import LIMIT, unpack
 from packings import evaluate, read
@@ -40,7 +41,7 @@ def metadata(body):
     return result
 
 
-def prepare(root, pr, files, get_blob):
+def prepare(root, pr, files, get_blob, publication=None):
     if len(files) != pr["changed_files"] or not 1 <= len(files) <= 10:
         raise ValueError("Submit 1–10 new text files per request.")
     options = metadata(pr["body"])
@@ -73,7 +74,8 @@ def prepare(root, pr, files, get_blob):
             for key, _, value, status in evaluate(x, scores):
                 old = f"{scores[key]:.14g}" if key in scores else "—"
                 report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
-            wins.extend(update(root, source, options["claim"], options["paper"], options["github"]))
+            wins.extend(update(root, source, options["claim"], options["paper"], options["github"],
+                               publication=publication))
     report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before accepting a record.")
     if not wins:
         report.append("No automatic update. Unlisted sizes need maintainer review.")
@@ -96,8 +98,10 @@ def main():
         raise RuntimeError("Submission changed. Use the latest run.")
     guidance = ("Do not merge this input PR. The audit blocks direct uploads by design. "
                 "Only a separate, reviewed leaderboard update can be merged.")
+    branch = f"packing/submission-{num}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+    receipt = dict(number=num, sha=head, description=digest(pr["body"]), branch=branch)
     try:
-        wins, report = prepare(ROOT, pr, files, lambda sha: api(f"git/blobs/{sha}"))
+        wins, report = prepare(ROOT, pr, files, lambda sha: api(f"git/blobs/{sha}"), receipt)
     except ValueError as exc:
         # Never interpolate contributor text into shell commands or comments.
         message = re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
@@ -113,7 +117,6 @@ def main():
     current = api(f"pulls/{num}")
     if current["state"] != "open" or current["head"]["sha"] != head or current["body"] != pr["body"]:
         raise RuntimeError("Submission changed during review.")
-    branch = f"packing/submission-{num}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
     title = f"Update packing records from #{num}"
     def git(*args):
         return subprocess.check_output(["git", *args], text=True).strip()
@@ -128,7 +131,7 @@ def main():
     url = gh("pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head", branch,
              "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n{report}")
     gh("pr", "comment", str(num), "--repo", REPO, "--body",
-       f"Packing improved. Review the generated draft {url}. {guidance} Close this PR after the update merges.\n\n{report}")
+       f"Packing improved. Review the generated draft {url}. {guidance} After publication, the bot will thank you and close this PR automatically if it is unchanged.\n\n{report}")
 
 
 if __name__ == "__main__":

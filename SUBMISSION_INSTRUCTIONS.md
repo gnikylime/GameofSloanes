@@ -8,7 +8,7 @@ Submissions are public. GitHub hosts the archive, performs numerical checks and 
 2. Add 1–10 new text files of distinct sizes directly to `SubmittedPackings/`. Leave the README, current records, scripts and workflows untouched. Use a separate pull request for each claim of optimality.
 3. Optionally run the local check below. Open a pull request targeting main with the fields below in its description. A human can also upload through GitHub’s file interface and propose a change.
 4. **Leave the submission pull request unmerged.** Its required `audit` check deliberately fails even for a winning packing. If you uploaded elsewhere, move the files into `SubmittedPackings/` and undo any edits to published records. See the audit summary for instructions. Read the separate evaluator comment for the numerical result. Correct the description or push revised files to retry.
-5. For an improvement, the maintainer reviews and merges only the separate generated leaderboard draft, then closes the submission. If there is no improvement, close the submission or revise it.
+5. For an improvement, the maintainer reviews and merges only the separate generated leaderboard draft. After GitHub Pages publishes the update, the bot posts a leaderboard link and closes the unchanged original submission. If you revised the files or description, it stays open for review. If there is no improvement, close the submission or revise it.
 
 ## File format
 

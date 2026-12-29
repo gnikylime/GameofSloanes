@@ -36,3 +36,19 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
+  acknowledge:
+    needs: deploy
+    if: github.repository == 'gnikylime/GameofSloanes' && github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acknowledge published records and close original uploads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/publication.py
