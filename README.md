@@ -87,6 +87,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
               <li> sol: Submitted by Dustin G. Mixon · <a href="https://github.com/gnikylime/GameofSloanes/pull/14">PR #14</a></li>
               <li> ral: Rafael Amichis Luengo. <a href="https://github.com/tretoef-estrella/sloane-coherence-records">Packing data</a> (<a href="site/ral-license.txt">MIT license</a>).</li>
               <li> oai: ChatGPT Pro prompted by Dustin G. Mixon</li>
+              <li> JJK: <span data-creator="JJK">James Kelly, with Claude</span></li>
               <!-- creator credits -->
             </ul>
           </li>
@@ -356,7 +357,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>7</td><td>13</td><td>0.26727220</td><td>0.26726124</td><td>hlc</td><td><a href="CurrentBestPackings/7x13_hlc.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>14</td><td>0.27735010</td><td>0.27735010</td><td>etf</td><td><a href="CurrentBestPackings/7x14_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>7</td><td>15</td><td>0.28571429</td><td>0.28571429</td><td>etf</td><td><a href="CurrentBestPackings/7x15_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>7</td><td>16</td><td>0.29277261</td><td>0.29277002</td><td>owhs</td><td><a href="CurrentBestPackings/7x16_owhs.txt">File</a></td><td></td></tr>
+<tr><td>7</td><td>16</td><td>0.29277249</td><td>0.29277002</td><td>JJK</td><td><a href="CurrentBestPackings/7x16_JJK.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>17</td><td>0.29882734</td><td>0.29880715</td><td>JJK</td><td><a href="CurrentBestPackings/7x17_JJK.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>18</td><td>0.30409271</td><td>0.30403450</td><td>kfr</td><td><a href="CurrentBestPackings/7x18_kfr.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>19</td><td>0.30875133</td><td>0.30860670</td><td>kfr</td><td><a href="CurrentBestPackings/7x19_kfr.txt">File</a></td><td></td></tr>
