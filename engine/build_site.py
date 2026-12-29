@@ -35,7 +35,7 @@ def references(readme, page, rows):
     for url in re.findall(r'<p><a href="(https://[^"]+)">', papers):
         add_paper(url)
     for row in rows:
-        row["links"] = [url if url.startswith("https://github.com/") else add_paper(url)
+        row["links"] = [url if url.startswith(("https://github.com/", "https://minmaxarena.com/")) else add_paper(url)
                         for url in row["links"]]
     page = re.sub(r'\[([A-Za-z0-9+.]+)\]', r'<a href="#ref-\1">[\1]</a>', page)
     return page.replace("<!-- bibliography -->", "\n".join(content))

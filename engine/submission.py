@@ -25,7 +25,8 @@ def api(route):
 def metadata(body):
     result = {}
     for field in ("Claim", "Paper", "GitHub"):
-        matches = re.findall(rf"^{field}:[ \t]*([^\r\n]*)", body or "", re.M | re.I)
+        label = r"GitHub(?:/minmaxarena\.com)?" if field == "GitHub" else field
+        matches = re.findall(rf"^{label}:[ \t]*([^\r\n]*)", body or "", re.M | re.I)
         if len(matches) > 1:
             raise ValueError(f"Duplicate {field} field")
         result[field.lower()] = matches[0].strip() if matches else ""

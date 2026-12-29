@@ -27,8 +27,8 @@ The preview copies the board, README and any existing history. It evaluates one 
 
 Additional options apply to both preview and publication.
 
-- `--github https://github.com/OWNER/REPOSITORY` links the code.
-- `--paper https://arxiv.org/abs/YYMM.NNNNN` or an HTTPS doi.org link adds a paper link to Notes and the Papers section.
+- `--github https://github.com/OWNER/REPOSITORY` links the code. The same option accepts a MinMax Arena complex packing problem or instance URL.
+- `--paper https://arxiv.org/abs/YYMM.NNNNN` or an HTTPS DOI or Zenodo paper record link adds a paper link to Notes and the Papers section.
 - `--claim conjectural`, `--claim proposed` (◇) or `--claim proven` (○) requires a paper. Reserve ○ for a proof published in a peer-reviewed journal or verified in Lean. The default is ordinary. Check the paper and claim manually. Link validation only checks format. Derived rows cite the source without inheriting optimality.
 
 ### Maintainer publication

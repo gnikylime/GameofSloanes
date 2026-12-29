@@ -26,11 +26,12 @@ def validate(claim, paper, code):
         raise ValueError("An optimality claim requires a supporting paper")
     if paper and not re.fullmatch(
         r"https://(?:arxiv\.org/abs/(?:[0-9]{4}\.[0-9]{4,5}|[a-z-]+/[0-9]{7})(?:v[0-9]+)?"
-        r"|doi\.org/10\.[0-9]{4,9}/[A-Za-z0-9._()/:-]+)", paper
+        r"|zenodo\.org/records/[1-9][0-9]*/?|doi\.org/10\.[0-9]{4,9}/[A-Za-z0-9._()/:-]+)", paper
     ):
-        raise ValueError("Use an HTTPS arXiv abstract or DOI link")
-    if code and not re.fullmatch(r"https://github\.com/[\w-]+/[\w.-]+/?", code, re.ASCII):
-        raise ValueError("Use an HTTPS GitHub repository link")
+        raise ValueError("Use an HTTPS arXiv abstract, DOI or Zenodo record link")
+    arena = r"https://minmaxarena\.com/en/problems/complex-projective-packing(?:/p61-d[1-9][0-9]*-n[1-9][0-9]*-v[1-9][0-9]*)?/?"
+    if code and not re.fullmatch(arena, code) and not re.fullmatch(r"https://github\.com/[\w-]+/[\w.-]+/?", code, re.ASCII):
+        raise ValueError("Use an HTTPS GitHub repository or MinMax Arena complex packing link")
 
 
 def check(root):
@@ -78,7 +79,7 @@ def update(root, source, claim="ordinary", paper="", code=""):
         name = f"{d}x{n}_{creator}.txt"
         auto = status == "AUTO"
         notes = ["AUTO" if auto else SYMBOL[claim]]
-        for link, label in [(paper, "Source paper" if auto else "Paper"), (code, "GitHub")]:
+        for link, label in [(paper, "Source paper" if auto else "Paper"), (code, "minmaxarena.com" if code.startswith("https://minmaxarena.com/") else "GitHub")]:
             if link:
                 notes.append(f'<a href="{html.escape(link)}">{label}</a>')
         text, old = replace_row(text, d, n, score, creator, name, " ".join(filter(None, notes)))
