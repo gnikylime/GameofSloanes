@@ -65,6 +65,8 @@ The GitHub workflow is independent of the optional Python web server. GitHub Pag
 
 The input PR supplies data only. The required audit rejects additions and edits under SubmittedPackings on input PRs, independently of numerical results. Cleanup deletions are allowed. Never merge an input PR. The trusted workflow reads file blobs through the GitHub API, validates numeric content and recomputes scores. No head checkout or fork scripts run in the privileged workflow. The read-only regression workflow runs separately. A winning input produces a draft targeting main and a comment on the original. GitHub may prompt you to approve checks on the generated draft.
 
+Check any attribution review warning before merging. Confirm permission for proxy submissions and first notes on established labels. Older labels are not automatically assigned to the first account to reuse them.
+
 Verify the source head, latest description, attribution, proposed changes, current baseline, links and any mathematical evidence. Review all AUTO rows and the history log. If the submission or baseline changes, close superseded drafts, update the input branch against main and rerun. Merge only the final generated change. After Pages succeeds, the acknowledgement job checks the merged bot draft, input commit and description against the publication receipt in the history log. It thanks the submitter and closes the unchanged original without deleting the branch. For older submissions without a receipt, close the original manually. Re-running Pages retries incomplete acknowledgements. Unlisted sizes and very close comparisons need manual attention.
 
 ### Local site and regression checks
