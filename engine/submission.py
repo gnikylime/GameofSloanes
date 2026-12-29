@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 
+from submission_guard import HELP, DIRECTIONS
 from intake import LIMIT, unpack
 from packings import evaluate, read
 from update_board import check, update, REPO
@@ -24,13 +25,18 @@ def api(route):
 
 def metadata(body):
     result = {}
+    if re.search(r"^\s*Website\s*:", body or "", re.I | re.M):
+        raise ValueError("Use the GitHub/minmaxarena.com field instead of Website.")
     for field in ("Claim", "Paper", "GitHub"):
         label = r"GitHub(?:/minmaxarena\.com)?" if field == "GitHub" else field
         matches = re.findall(rf"^{label}:[ \t]*([^\r\n]*)", body or "", re.M | re.I)
         if len(matches) > 1:
             raise ValueError(f"Duplicate {field} field")
-        result[field.lower()] = matches[0].strip() if matches else ""
-    result["claim"] = result["claim"] or "ordinary"
+        if not matches:
+            raise ValueError(f"Missing {field} field. Copy the three-line template and leave unused links blank.")
+        result[field.lower()] = matches[0].strip()
+    if not result["claim"]:
+        raise ValueError("Choose ordinary, conjectural, proposed or proven for Claim.")
     return result
 
 
@@ -83,9 +89,8 @@ def main():
     if pr["base"]["repo"]["full_name"] != REPO or pr["base"]["ref"] != "main":
         raise RuntimeError("Unexpected target")
     files = api(f"pulls/{num}/files?per_page=100")
-    if not any(f["filename"].startswith("SubmittedPackings/") for f in files):
-        return
-    if all(f["status"] == "removed" for f in files if f["filename"].startswith("SubmittedPackings/")):
+    inbox = [f for f in files if f["filename"].startswith("SubmittedPackings/")]
+    if len(files) == pr["changed_files"] and all(f["status"] == "removed" for f in inbox):
         return  # Maintainer cleanup has no candidates.
     if api(f"pulls/{num}")["head"]["sha"] != head:
         raise RuntimeError("Submission changed. Use the latest run.")
@@ -97,6 +102,7 @@ def main():
         # Never interpolate contributor text into shell commands or comments.
         message = re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
         gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message
+           + f"\n\n{HELP} [Submission instructions]({DIRECTIONS})"
            + "\n\nCorrect the description or push corrected files to this branch to retry. " + guidance)
         raise
     Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report)

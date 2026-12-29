@@ -17,12 +17,7 @@ jobs:
           fetch-depth: 2
       - name: Block direct merges of submission files
         if: github.event_name == 'pull_request'
-        run: |
-          # Compare the proposed merge tree with its base. Allow cleanup deletions only.
-          if ! git diff --quiet --no-renames --diff-filter=d HEAD^1 HEAD -- SubmittedPackings; then
-            echo "::error::Submission PRs stay unmerged, even for winning packings. See the evaluator comment. Only merge the separate reviewed leaderboard update."
-            exit 1
-          fi
+        run: python3 engine/submission_guard.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
