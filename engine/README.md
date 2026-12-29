@@ -67,7 +67,7 @@ The GitHub workflow is independent of the optional Python web server. GitHub Pag
 
 ### Review procedure
 
-The input PR supplies data only. The required audit rejects additions and edits under SubmittedPackings on input PRs, independently of numerical results. Cleanup deletions are allowed. Never merge an input PR. The trusted workflow reads file blobs through the GitHub API, validates numeric content and recomputes scores. No head checkout or fork scripts run in the privileged workflow. The read-only regression workflow runs separately. A winning input produces a draft targeting main and a comment on the original. GitHub may prompt you to approve checks on the generated draft.
+The input PR supplies data only. Keep the `audit` check required on main. Upload-only PRs skip the entire audit workflow, leaving that check pending and blocking direct merges. This also affects deletion-only cleanup. Mixed PRs still run the guard, which rejects additions and edits under SubmittedPackings. Never merge an input PR. The trusted workflow reads file blobs through the GitHub API, validates numeric content and recomputes scores. No head checkout or fork scripts run in the privileged workflow. The read-only regression workflow runs separately. A winning input produces a draft targeting main and a comment on the original. GitHub may prompt you to approve checks on the generated draft.
 
 Check any attribution review warning before merging. Confirm permission for proxy submissions and first notes on established labels. Older labels are not automatically assigned to the first account to reuse them.
 

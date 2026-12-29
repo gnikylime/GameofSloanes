@@ -10,6 +10,7 @@ concurrency:
 permissions: {}
 jobs:
   evaluate:
+    name: Check coordinates and compare records
     if: github.repository == 'gnikylime/GameofSloanes'
     runs-on: ubuntu-latest
     timeout-minutes: 8

@@ -7,6 +7,8 @@ import re
 import subprocess
 import tempfile
 
+import numpy as np
+
 from creator_notes import CreditConflict, add_credit, parse_note, review_credit
 from publication import digest
 from submission_guard import HELP, DIRECTIONS
@@ -50,8 +52,9 @@ def prepare(root, pr, files, get_blob, publication=None):
     note = options.pop("note")
     if len(files) > 1 and options["claim"] != "ordinary":
         raise ValueError("Submit each optimality claim separately.")
-    report = ["|Packing|Old|Candidate|Result|", "|---|---:|---:|---|"]
+    report = ["|Packing|Current coherence|Candidate|Result|", "|---|---:|---:|---|"]
     wins = []
+    already_listed = 0
     with tempfile.TemporaryDirectory() as tmp:
         inputs = {}
         for item in files:
@@ -79,9 +82,20 @@ def prepare(root, pr, files, get_blob, publication=None):
         for size in sorted(inputs, reverse=True):
             x, source = inputs[size]
             scores = check(root)
-            for key, _, value, status in evaluate(x, scores):
+            for key, ids, value, status in evaluate(x, scores):
                 old = f"{scores[key]:.14g}" if key in scores else "—"
-                report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
+                outcome = {
+                    "submitted": "Improved",
+                    "AUTO": "Improved by deletion (AUTO)",
+                    "stop": "No improvement" if len(ids) == len(x) else "No further improvement by deletion",
+                    "missing record": "Unlisted size — manual review",
+                }[status]
+                if status == "stop" and len(ids) == len(x):
+                    incumbent = root / "CurrentBestPackings" / source.name
+                    if incumbent.is_file() and np.allclose(read(incumbent, True)[0], x, atol=1e-14, rtol=0):
+                        outcome = "Already on the leaderboard"
+                        already_listed += 1
+                report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{outcome}|")
             label = source.stem.split("_")[1]
             owner, _ = credits[label]
             receipt = dict(publication, creator_account_id=owner) if publication else None
@@ -98,11 +112,44 @@ def prepare(root, pr, files, get_blob, publication=None):
             raise ValueError("Use separate requests for different creator labels when adding a note")
         readme = root / "README.md"
         readme.write_text(add_credit(readme.read_text(), labels.pop(), note))
-    report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before accepting a record.")
-    if not wins:
-        report.append("No automatic update. Unlisted sizes need maintainer review.")
+    if wins:
+        report.append(f"\nOptimality claim for submitted sizes: {options['claim']}.")
+    else:
+        if already_listed == len(files):
+            report.append("\nAll submitted files match current records. No automatic update.")
+        else:
+            report.append("\nNo automatic update.")
     check(root)
     return wins, "\n".join(report)
+
+
+def input_message(wins, report, url=None):
+    pending = ("This upload stays unmerged. GitHub may show a pending `audit` or a disabled "
+               "merge button. No action is needed on that check.")
+    if not wins:
+        if "All submitted files match current records." in report:
+            result = "Already on the leaderboard"
+            action = ("Your coordinates match the current records. No new upload is needed. "
+                      "[View the leaderboard](https://gnikylime.github.io/GameofSloanes/).")
+        elif "Unlisted size" in report:
+            result = "Manual review needed for an unlisted size"
+            action = "Leave this request open for a maintainer."
+        else:
+            result = "Comparison complete — no new record"
+            action = ("No packing lowered the current coherence by at least 10⁻⁸. "
+                      "You can close this request or push revised files to retry.")
+        return f"**{result}**\n\n{action}\n\n{pending}\n\n{report}"
+    direct = sum(w["status"] == "submitted" for w in wins)
+    auto = len(wins) - direct
+    summary = f"{direct} submitted packing{'s' if direct != 1 else ''} improved the leaderboard"
+    if auto:
+        summary += f" plus {auto} AUTO record{'s' if auto != 1 else ''}"
+    return (f"✅ **{summary}**\n\n"
+            f"**Maintainer — [review the leaderboard update]({url})**. Approve checks if prompted, "
+            "select **Ready for review**, and merge only that update after review and passing checks.\n\n"
+            "**Contributor — your submission is awaiting review.** Leave it open. "
+            "After publication, the bot will link to the leaderboard and close this request if unchanged.\n\n"
+            f"{pending}\n\n{report}")
 
 
 def main():
@@ -127,14 +174,14 @@ def main():
     except ValueError as exc:
         # Never interpolate contributor text into shell commands or comments.
         message = str(exc) if isinstance(exc, CreditConflict) else re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
-        gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message
+        gh("pr", "comment", str(num), "--repo", REPO, "--body", "**Submission needs a correction**\n\n" + message
            + f"\n\n{HELP} [Submission instructions]({DIRECTIONS})"
            + "\n\nCorrect the description or push corrected files to this branch to retry. " + guidance)
         raise
     Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report)
     if not wins:
         gh("pr", "comment", str(num), "--repo", REPO, "--body",
-           report + "\n\n" + guidance + " Close this PR or push a revised packing to retry.")
+           input_message(wins, report))
         return
     current = api(f"pulls/{num}")
     if current["state"] != "open" or current["head"]["sha"] != head or current["body"] != pr["body"]:
@@ -152,9 +199,10 @@ def main():
     git("push", "origin", "HEAD:refs/heads/" + branch)
     url = gh("pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head", branch,
              "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n"
-             f"@gnikylime Please review this proposed leaderboard update.\n\n{report}")
+             f"@gnikylime Please review the records, source links and any proof claims. Approve checks if prompted, "
+             f"select **Ready for review**, then merge this update once checks pass.\n\n{report}")
     gh("pr", "comment", str(num), "--repo", REPO, "--body",
-       f"Packing improved. Review the generated draft {url}. {guidance} After publication, the bot will thank you and close this PR automatically if it is unchanged.\n\n{report}")
+       input_message(wins, report, url))
 
 
 if __name__ == "__main__":
