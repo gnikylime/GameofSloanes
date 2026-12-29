@@ -26,8 +26,8 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
 <ul>
 <li><b>Conjecture</b>: The frames of $8$ vectors in $C^3$ that result from removing a single vector from any of the known equiangular tight frames of $9$ vectors in $C^3$ are Grassmannian frames.</br><b>Sources</b>: [JKM19]<br>(independently conjectured by Henry Cohn)<br>○ Solved by Franciscus G. A. van den Berg [vdB26]. The optimal coherence is 1/2.</li>
 <li><b>Conjecture</b>: Assume that an equiangular tight frame of $d^2$ vectors in $C^d$ exists. Then removing one vector from that equiangular tight frame results in a Grassmannian frame of $d^2-1$ vectors in $C^d$.</br><b>Source</b>: Conjectured by Henry Cohn.<br>○ Solved by van den Berg [vdB26]. For $d\geq 3$ and $0\leq j\leq d-2$, any $d^2-j$ unit vectors have coherence at least $1/\sqrt{d+1}$. Deleting any $j$ vectors from a SIC attains this bound.</li>
-<li><b>Open problem (Emily J. King). When does deleting vectors preserve optimality?</b>
-<p>Deleting up to <i>d</i> − 2 vectors from a SIC in ℂ<sup><i>d</i></sup> preserves optimality [vdB26]. Similarly, after deleting up to <i>q</i> − 1 vectors from a complete set of mutually unbiased bases in ℂ<sup><i>q</i></sup>, more than <i>q</i>² vectors remain, so the orthoplex bound still certifies optimality.</p>
+<li><b>Open problem. When does deleting vectors preserve optimality?</b>
+<p>Deleting up to <i>d</i> − 2 vectors from a SIC in ℂ<sup><i>d</i></sup> preserves optimality [vdB26]. Similarly, after deleting up to <i>q</i> − 1 vectors from a complete set of mutually unbiased bases in ℂ<sup><i>q</i></sup> (<i>q</i> an odd prime power), more than <i>q</i>² vectors remain, so the orthoplex bound still certifies optimality.</p>
 <p><strong>Question.</strong> Suppose a packing of <i>N</i> lines attains the second or a higher-order Levenshtein bound. How many vectors can we delete while retaining optimality? In particular, which of the resulting AUTO entries are Grassmannian frames?</p>
 <p>Write <i>μ</i><sub>*</sub>(<i>d</i>, <i>n</i>) for the minimum coherence of <i>n</i> lines in ℂ<sup><i>d</i></sup>. For each example, what is the largest integer <i>j</i> for which the indicated equality holds?</p>
 <ul>
@@ -35,6 +35,7 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
 <li><i>μ</i><sub>*</sub>(5, 45 − <i>j</i>) = 1/2. The AUTO entries cover 1 ≤ <i>j</i> ≤ 6.</li>
 </ul>
 <p>Equality at a given <i>j</i> would certify every deletion of at most <i>j</i> vectors, since deleting vectors cannot increase coherence. The records at (4, 30) and (5, 38) already have strictly smaller coherence, so 9 and 6 are upper limits. The actual thresholds may be smaller.</p>
+<p>Open problem proposed by Game of Sloanes team. See also <a href="#ref-RJRR25">[RJRR25]</a>.</p>
 </li>
 <li><b>Conjecture</b>: The following is a Grassmannian frame of $5$ vectors in $C^3$:
   
@@ -435,6 +436,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 [MMA26] zzzcy #308 and MinMax Arena. <a href="https://minmaxarena.com/en/proofs/complex-projective-packing-d3-n5">P61 five complex lines in three dimensions: the optimum is proved</a> (6 October 2026). AI-assisted proof submission.</br>
 [MeDa14a] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems via sequential smooth optimization on the Grassmannian manifold.&rdquo; <i>IEEE Trans. Signal Process.</i> 62(5), 1305&ndash;1318 (2014)</br>
 [MeDa14b] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems.&rdquo; <a href="http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html">http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html</a></br>
+[RJRR25] <a name="ref-RJRR25"></a>S. Roca-Jerat and J. Román-Roche. &ldquo;A genetic algorithm to generate maximally orthogonal frames in complex space.&rdquo; <i>Mach. Learn.: Sci. Technol.</i> <b>6</b>, 035022 (2025). <a href="https://doi.org/10.1088/2632-2153/adf53d">DOI</a></br>
 [Sloane1] Neil J. A. Sloane: &ldquo;Spherical codes.&rdquo; <a href="http://neilsloane.com/packings/">http://neilsloane.com/packings/</a></br>
 [Sloane2] Neil J. A. Sloane: &ldquo;How to pack lines, planes, $3$-spaces, etc.&rdquo; <a href="http://neilsloane.com/grass/">http://neilsloane.com/grass/</a></br>
 [Sphere] Henry Cohn: <a href="https://spherical-codes.org/">Spherical Codes</a></br>
