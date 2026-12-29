@@ -44,7 +44,7 @@ GitHub/minmaxarena.com:
 - `Paper` accepts an arXiv abstract, DOI or Zenodo record page for an explanatory paper, e.g. `https://zenodo.org/records/24783190`. Use the numeric record page without a filename, query or fragment. A Zenodo posting alone does not establish peer review or Lean verification.
 - `GitHub/minmaxarena.com` accepts one GitHub repository or the MinMax Arena complex packing [problem page](https://minmaxarena.com/en/problems/complex-projective-packing). Prefer the specific instance, e.g. `https://minmaxarena.com/en/problems/complex-projective-packing/p61-d4-n11-v1`. The older `GitHub` label still works. Use only one label.
 - The checker validates link formats locally. It does not visit the links or download their contents.
-- Only the submitted size receives the requested symbol after review. Derived records keep the creator, cite the source and carry AUTO in Notes.
+- Only the submitted size receives the requested symbol after review. Derived records list AUTO in the Creator column. The filename and history retain the original creator label, and Notes retains any source links.
 
 ## Optional local check
 
