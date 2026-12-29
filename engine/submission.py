@@ -68,7 +68,7 @@ def prepare(root, pr, files, get_blob):
                 old = f"{scores[key]:.14g}" if key in scores else "—"
                 report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
             wins.extend(update(root, source, options["claim"], options["paper"], options["github"]))
-    report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before merging.")
+    report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before accepting a record.")
     if not wins:
         report.append("No automatic update. Unlisted sizes need maintainer review.")
     check(root)
@@ -85,18 +85,24 @@ def main():
     files = api(f"pulls/{num}/files?per_page=100")
     if not any(f["filename"].startswith("SubmittedPackings/") for f in files):
         return
+    if all(f["status"] == "removed" for f in files if f["filename"].startswith("SubmittedPackings/")):
+        return  # Maintainer cleanup has no candidates.
     if api(f"pulls/{num}")["head"]["sha"] != head:
         raise RuntimeError("Submission changed. Use the latest run.")
+    guidance = ("Do not merge this input PR. The audit blocks direct uploads by design. "
+                "Only a separate, reviewed leaderboard update can be merged.")
     try:
         wins, report = prepare(ROOT, pr, files, lambda sha: api(f"git/blobs/{sha}"))
     except ValueError as exc:
         # Never interpolate contributor text into shell commands or comments.
         message = re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
-        gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message)
+        gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message
+           + "\n\nCorrect the description or push corrected files to this branch to retry. " + guidance)
         raise
     Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report)
     if not wins:
-        gh("pr", "comment", str(num), "--repo", REPO, "--body", report)
+        gh("pr", "comment", str(num), "--repo", REPO, "--body",
+           report + "\n\n" + guidance + " Close this PR or push a revised packing to retry.")
         return
     current = api(f"pulls/{num}")
     if current["state"] != "open" or current["head"]["sha"] != head or current["body"] != pr["body"]:
@@ -116,7 +122,7 @@ def main():
     url = gh("pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head", branch,
              "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n{report}")
     gh("pr", "comment", str(num), "--repo", REPO, "--body",
-       f"Review the generated draft {url}. Do not merge this input PR.\n\n{report}")
+       f"Packing improved. Review the generated draft {url}. {guidance} Close this PR after the update merges.\n\n{report}")
 
 
 if __name__ == "__main__":
