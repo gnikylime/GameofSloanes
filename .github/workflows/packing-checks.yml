@@ -22,12 +22,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
+      - name: Reject unlogged or worse record changes
+        run: python engine/record_guard.py
       - name: Check scores, norms, links and exhaustive deletions
         run: |
           python engine/test_packings.py .
           cd engine
           python -c "from update_board import check, Path; check(Path('..'))"
-          python -m unittest test_update_board test_intake test_submission
+          python -m unittest test_update_board test_intake test_submission test_record_guard
       - name: Compare browser scores with every Python record
         run: |
           python engine/build_site.py _site
