@@ -42,8 +42,13 @@ class BoardTests(unittest.TestCase):
         self.assertEqual(update(self.root, self.source), [])
         self.assertEqual(self.board.read_text(), text)
 
+    def test_proposed_proof(self):
+        update(self.root, self.source, "proposed", "https://arxiv.org/abs/1907.07848")
+        self.assertEqual(self.board.read_text().count("&#9671;"), 1)
+        self.assertEqual(self.board.read_text().count("AUTO"), 2)
+
     def test_reject_bad_metadata(self):
-        for claim in ("conjectural", "proven"):
+        for claim in ("conjectural", "proposed", "proven"):
             with self.assertRaises(ValueError):
                 validate(claim, "", "https://github.com/test/example")
         with self.assertRaises(ValueError):

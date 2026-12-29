@@ -17,7 +17,7 @@ from packings import audit, evaluate, read, STEP
 REPO = "gnikylime/GameofSloanes"
 URL = f"https://github.com/{REPO}.git"
 BASE = "dev/packing-engine"
-SYMBOL = {"ordinary": "", "conjectural": "&#9651;", "proven": "&#9675;"}
+SYMBOL = {"ordinary": "", "conjectural": "&#9651;", "proposed": "&#9671;", "proven": "&#9675;"}
 PAPERS = "<h3>Papers</h3>"
 
 

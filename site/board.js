@@ -11,7 +11,7 @@ function render(){
     (!el('dim').value||r.d===Number(el('dim').value)) &&
     (!el('vectors').value||r.n===Number(el('vectors').value)) &&
     r.path.split('/').pop().toLowerCase().includes(text) &&
-    (!el('kind').value||(r.notes.match(/[○△]/)?.[0]??'none')===el('kind').value));
+    (!el('kind').value||(r.notes.match(/[○◇△]/)?.[0]??'none')===el('kind').value));
   rows.sort((a,b)=>direction*(key==='creator'?a.creator.localeCompare(b.creator):a[key]-b[key])||a.d-b.d||a.n-b.n);
   el('count').textContent=rows.length+' of '+records.length+' records';
   const body=document.querySelector('tbody');

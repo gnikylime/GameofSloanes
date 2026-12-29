@@ -68,7 +68,8 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
           <li> <b>Text File</b> contains a link to a .txt file with the best submitted packing formated as a newline-separated list of the $2 d n$ entries of the vectors, starting with the real parts of the first vector, then the real parts of the second vector, and so on until the imaginary parts of the last vector.</li>
           <li> <b>Notes</b> contain the following information:
             <ul>
-              <li> &#9675; indicates that the configuration is provably optimal.</li>
+              <li> &#9675; indicates an optimality proof published in a peer-reviewed journal or verified in Lean.</li>
+              <li> &#9671; indicates a publicly available proposed proof of optimality for which neither form of verification has been documented.</li>
               <li> &#9651; indicates that the configuration is conjectured to be optimal.</li>
               <li> When pertinent, a reference to a paper or website is listed.</li>
             </ul>

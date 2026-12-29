@@ -37,7 +37,8 @@ Paper:
 GitHub:
 ```
 
-- Choose `ordinary`, `conjectural` (△) or `proven` (○). Either optimality claim requires an explanatory paper. Include the relevant theorem or section in the text below the fields.
+- Choose `ordinary`, `conjectural` (△), `proposed` (◇) or `proven` (○). Every optimality claim requires an explanatory paper. Include the relevant theorem or section in the text below the fields.
+- Use ◇ for a publicly available proposed proof pending verification. For ○, provide a peer-reviewed journal publication or a Lean verification. Include the journal citation or a link to the Lean code and checking instructions below the fields. A maintainer reviews the evidence. AI involvement does not determine the symbol.
 - Paper accepts an HTTPS arXiv abstract link or DOI link. GitHub accepts an HTTPS repository URL. For ordinary records either link, both or neither may be supplied.
 - Only the submitted size receives the requested symbol after review. Derived records keep the creator, cite the source and carry AUTO in Notes.
 

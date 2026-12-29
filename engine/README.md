@@ -29,7 +29,7 @@ Additional options apply to both preview and publication.
 
 - `--github https://github.com/OWNER/REPOSITORY` links the code.
 - `--paper https://arxiv.org/abs/YYMM.NNNNN` or an HTTPS doi.org link adds a paper link to Notes and the Papers section.
-- `--claim conjectural` or `--claim proven` requires a paper. The default is ordinary. Check the paper and claim manually. Link validation only checks format. Derived rows cite the source without inheriting optimality.
+- `--claim conjectural`, `--claim proposed` (◇) or `--claim proven` (○) requires a paper. Reserve ○ for a proof published in a peer-reviewed journal or verified in Lean. The default is ordinary. Check the paper and claim manually. Link validation only checks format. Derived rows cite the source without inheriting optimality.
 
 ### Maintainer publication
 

@@ -8,7 +8,7 @@
 <header><div class="wrap"><nav><span>PROJECTIVE GEOMETRY</span><a href="https://github.com/gnikylime/GameofSloanes">GitHub ↗</a></nav>
 <h1>Game of Sloanes</h1>
 <p>Best known packings of <i>n</i> lines in ℂ<sup>d</sup>. The goal is to minimize the largest absolute inner product between distinct unit vectors. See [JKM19].</p>
-<a class="button" href="#checker">Check a packing ↓</a> <a class="guide" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">How to submit ↗</a> <a class="guide" href="#legend">Legend and Citations ↓</a>
+<a class="button" href="#checker">Check a packing ↓</a> <a class="guide" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">How to submit ↗</a> <a class="guide" href="#legend">Legend and Citations ↓</a> <a class="guide" href="#problems">Open problems ↓</a>
 </div></header>
 <main class="wrap">
 <h2 id="leaderboard">Leaderboard <small id="count" aria-live="polite"></small></h2>
@@ -16,14 +16,14 @@
 <label>Dimension d<select id="dim"><option value="">All</option></select></label>
 <label>Vectors n<input id="vectors" type="number" min="1" placeholder="Any"></label>
 <label>Creator or filename<input type="search" id="search" placeholder="e.g. BGMPV"></label>
-<label>Optimality<select id="kind"><option value="">All</option><option value="○">○ Proven</option><option value="△">△ Conjectural</option><option value="none">Unmarked</option></select></label>
+<label>Optimality<select id="kind"><option value="">All</option><option value="○">○ Verified</option><option value="◇">◇ Proof proposed</option><option value="△">△ Conjectural</option><option value="none">Unmarked</option></select></label>
 <button id="clear">Reset</button></div>
 <div class="scroll" tabindex="0" aria-label="Scrollable leaderboard"><table><thead><tr>
 <th><button data-key="d">d</button></th><th><button data-key="n">n</button></th>
 <th><button data-key="mu">Coherence</button></th><th><button data-key="bound">Lower bound</button></th>
 <th><button data-key="creator">Creator</button></th><th>Notes</th><th>Coordinates</th>
 </tr></thead><tbody></tbody></table></div>
-<p class="legend">○ Provably optimal &nbsp; · &nbsp; △ Conjecturally optimal &nbsp; · &nbsp; AUTO Derived by removing vectors</p>
+<p class="legend">○ Verified &nbsp; · &nbsp; ◇ Proof proposed &nbsp; · &nbsp; △ Conjecturally optimal &nbsp; · &nbsp; AUTO Derived by removing vectors</p>
 <section id="checker"><h2>Check a packing</h2>
 <p>Drop a text file here or choose one below. Your coordinates stay in this browser. A record requires an improvement of at least 10⁻⁸ before rounding.</p>
 <label class="drop">Packing file<input type="file" id="file" accept=".txt"></label>
@@ -41,7 +41,7 @@
 <dt>Coherence</dt><dd>The smallest coherence submitted for this dimension and number of vectors. A new record must lower it by at least 10⁻⁸ before rounding.</dd>
 <dt>Lower bound</dt><dd>The maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]) and volume bounds. The volume bound is <span style="white-space:nowrap"><i>μ</i> ≥ 1 − 2<i>n</i><sup>−1/(<i>d</i>−1)</sup></span>.</dd>
 <dt>Creator</dt><dd>New submissions use three to five letters. Some historical labels identify a construction or source.</dd>
-<dt>Notes</dt><dd>○ indicates proven optimality and △ indicates conjectured optimality. References link to supporting papers or websites.</dd>
+<dt>Notes</dt><dd>○ marks an optimality proof published in a peer-reviewed journal or verified in Lean. ◇ marks a publicly available proposed proof for which neither form of verification has been documented. △ marks conjectured optimality. References link to supporting papers or websites.</dd>
 <dt>Coordinates</dt><dd>Download 2<i>dn</i> real numbers, one per line. The real components of all unit vectors appear in vector order, followed by their imaginary components in the same order.</dd>
 </dl>
 <h3 id="creators">Creator labels and constructions</h3>
@@ -65,6 +65,49 @@
 <p>For optimal packings with <i>n</i> = <i>d</i>² and Julia code for computing further examples, see [Zauner.jl]. Related collections include [FSDH], [Grassl] and [Flamm]. For spherical codes, see [Sphere].</p>
 <h3 id="papers">Review paper</h3>
 <!-- bibliography -->
+<a href="#leaderboard">Back to the leaderboard ↑</a>
+</section>
+<section id="problems">
+<h2>Open Problems and Solved Conjectures</h2>
+<p>These questions come from the <a href="https://github.com/gnikylime/GameofSloanes#open-problems">original list of open problems</a>. We retain the original conjectures here so that solutions and their verification history can be recorded alongside them.</p>
+<aside><strong>Help verify a proof in Lean</strong>
+<p>We welcome Lean formalizations of proofs marked ◇. Please <a href="https://github.com/gnikylime/GameofSloanes/issues/new">open a GitHub issue</a> with the packing size, the paper and theorem, a link to the Lean source at a specific revision, and instructions for checking it.</p></aside>
+<article id="problem-3-8">
+<h3>Eight lines in ℂ³</h3>
+<p>Does removing any one vector from any known equiangular tight frame of nine vectors in ℂ³ leave a Grassmannian frame of eight vectors?</p>
+<p class="source">[JKM19] · Independently conjectured by Henry Cohn.</p>
+</article>
+<article id="problem-sic">
+<h3>Removing one vector from a maximal equiangular tight frame</h3>
+<p>Suppose an equiangular tight frame of <i>d</i>² vectors exists in ℂ<sup><i>d</i></sup>. Does deleting any one vector from such a frame always give a Grassmannian frame of <i>d</i>² − 1 vectors?</p>
+<p class="source">Conjectured by Henry Cohn.</p>
+</article>
+<article id="problem-3-5">
+<h3>Five lines in ℂ³</h3>
+<p>Do the columns of the following matrix form a Grassmannian frame?</p>
+<math display="block" aria-label="Three by five synthesis matrix"><mrow><mo>(</mo><mtable columnspacing="0.85em">
+<mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi></mtd><mtd><mi>c</mi></mtd></mtr>
+<mtr><mtd><mi>b</mi></mtd><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi><mi>w</mi></mtd><mtd><mi>c</mi><msup><mi>w</mi><mn>2</mn></msup></mtd></mtr>
+<mtr><mtd><mi>b</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>a</mi></mtd><mtd><mi>c</mi><msup><mi>w</mi><mn>2</mn></msup></mtd><mtd><mi>c</mi><mi>w</mi></mtd></mtr>
+</mtable><mo>)</mo></mrow></math>
+<div class="constants">
+<math display="block"><mi>a</mi><mo>=</mo><mfrac><mrow><msqrt><mn>13</mn></msqrt><mo>+</mo><msqrt><mn>2</mn><mo>+</mo><msqrt><mn>13</mn></msqrt></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>
+<math display="block"><mi>b</mi><mo>=</mo><msqrt><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></msqrt></math>
+<math display="block"><mi>c</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac></math>
+<math display="block"><mi>w</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup></math>
+</div>
+<p class="source">[JKM19]</p>
+</article>
+<article id="problem-5-85">
+<h3>85 lines in ℂ⁵</h3>
+<p>Is the <a href="CurrentBestPackings/5x85_BGMPV.txt" download>listed configuration of 85 vectors</a> a Grassmannian frame? It combines the root vectors of the 45 reflections of order two generating the unitary reflection group <i>W</i>(<i>K</i>₅) with 40 vectors, one from each antipodal pair of minimal vectors of the Coxeter–Todd lattice <i>O</i>₁₀.</p>
+<p class="source">△ Conjectural · [BGM+22]</p>
+</article>
+<article id="problem-subspaces">
+<h3>Bounds for subspace packings</h3>
+<p>How can the Levenshtein and Bukh–Cox bounds be generalized from line packings to arbitrary subspace packings?</p>
+<p class="source">[JKM19]</p>
+</article>
 <a href="#leaderboard">Back to the leaderboard ↑</a>
 </section>
 <footer>John Jasper, Emily J. King and Dustin G. Mixon · CC BY 4.0 · <a href="#papers">Papers and references</a>

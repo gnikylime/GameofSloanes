@@ -28,3 +28,11 @@ section .button{background:#15317e;color:white}footer{border-top:1px solid #cad5
 .reference:target{background:#eaf0ff;box-shadow:inset 3px 0 #15317e;padding-left:10px}
 #legend,.reference,#leaderboard{scroll-margin-top:18px}
 @media(max-width:620px){#legend dl,.reference{grid-template-columns:1fr;gap:4px}#legend dd{margin-bottom:10px}}
+#problems{scroll-margin-top:18px}
+#problems h3{font:normal 25px Georgia;color:#15317e;margin:0 0 12px}
+#problems article{border-top:1px solid #cad5ef;padding:24px 0 12px}
+#problems .source{font-size:15px;color:#42557c}
+#problems aside{background:#eff4ff;padding:18px;border-left:4px solid #15317e;margin:24px 0}
+#problems aside p{margin:4px 0 0}
+#problems math{font-size:1.15em;margin:8px 0}
+.constants{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;align-items:center;margin:15px 0}
