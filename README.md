@@ -31,7 +31,7 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
   $$\left(\matrix{ a & b & b & c & c \cr b & a & b & c w & cw^2 \cr b & b & a & cw^2 & cw}\right),$$
 <br>
 $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-a^2}{2}}, \quad c = \frac{1}{\sqrt{3}},\quad w=e^{2\pi i/3}.$$
-<b>Source</b>: [JKM19]</li>
+<b>Source</b>: [JKM19]<br>&#9671; Proposed proof of optimality [MMA26] with coherence $(\sqrt{13}-1)/6$.</li>
 <li><b>Conjecture</b>: The configuration of $85$ vectors in $C^5$ listed numerically in the leader board and explicitly constructed as the union of the root vectors corresponding to the $45$ $2$-reflections which generate the unitary reflection group $W(K_5)$ and $40$ vectors representing each antipodal pair of minimal vectors of the Coxeter-Todd lattice $O_{10}$ is a Grassmannian frame.</br><b>Source</b>: [BGM+22]</li>
 <li><b>Open Problem</b>: Generalize the Levenstein and Bukh-Cox bounds to general subspace packings.</br><b>Source</b>: [JKM19]</li>
 </ul>
@@ -143,7 +143,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>2</td><td>47</td><td>0.96413753</td><td>0.96125837</td><td>njas</td><td><a href="CurrentBestPackings/2x47_njas.txt">File</a></td><td></td></tr>
 <tr><td>2</td><td>48</td><td>0.96418159</td><td>0.96204127</td><td>njas</td><td><a href="CurrentBestPackings/2x48_njas.txt">File</a></td><td></td></tr>
 <tr><td>2</td><td>49</td><td>0.96609820</td><td>0.96278018</td><td>njas</td><td><a href="CurrentBestPackings/2x49_njas.txt">File</a></td><td></td></tr>
-<tr><td>3</td><td>5</td><td>0.43425855</td><td>0.41406779</td><td>dgm</td><td><a href="CurrentBestPackings/3x5_dgm.txt">File</a></td><td>&#9651;</td></tr>
+<tr><td>3</td><td>5</td><td>0.43425855</td><td>0.41406779</td><td>dgm</td><td><a href="CurrentBestPackings/3x5_dgm.txt">File</a></td><td>&#9671; [MMA26]</td></tr>
 <tr><td>3</td><td>6</td><td>0.44721360</td><td>0.44721360</td><td>etf</td><td><a href="CurrentBestPackings/3x6_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>7</td><td>0.47140452</td><td>0.47140452</td><td>etf</td><td><a href="CurrentBestPackings/3x7_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>8</td><td>0.50000000</td><td>0.48795004</td><td>AUTO</td><td><a href="CurrentBestPackings/3x8_AUTO.txt">File</a></td><td>&#9651;</td></tr>
@@ -422,6 +422,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 [GPTIver] Chat GPT prompted by Joey Iverson: &ldquo;Computing Levenshtein bounds for complex line packings&rdquo; <a href="site/papers/complex-levenshtein.pdf">[PDF]</a></br>
 [Grassl] Markus Grassl and Andrew J. Scott: &ldquo;SIC-POVMs&rdquo; <a href="http://sicpovm.markus-grassl.de/">http://sicpovm.markus-grassl.de/</a></br>
 [KlRo04] Andreas Klappenecker and Martin R&ouml;tteler: &ldquo;Constructions of mutually unbiased bases.&rdquo; (2004) in <i>Finite fields and applications</i>, <i>Lecture Notes in Comput. Sci.</i> 2948, 137&ndash;144, Springer, Berlin. <a href="https://arxiv.org/abs/quant-ph/0309120">[arXiv]</a></br>
+[MMA26] zzzcy #308 and MinMax Arena. <a href="https://minmaxarena.com/en/proofs/complex-projective-packing-d3-n5">P61 five complex lines in three dimensions: the optimum is proved</a> (6 October 2026). AI-assisted proof submission.</br>
 [MeDa14a] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems via sequential smooth optimization on the Grassmannian manifold.&rdquo; <i>IEEE Trans. Signal Process.</i> 62(5), 1305&ndash;1318 (2014)</br>
 [MeDa14b] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems.&rdquo; <a href="http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html">http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html</a></br>
 [Sloane1] Neil J. A. Sloane: &ldquo;Spherical codes.&rdquo; <a href="http://neilsloane.com/packings/">http://neilsloane.com/packings/</a></br>
