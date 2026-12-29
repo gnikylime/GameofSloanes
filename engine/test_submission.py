@@ -38,6 +38,18 @@ class Submissions(unittest.TestCase):
         self.assertEqual(wins, [])
         self.assertIn("No automatic update", report)
 
+    def test_no_mention_without_improvement(self):
+        event = self.root/"event"
+        event.write_text(json.dumps(dict(number=42, pull_request=self.pr)))
+        env = dict(GITHUB_EVENT_PATH=str(event), GITHUB_STEP_SUMMARY=str(self.root/"summary"),
+                   GITHUB_RUN_ID="51", GITHUB_RUN_ATTEMPT="1")
+        with patch.dict(os.environ, env), patch.object(sub, "api", side_effect=[
+                self.files, self.pr, self.blob]), patch.object(sub, "gh") as gh:
+            sub.main()
+        gh.assert_called_once()
+        self.assertIn("No automatic update", gh.call_args.args[-1])
+        self.assertNotIn("@gnikylime", gh.call_args.args[-1])
+
     def test_feedback_and_cleanup(self):
         event = self.root/"event"
         self.pr["body"] = "Claim: ordinary\nPaper:\nGitHub: https://example.org"
@@ -48,6 +60,7 @@ class Submissions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sub.main()
             self.assertIn("SUBMISSION_INSTRUCTIONS.md", gh.call_args.args[-1])
+            self.assertNotIn("@gnikylime", gh.call_args.args[-1])
             self.assertIn("retry", gh.call_args.args[-1])
             self.assertIn("Do not merge", gh.call_args.args[-1])
         self.files[0]["status"] = "removed"
@@ -79,6 +92,10 @@ class Submissions(unittest.TestCase):
                                        branch="packing/submission-42-51-1"))
         self.assertIn('data-creator="ABCDE">Ada, with Claude.', (self.root/"README.md").read_text())
         self.assertIn("--draft",gh.call_args_list[0].args)
+        body = gh.call_args_list[0].args[-1]
+        self.assertTrue(body.startswith("Source #42 at " + "a"*40 + "."))
+        self.assertEqual(body.count("@gnikylime"), 1)
+        self.assertNotIn("@gnikylime", gh.call_args_list[-1].args[-1])
         self.assertIn("HEAD:refs/heads/packing/submission-42-51-1",git.call_args.args[0])
         self.assertTrue((folder/"2x4_ABCDE.txt").exists())
 

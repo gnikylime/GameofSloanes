@@ -151,7 +151,8 @@ def main():
         "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", title)
     git("push", "origin", "HEAD:refs/heads/" + branch)
     url = gh("pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head", branch,
-             "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n{report}")
+             "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n"
+             f"@gnikylime Please review this proposed leaderboard update.\n\n{report}")
     gh("pr", "comment", str(num), "--repo", REPO, "--body",
        f"Packing improved. Review the generated draft {url}. {guidance} After publication, the bot will thank you and close this PR automatically if it is unchanged.\n\n{report}")
 
