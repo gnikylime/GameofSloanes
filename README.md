@@ -73,6 +73,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
               <li> bmem: Bastien Massion and Estelle Massart. </li>
               <li> BGM+22: From the paper [BGM+22].</li>
               <li> CID+21: From the paper [CID+21]. (Has since been knocked off the leader board.)</li>
+              <li> ral: Rafael Amichis Luengo. <a href="https://github.com/tretoef-estrella/sloane-coherence-records">Packing data</a> (<a href="site/ral-license.txt">MIT license</a>).</li>
               <li> oai: ChatGPT Pro prompted by Dustin G. Mixon</li>
             </ul>
           </li>
@@ -245,9 +246,9 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>4</td><td>45</td><td>0.63206547</td><td>0.59897106</td><td>bmem</td><td><a href="CurrentBestPackings/4x45_bmem.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>46</td><td>0.63583204</td><td>0.60274316</td><td>hlc</td><td><a href="CurrentBestPackings/4x46_hlc.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>47</td><td>0.63981695</td><td>0.60634728</td><td>hlc</td><td><a href="CurrentBestPackings/4x47_hlc.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>48</td><td>0.64342772</td><td>0.60979106</td><td>hlc</td><td><a href="CurrentBestPackings/4x48_hlc.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>48</td><td>0.64342550</td><td>0.60979106</td><td>ral</td><td><a href="CurrentBestPackings/4x48_ral.txt">File</a></td><td><a href="https://github.com/tretoef-estrella/sloane-coherence-records">GitHub</a></td></tr>
 <tr><td>4</td><td>49</td><td>0.64632850</td><td>0.61308219</td><td>hlc</td><td><a href="CurrentBestPackings/4x49_hlc.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>64</td><td>0.68716020</td><td>0.64867751</td><td>hlc</td><td><a href="CurrentBestPackings/4x64_hlc.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>64</td><td>0.68703393</td><td>0.64867751</td><td>ral</td><td><a href="CurrentBestPackings/4x64_ral.txt">File</a></td><td><a href="https://github.com/tretoef-estrella/sloane-coherence-records">GitHub</a></td></tr>
 <tr><td>5</td><td>7</td><td>0.26635681</td><td>0.26447408</td><td>dgm</td><td><a href="CurrentBestPackings/5x7_dgm.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>8</td><td>0.29520808</td><td>0.29277002</td><td>hlc</td><td><a href="CurrentBestPackings/5x8_hlc.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>9</td><td>0.32011714</td><td>0.31622777</td><td>hlc</td><td><a href="CurrentBestPackings/5x9_hlc.txt">File</a></td><td></td></tr>
@@ -411,7 +412,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
     </tbody>
   </table>
 </div>
-<div><p>Last updated: 2026-04-21.</p></div>
+<div><p>Last updated: 2026-12-28.</p></div>
 
 
 
