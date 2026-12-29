@@ -34,12 +34,15 @@ Use the three lines below as plain text. Leave unused links blank. Use one set o
 ```text
 Claim: ordinary
 Paper:
-GitHub:
+GitHub/minmaxarena.com:
 ```
 
 - Choose `ordinary`, `conjectural` (△), `proposed` (◇) or `proven` (○). Every optimality claim requires an explanatory paper. Include the relevant theorem or section in the text below the fields.
 - Use ◇ for a publicly available proposed proof pending verification. For ○, provide a peer-reviewed journal publication or a Lean verification. Include the journal citation or a link to the Lean code and checking instructions below the fields. A maintainer reviews the evidence. AI involvement does not determine the symbol.
-- Paper accepts an HTTPS arXiv abstract link or DOI link. GitHub accepts an HTTPS repository URL. For ordinary records either link, both or neither may be supplied.
+- For ordinary records, either link, both or neither may be supplied. Use HTTPS only.
+- `Paper` accepts an arXiv abstract, DOI or Zenodo record page for an explanatory paper, e.g. `https://zenodo.org/records/24783190`. Use the numeric record page without a filename, query or fragment. A Zenodo posting alone does not establish peer review or Lean verification.
+- `GitHub/minmaxarena.com` accepts one GitHub repository or the MinMax Arena complex packing [problem page](https://minmaxarena.com/en/problems/complex-projective-packing). Prefer the specific instance, e.g. `https://minmaxarena.com/en/problems/complex-projective-packing/p61-d4-n11-v1`. The older `GitHub` label still works. Use only one label.
+- The checker validates link formats locally. It does not visit the links or download their contents.
 - Only the submitted size receives the requested symbol after review. Derived records keep the creator, cite the source and carry AUTO in Notes.
 
 ## Optional local check

@@ -25,14 +25,15 @@ function render(){
       link(cell,'#tammes',r.bound).title='Sources for this lower bound';
     }
     const notes=tr.insertCell();
-    const label=r.links.length?r.notes.replace(/Source paper|Paper|GitHub/g,'').trim():r.notes;
+    const label=r.links.length?r.notes.replace(/Source paper|Paper|GitHub|minmaxarena\.com/g,'').trim():r.notes;
     for(const part of label.split(/(\[[A-Za-z0-9+.]+\])/)){
       if(part.startsWith('[')) link(notes,'#ref-'+part.slice(1,-1),part);
       else notes.append(part);
     }
     for(const url of r.links){
       notes.append(' ');
-      link(notes,url,url.startsWith('https://github.com/')?'GitHub':'Paper');
+      const source = url.startsWith('https://minmaxarena.com/') ? 'minmaxarena.com' : 'GitHub';
+      link(notes,url,url.startsWith('#') ? 'Paper' : source);
     }
     link(tr.insertCell(),r.path,r.path.split('/').pop()).download='';
   }

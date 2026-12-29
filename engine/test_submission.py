@@ -58,3 +58,26 @@ class Submissions(unittest.TestCase):
         self.assertIn("--draft",gh.call_args_list[0].args)
         self.assertIn("HEAD:refs/heads/packing/submission-42-51-1",git.call_args.args[0])
         self.assertTrue((folder/"2x4_ABCDE.txt").exists())
+
+
+class SubmissionLinks(unittest.TestCase):
+    def test_sources(self):
+        from update_board import validate
+        paper = "https://zenodo.org/records/24783190"
+        arena = "https://minmaxarena.com/en/problems/complex-projective-packing"
+        for label in ("GitHub", "GitHub/minmaxarena.com"):
+            for url in (arena, arena + "/p61-d4-n11-v1", "https://github.com/example/repo"):
+                fields = sub.metadata(f"Paper: {paper}\n{label}: {url}")
+                self.assertEqual(fields["github"], url)
+                validate("proposed", fields["paper"], fields["github"])
+        with self.assertRaises(ValueError):
+            sub.metadata(f"GitHub: {arena}\nGitHub/minmaxarena.com: {arena}")
+        for bad in (paper + "/files/a.pdf", paper + "?download=1", paper + "#x",
+                    paper.replace("org", "org.example"), paper.replace("https", "http"), arena):
+            with self.assertRaises(ValueError):
+                validate("ordinary", bad, "")
+        for bad in (arena + "/download", arena + "?x", arena.replace("com/", "com@evil.org/"), paper):
+            with self.assertRaises(ValueError):
+                validate("ordinary", "", bad)
+        with self.assertRaises(ValueError):
+            validate("proven", "", arena)

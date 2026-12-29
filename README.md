@@ -19,6 +19,7 @@ For a review of results about complex Grassmannian frames, see the paper [JKM19]
 <p>If you have a collection of $n$ vectors in $C^d$ which has a better coherence (to at least the eighth decimal point) than the current record, we welcome you to submit it.  We will accept sporadic packings for $d$ and $n$ not listed above if there is evidence that the packing is truly optimal. <br>
 Submissions must be in the following format. A .txt file consisting of a newline-separated list of the $2 d n$ entries of the (unit-norm) vectors, starting with the real parts of the components of the first vector, then the real parts of the components of the second vector, and so on before working through the imaginary parts of each vector.<br>
 The filenames must be of the form `dxn_init.txt`, where `d` is the dimension, `n` is the number of vectors and `init` is a label of three to five letters (A–Z or a–z) for the Creator column. For example, `5x85_BGMPV.txt` lists `BGMPV` as the creator.<br>
+Use <code>Paper</code> for an arXiv abstract, DOI or Zenodo record page and <code>GitHub/minmaxarena.com</code> for a GitHub repository or MinMax Arena complex packing page. Every optimality claim requires an explanatory paper.<br>
 See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researchers and AI assistants</a>. Open a pull request adding only new files in <code>SubmittedPackings/</code>.  If you would like to send additional information, write to our Gmail account asongofvectorsandangles.</p>
 
 <h3>Open Problems</h3>
