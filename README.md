@@ -19,7 +19,7 @@ For a review of results about complex Grassmannian frames, see the paper [JKM19]
 <p>If you have a collection of $n$ vectors in $C^d$ which has a better coherence (to at least the eighth decimal point) than the current record, we welcome you to submit it.  We will accept sporadic packings for $d$ and $n$ not listed above if there is evidence that the packing is truly optimal. <br>
 Submissions must be in the following format. A .txt file consisting of a newline-separated list of the $2 d n$ entries of the (unit-norm) vectors, starting with the real parts of the components of the first vector, then the real parts of the components of the second vector, and so on before working through the imaginary parts of each vector.<br>
 The filenames must be of the form `dxn_init.txt`, where `d` is the dimension, `n` is the number of vectors and `init` is a label of three to five letters (A–Z or a–z) for the Creator column. For example, `5x85_BGMPV.txt` lists `BGMPV` as the creator.<br>
-Use <code>Paper</code> for an arXiv abstract, DOI or Zenodo record page and <code>GitHub/minmaxarena.com</code> for a GitHub repository or MinMax Arena complex packing page. Every optimality claim requires an explanatory paper.<br>
+Use <code>Paper</code> for an arXiv abstract, DOI or Zenodo record page and <code>GitHub/minmaxarena.com</code> for a GitHub repository or MinMax Arena complex packing page. The optional <code>Additional note</code> field adds a plain-text credit of up to 100 characters to the creator legend. Every optimality claim requires an explanatory paper.<br>
 See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researchers and AI assistants</a>. Open a pull request adding only new files in <code>SubmittedPackings/</code>.</p>
 
 <h3>Open Problems</h3>
@@ -87,6 +87,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
               <li> sol: Submitted by Dustin G. Mixon · <a href="https://github.com/gnikylime/GameofSloanes/pull/14">PR #14</a></li>
               <li> ral: Rafael Amichis Luengo. <a href="https://github.com/tretoef-estrella/sloane-coherence-records">Packing data</a> (<a href="site/ral-license.txt">MIT license</a>).</li>
               <li> oai: ChatGPT Pro prompted by Dustin G. Mixon</li>
+              <!-- creator credits -->
             </ul>
           </li>
           <li> <b>Text File</b> contains a link to a .txt file with the best submitted packing formated as a newline-separated list of the $2 d n$ entries of the vectors, starting with the real parts of the first vector, then the real parts of the second vector, and so on until the imaginary parts of the last vector.</li>
@@ -323,7 +324,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>22</td><td>0.35955441</td><td>0.35634832</td><td>hlc</td><td><a href="CurrentBestPackings/6x22_hlc.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>23</td><td>0.36537169</td><td>0.35887028</td><td>hlc</td><td><a href="CurrentBestPackings/6x23_hlc.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>24</td><td>0.36594201</td><td>0.36115756</td><td>SGO</td><td><a href="CurrentBestPackings/6x24_SGO.txt">File</a></td><td><a href="https://github.com/shivanggoria/24-lines">GitHub</a></td></tr>
-<tr><td>6</td><td>25</td><td>0.37267800</td><td>0.36324158</td><td>AUTO</td><td><a href="CurrentBestPackings/6x25_AUTO.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>25</td><td>0.36594201</td><td>0.36324158</td><td>JJK</td><td><a href="CurrentBestPackings/6x25_JJK.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>26</td><td>0.37267800</td><td>0.36514837</td><td>AUTO</td><td><a href="CurrentBestPackings/6x26_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>27</td><td>0.37267800</td><td>0.36689969</td><td>AUTO</td><td><a href="CurrentBestPackings/6x27_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>28</td><td>0.37267800</td><td>0.36851387</td><td>AUTO</td><td><a href="CurrentBestPackings/6x28_AUTO.txt">File</a></td><td></td></tr>
@@ -339,15 +340,15 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>38</td><td>0.41673032</td><td>0.40824829</td><td>bmea</td><td><a href="CurrentBestPackings/6x38_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
 <tr><td>6</td><td>39</td><td>0.42155507</td><td>0.40824829</td><td>kfr</td><td><a href="CurrentBestPackings/6x39_kfr.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>40</td><td>0.42447041</td><td>0.40824829</td><td>seng</td><td><a href="CurrentBestPackings/6x40_seng.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>41</td><td>0.42928569</td><td>0.40824829</td><td>krf</td><td><a href="CurrentBestPackings/6x41_krf.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>41</td><td>0.42895410</td><td>0.40824829</td><td>JJK</td><td><a href="CurrentBestPackings/6x41_JJK.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>42</td><td>0.43116291</td><td>0.40824829</td><td>bmea</td><td><a href="CurrentBestPackings/6x42_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
-<tr><td>6</td><td>43</td><td>0.44034431</td><td>0.41217007</td><td>seng</td><td><a href="CurrentBestPackings/6x43_seng.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>43</td><td>0.44034418</td><td>0.41217007</td><td>JJK</td><td><a href="CurrentBestPackings/6x43_JJK.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>44</td><td>0.44095855</td><td>0.41585133</td><td>AUTO</td><td><a href="CurrentBestPackings/6x44_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>45</td><td>0.44095855</td><td>0.41931393</td><td>AUTO</td><td><a href="CurrentBestPackings/6x45_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>46</td><td>0.44095855</td><td>0.42257713</td><td>AUTO</td><td><a href="CurrentBestPackings/6x46_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>47</td><td>0.44095855</td><td>0.42565792</td><td>AUTO</td><td><a href="CurrentBestPackings/6x47_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>48</td><td>0.44095855</td><td>0.42857143</td><td>rfd</td><td><a href="CurrentBestPackings/6x48_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
-<tr><td>6</td><td>49</td><td>0.46307493</td><td>0.43133109</td><td>seng</td><td><a href="CurrentBestPackings/6x49_seng.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>49</td><td>0.46268758</td><td>0.43133109</td><td>JJK</td><td><a href="CurrentBestPackings/6x49_JJK.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>9</td><td>0.19601846</td><td>0.19428362</td><td>JJ</td><td><a href="CurrentBestPackings/7x9_JJ.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>10</td><td>0.22157245</td><td>0.21951220</td><td>hlc</td><td><a href="CurrentBestPackings/7x10_hlc.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>11</td><td>0.23931889</td><td>0.23904572</td><td>hlc</td><td><a href="CurrentBestPackings/7x11_hlc.txt">File</a></td><td></td></tr>
