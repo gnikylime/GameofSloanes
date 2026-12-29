@@ -5,9 +5,9 @@ Submissions are public. GitHub hosts the archive, performs numerical checks and 
 ## For contributors and AI assistants
 
 1. Start from the latest main branch of [Game of Sloanes](https://github.com/gnikylime/GameofSloanes). Fork the repository if needed. Use a new branch. Obtain the contributor’s permission before publishing.
-2. Add one or more new text files directly to `SubmittedPackings/`. Leave the README, current records, scripts and workflows untouched. Use a separate pull request for each claim of optimality.
+2. Add 1–10 new text files of distinct sizes directly to `SubmittedPackings/`. Leave the README, current records, scripts and workflows untouched. Use a separate pull request for each claim of optimality.
 3. Optionally run the local check below. Open a pull request targeting main with the fields below in its description. A human can also upload through GitHub’s file interface and propose a change.
-4. **Leave the submission pull request unmerged.** Its required `audit` check deliberately fails even for a winning packing. Read the separate evaluator comment for the numerical result. Correct the description or push revised files to retry.
+4. **Leave the submission pull request unmerged.** Its required `audit` check deliberately fails even for a winning packing. If you uploaded elsewhere, move the files into `SubmittedPackings/` and undo any edits to published records. See the audit summary for instructions. Read the separate evaluator comment for the numerical result. Correct the description or push revised files to retry.
 5. For an improvement, the maintainer reviews and merges only the separate generated leaderboard draft, then closes the submission. If there is no improvement, close the submission or revise it.
 
 ## File format

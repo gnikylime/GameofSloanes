@@ -10,7 +10,7 @@ concurrency:
 permissions: {}
 jobs:
   evaluate:
-    if: github.repository == 'gnikylime/GameofSloanes' && github.event.pull_request.changed_files <= 10
+    if: github.repository == 'gnikylime/GameofSloanes'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
