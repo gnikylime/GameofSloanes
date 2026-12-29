@@ -25,8 +25,8 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
 <h3>Open Problems</h3>
 <p>
 <ul>
-<li><b>Conjecture</b>: The frames of $8$ vectors in $C^3$ that result from removing a single vector from any of the known equiangular tight frames of $9$ vectors in $C^3$ are Grassmannian frames.</br><b>Sources</b>: [JKM19]<br>(independently conjectured by Henry Cohn)<br>○ Solved by Franciscus G. A. van den Berg [vdB26]. The optimal coherence is 1/2.</li>
-<li><b>Conjecture</b>: Assume that an equiangular tight frame of $d^2$ vectors in $C^d$ exists. Then removing one vector from that equiangular tight frame results in a Grassmannian frame of $d^2-1$ vectors in $C^d$.</br><b>Source</b>: Conjectured by Henry Cohn.<br>○ Solved by van den Berg [vdB26]. For $d\geq 3$ and $0\leq j\leq d-2$, any $d^2-j$ unit vectors have coherence at least $1/\sqrt{d+1}$. Deleting any $j$ vectors from a SIC attains this bound.</li>
+<li><b>Conjecture (solved)</b>: The frames of $8$ vectors in $C^3$ that result from removing a single vector from any of the known equiangular tight frames of $9$ vectors in $C^3$ are Grassmannian frames.</br><b>Sources</b>: [JKM19]<br>(independently conjectured by Henry Cohn)<br>○ Solved by Franciscus G. A. van den Berg [vdB26]. The optimal coherence is 1/2.</li>
+<li><b>Conjecture (solved)</b>: Assume that an equiangular tight frame of $d^2$ vectors in $C^d$ exists. Then removing one vector from that equiangular tight frame results in a Grassmannian frame of $d^2-1$ vectors in $C^d$.</br><b>Source</b>: Conjectured by Henry Cohn.<br>○ Solved by van den Berg [vdB26]. For $d\geq 3$ and $0\leq j\leq d-2$, any $d^2-j$ unit vectors have coherence at least $1/\sqrt{d+1}$. Deleting any $j$ vectors from a SIC attains this bound.</li>
 <li><b>Open problem. When does deleting vectors preserve optimality?</b>
 <p>Deleting up to <i>d</i> − 2 vectors from a SIC in ℂ<sup><i>d</i></sup> preserves optimality [vdB26]. Similarly, after deleting up to <i>q</i> − 1 vectors from a complete set of mutually unbiased bases in ℂ<sup><i>q</i></sup> (<i>q</i> an odd prime power), more than <i>q</i>² vectors remain, so the orthoplex bound still certifies optimality.</p>
 <p><strong>Question.</strong> Suppose a packing of <i>n</i> lines attains the second or a higher-order Levenshtein bound. How many vectors can we delete while retaining optimality? In particular, which of the resulting AUTO entries are Grassmannian frames?</p>
@@ -38,7 +38,7 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
 <p>Equality at a given <i>j</i> would certify every deletion of at most <i>j</i> vectors, since deleting vectors cannot increase coherence. The records at (4, 30) and (5, 38) already have strictly smaller coherence, so 9 and 6 are upper limits. The actual thresholds may be smaller.</p>
 <p>Open problem proposed by Game of Sloanes team. See also <a href="#ref-RJRR25">[RJRR25]</a>.</p>
 </li>
-<li><b>Conjecture</b>: The following is a Grassmannian frame of $5$ vectors in $C^3$:
+<li><b>Conjecture (putatively solved)</b>: The following is a Grassmannian frame of $5$ vectors in $C^3$:
   
   $$\left(\matrix{ a & b & b & c & c \cr b & a & b & c w & cw^2 \cr b & b & a & cw^2 & cw}\right),$$
 <br>
