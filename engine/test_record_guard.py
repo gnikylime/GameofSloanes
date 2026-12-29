@@ -1,12 +1,16 @@
 import json
-from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 from record_guard import compare
 from update_board import update
+
+LATER_2X5 = json.dumps({"file": "2x5_OLD.txt", "replaced": "2x5_X.txt",
+                        "previous": 1.5, "coherence": 1.0})
+REWRITE = "packing-history.jsonl may not edit, remove or reorder existing lines."
 
 
 def write_board(root):
@@ -21,7 +25,7 @@ def write_board(root):
                     '<td></td></tr>')
     (root / "README.md").write_text("\n".join(rows) + "\nLast updated: 2026-01-01\n<h3>Papers</h3>")
     (root / "packing-history.jsonl").write_text(json.dumps(
-        dict(file="2x4_OLD.txt", replaced="2x4_X.txt", previous=1.5, coherence=1.0)) + "\n")
+        {"file": "2x4_OLD.txt", "replaced": "2x4_X.txt", "previous": 1.5, "coherence": 1.0}) + "\n")
 
 
 def write_packing(path, degrees):
@@ -60,7 +64,7 @@ class RecordGuardTests(unittest.TestCase):
         update(self.base, self.source)
         errors = compare(self.base, self.head)
         self.assertTrue(any("2x6: record changed" in e for e in errors), errors)
-        self.assertIn("packing-history.jsonl may only gain lines at the end.", errors)
+        self.assertIn(REWRITE, errors)
 
     def test_regression_with_forged_history(self):
         best = update(self.base, self.source)[0]
@@ -72,8 +76,8 @@ class RecordGuardTests(unittest.TestCase):
         readme = head / "README.md"
         readme.write_text(readme.read_text().replace(best["file"], "2x6_BAD.txt"))
         with (head / "packing-history.jsonl").open("a") as stream:
-            print(json.dumps(dict(file="2x6_BAD.txt", replaced=best["file"],
-                                  previous=best["coherence"], coherence=1.0)), file=stream)
+            print(json.dumps({"file": "2x6_BAD.txt", "replaced": best["file"],
+                              "previous": best["coherence"], "coherence": 1.0}), file=stream)
         errors = compare(self.base, head)
         self.assertEqual(len(errors), 1)
         self.assertIn("does not improve", errors[0])
@@ -90,8 +94,22 @@ class RecordGuardTests(unittest.TestCase):
 
     def test_history_rewrite(self):
         self.log.write_text(self.log.read_text().replace("1.5", "1.25"))
-        self.assertEqual(compare(self.base, self.head),
-                         ["packing-history.jsonl may only gain lines at the end."])
+        self.assertEqual(compare(self.base, self.head), [REWRITE])
+
+    def test_merge_inserts_lines_before_newer_main_lines(self):
+        for root in (self.base, self.head):
+            with (root / "packing-history.jsonl").open("a") as stream:
+                print(LATER_2X5, file=stream)
+        update(self.head, self.source)
+        lines = self.log.read_text().splitlines()
+        self.log.write_text("\n".join([lines[0], *lines[2:], lines[1]]) + "\n")
+        self.assertEqual(compare(self.base, self.head), [])
+
+    def test_history_reorder(self):
+        with (self.base / "packing-history.jsonl").open("a") as stream:
+            print(LATER_2X5, file=stream)
+        self.log.write_text(LATER_2X5 + "\n" + self.log.read_text())
+        self.assertEqual(compare(self.base, self.head), [REWRITE])
 
     def test_removed_row(self):
         readme = self.head / "README.md"
@@ -102,13 +120,13 @@ class RecordGuardTests(unittest.TestCase):
 
     def test_history_without_record_change(self):
         with self.log.open("a") as stream:
-            print(json.dumps(dict(file="2x9_NEW.txt", replaced="", previous=1, coherence=0.5)),
+            print(json.dumps({"file": "2x9_NEW.txt", "replaced": "", "previous": 1, "coherence": 0.5}),
                   file=stream)
         self.assertIn("2x9: history entries need a record", compare(self.base, self.head)[0])
 
     def test_incomplete_history_line(self):
         with self.log.open("a") as stream:
-            print(json.dumps(dict(file="2x6_NEW.txt")), file=stream)
+            print(json.dumps({"file": "2x6_NEW.txt"}), file=stream)
         with self.assertRaisesRegex(ValueError, "line 2 lacks"):
             compare(self.base, self.head)
 

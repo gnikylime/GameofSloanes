@@ -55,7 +55,7 @@ The loopback server is for local testing. Before public deployment, use a produc
 
 The Packing checks workflow runs read-only on pushes and pull requests involving main or dev/packing-engine. It tests the board, updater and submission endpoints. It does not publish entries.
 
-The workflow's first step, engine/record_guard.py, compares the board with the parent commit. Every changed record must improve its predecessor by at least 1e-8 and match new lines appended to packing-history.jsonl, which may not be rewritten. Rows may not be removed. Records with unchanged files and scores, such as edited notes, need no history line.
+The workflow's first step, engine/record_guard.py, compares the board with the parent commit. Every changed record must improve its predecessor by at least 1e-8 and match new lines in packing-history.jsonl. Existing lines may not be edited, removed or reordered, but a merge may place new lines before newer lines from main. Rows may not be removed. Records with unchanged files and scores, such as edited notes, need no history line.
 
 ## GitHub-only operation
 

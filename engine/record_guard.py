@@ -4,14 +4,14 @@ Usage: python engine/record_guard.py [BASE_REVISION]   (default HEAD^1)
 """
 import io
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tarfile
 import tempfile
+from pathlib import Path
 
-from packings import ROW, gram, improves, read, STEP
+from packings import ROW, STEP, gram, improves, read
 
 ROOT = Path(__file__).resolve().parents[1]
 SAME = 1e-12
@@ -53,8 +53,8 @@ def check_record(key, before, after, entries):
     if not entries:
         if new_file == old_file and abs(new_mu - old_mu) <= SAME:
             return []
-        return [f"{label}: record changed from {old_file} ({old_mu:.15g}) to {new_file} "
-                f"({new_mu:.15g}) without a packing-history.jsonl entry."]
+        return [(f"{label}: record changed from {old_file} ({old_mu:.15g}) to {new_file} "
+                 f"({new_mu:.15g}) without a packing-history.jsonl entry.")]
     errors = []
     file, mu = old_file, old_mu
     for entry in entries:
@@ -76,11 +76,15 @@ def compare(base, head):
     old, new = board(base), board(head)
     before, after = history(base), history(head)
     errors = []
-    if after[:len(before)] != before:
-        errors.append("packing-history.jsonl may only gain lines at the end.")
-    added = {}
-    for entry in after[len(before):]:
-        added.setdefault(size(entry["file"]), []).append(entry)
+    kept, added = 0, {}
+    for entry in after:
+        if kept < len(before) and entry == before[kept]:
+            kept += 1
+        else:
+            added.setdefault(size(entry["file"]), []).append(entry)
+    if kept < len(before):
+        errors.append("packing-history.jsonl may not edit, remove or reorder existing lines.")
+        added = {}
     for key in sorted(old.keys() - new.keys()):
         errors.append(f"{key[0]}x{key[1]} was removed from the table.")
     for key in sorted((old.keys() & new.keys()) | added.keys()):
