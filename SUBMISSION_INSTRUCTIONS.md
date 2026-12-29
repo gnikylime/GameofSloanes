@@ -30,12 +30,13 @@ Automatic checks cover existing records with d ≥ 2 and n ≥ d+2. Use at most 
 
 ## Pull request description
 
-Use the three lines below as plain text. Leave unused links blank. Use one set of links for the entire request.
+Use the template below as plain text. Leave unused links blank. Use one set of links for the entire request.
 
 ```text
 Claim: ordinary
 Paper:
 GitHub/minmaxarena.com:
+Additional note:
 ```
 
 - Choose `ordinary`, `conjectural` (△), `proposed` (◇) or `proven` (○). Every optimality claim requires an explanatory paper. Include the relevant theorem or section in the text below the fields.
@@ -43,6 +44,10 @@ GitHub/minmaxarena.com:
 - For ordinary records, either link, both or neither may be supplied. Use HTTPS only.
 - `Paper` accepts an arXiv abstract, DOI or Zenodo record page for an explanatory paper, e.g. `https://zenodo.org/records/24783190`. Use the numeric record page without a filename, query or fragment. A Zenodo posting alone does not establish peer review or Lean verification.
 - `GitHub/minmaxarena.com` accepts one GitHub repository or the MinMax Arena complex packing [problem page](https://minmaxarena.com/en/problems/complex-projective-packing). Prefer the specific instance, e.g. `https://minmaxarena.com/en/problems/complex-projective-packing/p61-d4-n11-v1`. The older `GitHub` label still works. Use only one label.
+- `Additional note` is optional. Leave it blank or omit it. To add a public credit to **Creator labels**, enter a name and any AI tool used, e.g. `N. Sloane using GrassmannPT`. Use one plain-text line of at most 100 characters, without links or markup. The note applies to the winning creator label in this request. Submit different labels separately when providing notes. Existing credits and links are preserved.
+- Each creator label has one note. Leave the field blank to keep the existing note or repeat it exactly. If the note conflicts, the bot quotes the existing note. Use it or choose a different label. Adding a first note to an established label requires maintainer review.
+- The first accepted submission for a new label associates it with the submitter’s GitHub account. If you submit on someone else’s behalf, explain your permission below the template. The draft flags a different account for maintainer review, even when the note is blank. The original association stays in place.
+- AUTO, ETF, MUB, SIC, Lev and orth are reserved in all capitalizations.
 - The checker validates link formats locally. It does not visit the links or download their contents.
 - Only the submitted size receives the requested symbol after review. Derived records list AUTO in the Creator column. The filename and history retain the original creator label, and Notes retains any source links.
 
