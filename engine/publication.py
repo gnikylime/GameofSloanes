@@ -59,7 +59,7 @@ def finish(receipt):
         return
     if not posted:
         api(comments, body=f"Congratulations! Your contribution is now on the [Game of Sloanes leaderboard]({SITE}) "
-            f"through #{draft}. Thank you for contributing! The red audit on this submission is expected. "
+            f"through #{draft}. Thank you for contributing! "
             f"We close the original upload without merging it because the records were published separately.\n\n{marker}")
     # Recheck after commenting in case the contributor pushed a revision.
     if unchanged(api(route), receipt):

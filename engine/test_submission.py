@@ -38,6 +38,17 @@ class Submissions(unittest.TestCase):
         self.assertEqual(wins, [])
         self.assertIn("No automatic update", report)
 
+    def test_already_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            from shutil import copytree
+            root = Path(tmp)
+            copytree(sub.ROOT/"CurrentBestPackings", root/"CurrentBestPackings")
+            (root/"CurrentBestPackings/2x4_etf.txt").rename(root/"CurrentBestPackings/2x4_ABCDE.txt")
+            (root/"README.md").write_text((sub.ROOT/"README.md").read_text().replace("2x4_etf.txt", "2x4_ABCDE.txt"))
+            wins, report = sub.prepare(root, self.pr, self.files, lambda sha: self.blob)
+        self.assertIn("Already on the leaderboard", sub.input_message(wins, report))
+        self.assertNotIn("no new record", sub.input_message(wins, report))
+
     def test_no_mention_without_improvement(self):
         event = self.root/"event"
         event.write_text(json.dumps(dict(number=42, pull_request=self.pr)))
@@ -255,3 +266,20 @@ class CreatorNotes(unittest.TestCase):
             for label in ("auto", "EtF", "MUB", "sic", "LEV", "orth"):
                 with self.assertRaisesRegex(ValueError, "reserved"):
                     review_credit(root, label, "", 1)
+
+
+class HumanFeedback(unittest.TestCase):
+    def test_separate_submission_and_review_actions(self):
+        wins = [{"status": "submitted"}, {"status": "AUTO"}]
+        url = "https://github.com/gnikylime/GameofSloanes/pull/68"
+        note = sub.input_message(wins, "results", url)
+        self.assertIn("1 submitted packing improved", note)
+        self.assertIn("1 AUTO record", note)
+        self.assertIn(f"[review the leaderboard update]({url})", note)
+        self.assertIn("Leave it open", note)
+        self.assertIn("pending `audit`", note)
+        self.assertNotIn("@gnikylime", note)
+
+    def test_outcomes_without_drafts(self):
+        self.assertIn("no new record", sub.input_message([], "No automatic update."))
+        self.assertIn("Manual review needed", sub.input_message([], "Unlisted size"))

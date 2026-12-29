@@ -11,4 +11,4 @@ Additional note:
 <!-- Optional public creator credit (name, AI tool used). One plain-text line, up to 100 characters. Example: N. Sloane using GrassmannPT -->
 
 <!-- For proven, include peer-reviewed journal publication or Lean verification details.
-Add any mathematical context below. The audit blocks this input PR by design. Read the evaluator comment. Only merge the separate reviewed leaderboard update. -->
+Add any mathematical context below. Read the bot comment for your result. A pending audit on your upload is expected. Only the maintainer merges the separate leaderboard update. -->
