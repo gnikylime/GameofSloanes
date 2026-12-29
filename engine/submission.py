@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 
+from creator_notes import CreditConflict, add_credit, parse_note, review_credit
 from publication import digest
 from submission_guard import HELP, DIRECTIONS
 from intake import LIMIT, unpack
@@ -34,10 +35,11 @@ def metadata(body):
         if len(matches) > 1:
             raise ValueError(f"Duplicate {field} field")
         if not matches:
-            raise ValueError(f"Missing {field} field. Copy the three-line template and leave unused links blank.")
+            raise ValueError(f"Missing {field} field. Copy the submission template and leave unused links blank.")
         result[field.lower()] = matches[0].strip()
     if not result["claim"]:
         raise ValueError("Choose ordinary, conjectural, proposed or proven for Claim.")
+    result["note"] = parse_note(body)
     return result
 
 
@@ -45,6 +47,7 @@ def prepare(root, pr, files, get_blob, publication=None):
     if len(files) != pr["changed_files"] or not 1 <= len(files) <= 10:
         raise ValueError("Submit 1–10 new text files per request.")
     options = metadata(pr["body"])
+    note = options.pop("note")
     if len(files) > 1 and options["claim"] != "ordinary":
         raise ValueError("Submit each optimality claim separately.")
     report = ["|Packing|Old|Candidate|Result|", "|---|---:|---:|---|"]
@@ -67,6 +70,11 @@ def prepare(root, pr, files, get_blob, publication=None):
             if size in inputs:
                 raise ValueError("Submit one packing per size.")
             inputs[size] = (x, source)
+        # Resolve labels against the original table, before any winning row is added.
+        credits = {}
+        for x, source in inputs.values():
+            label = source.stem.split("_")[1]
+            credits[label] = review_credit(root, label, note, (pr.get("user") or {}).get("id"))
         # Larger submissions can improve the baseline for smaller ones.
         for size in sorted(inputs, reverse=True):
             x, source = inputs[size]
@@ -74,8 +82,22 @@ def prepare(root, pr, files, get_blob, publication=None):
             for key, _, value, status in evaluate(x, scores):
                 old = f"{scores[key]:.14g}" if key in scores else "—"
                 report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
-            wins.extend(update(root, source, options["claim"], options["paper"], options["github"],
-                               publication=publication))
+            label = source.stem.split("_")[1]
+            owner, _ = credits[label]
+            receipt = dict(publication, creator_account_id=owner) if publication else None
+            changes = update(root, source, options["claim"], options["paper"], options["github"],
+                             publication=receipt)
+            wins.extend(changes)
+    for label in sorted({win["creator"] for win in wins}):
+        warning = credits[label][1]
+        if warning:
+            report.append(f"\n**Attribution review required.** {warning}")
+    if note and wins:
+        labels = {win["creator"] for win in wins if win["status"] == "submitted"}
+        if len(labels) != 1:
+            raise ValueError("Use separate requests for different creator labels when adding a note")
+        readme = root / "README.md"
+        readme.write_text(add_credit(readme.read_text(), labels.pop(), note))
     report.append(f"\nClaim on submitted packing: {options['claim']}. Verify supporting work before accepting a record.")
     if not wins:
         report.append("No automatic update. Unlisted sizes need maintainer review.")
@@ -104,7 +126,7 @@ def main():
         wins, report = prepare(ROOT, pr, files, lambda sha: api(f"git/blobs/{sha}"), receipt)
     except ValueError as exc:
         # Never interpolate contributor text into shell commands or comments.
-        message = re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
+        message = str(exc) if isinstance(exc, CreditConflict) else re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
         gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message
            + f"\n\n{HELP} [Submission instructions]({DIRECTIONS})"
            + "\n\nCorrect the description or push corrected files to this branch to retry. " + guidance)
@@ -129,7 +151,8 @@ def main():
         "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", title)
     git("push", "origin", "HEAD:refs/heads/" + branch)
     url = gh("pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head", branch,
-             "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n{report}")
+             "--title", title, "--body", f"Source #{num} at {head}. Review only the latest proposal.\n\n"
+             f"@gnikylime Please review this proposed leaderboard update.\n\n{report}")
     gh("pr", "comment", str(num), "--repo", REPO, "--body",
        f"Packing improved. Review the generated draft {url}. {guidance} After publication, the bot will thank you and close this PR automatically if it is unchanged.\n\n{report}")
 

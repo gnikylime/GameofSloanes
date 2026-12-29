@@ -6,6 +6,7 @@ import re
 import shutil
 import sys
 
+from creator_notes import render_credits
 from update_board import check
 
 
@@ -60,7 +61,7 @@ def build(root, out):
     shutil.copytree(root / "site", out)
     shutil.copytree(root / "CurrentBestPackings", out / "CurrentBestPackings")
     page = out / "index.html"
-    page.write_text(references(readme, page.read_text(), rows))
+    page.write_text(render_credits(readme, references(readme, page.read_text(), rows)))
     (out / "records.json").write_text(json.dumps(rows, ensure_ascii=False))
     (out / ".nojekyll").touch()
 
