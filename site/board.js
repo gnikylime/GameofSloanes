@@ -20,7 +20,11 @@ function render(){
     const tr=body.insertRow();
     for(const v of [r.d,r.n,r.mu.toFixed(8),r.bound,r.creator])tr.insertCell().textContent=v;
     const notes=tr.insertCell();
-    notes.textContent=r.links.length?r.notes.replace(/Source paper|Paper|GitHub/g,'').trim():r.notes;
+    const label=r.links.length?r.notes.replace(/Source paper|Paper|GitHub/g,'').trim():r.notes;
+    for(const part of label.split(/(\[[A-Za-z0-9+.]+\])/)){
+      if(part.startsWith('[')) link(notes,'#ref-'+part.slice(1,-1),part);
+      else notes.append(part);
+    }
     for(const url of r.links){
       notes.append(' ');
       link(notes,url,url.startsWith('https://github.com/')?'GitHub':'Paper');

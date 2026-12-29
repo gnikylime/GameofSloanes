@@ -20,3 +20,11 @@ section{background:white;margin:40px 0;padding:clamp(18px,4vw,38px);border-radiu
 @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters label{min-width:0}#clear{height:auto;padding:7px}nav{font-size:11px}.guide{padding-left:4px}}
 
 section .button{background:#15317e;color:white}footer{border-top:1px solid #cad5ef;padding-top:20px}footer p{margin:6px 0}h2{color:#15317e}
+#legend nav{justify-content:flex-start;flex-wrap:wrap;gap:8px 22px;font-size:15px;letter-spacing:0;border-color:#cad5ef}
+#legend h3{color:#15317e;font:normal 25px Georgia;margin:30px 0 14px}
+#legend dl,.reference{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:12px 18px}
+#legend dt,.reference strong{color:#15317e;font-weight:600}
+#legend dd{margin:0}.reference{border-top:1px solid #dee5f5;padding:14px 0;overflow-wrap:anywhere;scroll-margin-top:24px}
+.reference:target{background:#eaf0ff;box-shadow:inset 3px 0 #15317e;padding-left:10px}
+#legend,.reference,#leaderboard{scroll-margin-top:18px}
+@media(max-width:620px){#legend dl,.reference{grid-template-columns:1fr;gap:4px}#legend dd{margin-bottom:10px}}

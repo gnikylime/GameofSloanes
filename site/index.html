@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="style.css">
 <header><div class="wrap"><nav><span>PROJECTIVE GEOMETRY</span><a href="https://github.com/gnikylime/GameofSloanes">GitHub ↗</a></nav>
 <h1>Game of Sloanes</h1>
-<p>Best known packings of <i>n</i> lines in ℂ<sup>d</sup>. The goal is to minimize the largest absolute inner product between distinct unit vectors.</p>
-<a class="button" href="#checker">Check a packing ↓</a> <a class="guide" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">How to submit ↗</a>
+<p>Best known packings of <i>n</i> lines in ℂ<sup>d</sup>. The goal is to minimize the largest absolute inner product between distinct unit vectors. See [JKM19].</p>
+<a class="button" href="#checker">Check a packing ↓</a> <a class="guide" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">How to submit ↗</a> <a class="guide" href="#legend">Legend and Citations ↓</a>
 </div></header>
 <main class="wrap">
-<h2>Leaderboard <small id="count" aria-live="polite"></small></h2>
+<h2 id="leaderboard">Leaderboard <small id="count" aria-live="polite"></small></h2>
 <div class="filters">
 <label>Dimension d<select id="dim"><option value="">All</option></select></label>
 <label>Vectors n<input id="vectors" type="number" min="1" placeholder="Any"></label>
@@ -32,7 +32,41 @@
 <div id="comparison"></div>
 <a class="button" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">Submission instructions ↗</a>
 </section>
-<footer>John Jasper, Emily J. King and Dustin G. Mixon · CC BY 4.0 · <a href="https://github.com/gnikylime/GameofSloanes#papers">Papers and references</a>
+<section id="legend">
+<h2>Legend and Citations</h2>
+<nav aria-label="Legend sections"><a href="#columns">Reading the table</a><a href="#creators">Creator labels</a><a href="#papers">Papers and websites</a></nav>
+<h3 id="columns">Reading the table</h3>
+<p>The leaderboard covers 2 ≤ <i>d</i> ≤ 7 and <i>d</i> + 2 ≤ <i>n</i> ≤ 49, plus selected other sizes. We omit <i>n</i> = <i>d</i> and <i>n</i> = <i>d</i> + 1 because orthonormal bases and regular simplices, respectively, are optimal.</p>
+<dl>
+<dt>Coherence</dt><dd>The smallest coherence submitted for this dimension and number of vectors. A new record must lower it by at least 10⁻⁸ before rounding.</dd>
+<dt>Lower bound</dt><dd>The largest applicable bound among the Bukh–Cox, Welch–Rankin, orthoplex and Levenshtein bounds.</dd>
+<dt>Creator</dt><dd>New submissions use three to five letters. Some historical labels identify a construction or source.</dd>
+<dt>Notes</dt><dd>○ indicates proven optimality and △ indicates conjectured optimality. References link to supporting papers or websites.</dd>
+<dt>Coordinates</dt><dd>Download 2<i>dn</i> real numbers, one per line. The real components of all unit vectors appear in vector order, followed by their imaginary components in the same order.</dd>
+</dl>
+<h3 id="creators">Creator labels and constructions</h3>
+<dl>
+<dt>etf</dt><dd>An equiangular tight frame. See [FM16] and references therein.</dd>
+<dt>orth</dt><dd>A largest known collection in ℂ<sup><i>d</i></sup> attaining the orthoplex bound. For prime-power <i>d</i>, a complete set of mutually unbiased bases gives <i>d</i>² + <i>d</i> vectors [KlRo04].</dd>
+<dt>Lev</dt><dd>A packing attaining the second Levenshtein bound.</dd>
+<dt>B-C</dt><dd>A packing attaining the Bukh–Cox bound.</dd>
+<dt>AUTO</dt><dd>Deleting one vector from a record with <i>n</i> + 1 vectors improved the record for <i>n</i> vectors. Older entries list AUTO as the creator. New entries keep the original creator and show AUTO in Notes.</dd>
+<dt>njas</dt><dd>In ℂ², optimal line packings correspond to optimal spherical codes on S². These entries use Neil J. A. Sloane’s best-known codes [Sloane1].</dd>
+<dt>dgm · ejk · JJ</dt><dd>Dustin G. Mixon, Emily J. King and John Jasper, respectively.</dd>
+<dt>hlc</dt><dd>Henry Cohn</dd>
+<dt>gKmR</dt><dd>Gene Kopp and Michael Ren</dd>
+<dt>jrr</dt><dd>Juan Román-Roche and Sebastián Roca-Jerat, using [FrameOpt].</dd>
+<dt>bmem</dt><dd>Bastien Massion and Estelle Massart</dd>
+<dt>BGMPV</dt><dd>The construction from [BGM+22].</dd>
+<dt>CID+21</dt><dd>Former record from [CID+21], since surpassed.</dd>
+<dt>oai</dt><dd>ChatGPT Pro prompted by Dustin G. Mixon</dd>
+</dl>
+<p>For optimal packings with <i>n</i> = <i>d</i>² and Julia code for computing further examples, see [Zauner.jl]. Related collections include [FSDH], [Grassl] and [Flamm]. For spherical codes, see [Sphere].</p>
+<h3 id="papers">Review paper</h3>
+<!-- bibliography -->
+<a href="#leaderboard">Back to the leaderboard ↑</a>
+</section>
+<footer>John Jasper, Emily J. King and Dustin G. Mixon · CC BY 4.0 · <a href="#papers">Papers and references</a>
 <p>OpenAI’s ChatGPT (Codex) assisted with the design and development of this website, the packing checker, and the automated leaderboard updates.</p></footer>
 </main>
 <script src="checker.js"></script><script src="board.js"></script>
