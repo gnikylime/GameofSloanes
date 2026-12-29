@@ -39,7 +39,7 @@
 <p>The leaderboard covers 2 ≤ <i>d</i> ≤ 7 and <i>d</i> + 2 ≤ <i>n</i> ≤ 49, plus selected other sizes. We omit <i>n</i> = <i>d</i> and <i>n</i> = <i>d</i> + 1 because orthonormal bases and regular simplices, respectively, are optimal.</p>
 <dl>
 <dt>Coherence</dt><dd>The smallest coherence submitted for this dimension and number of vectors. A new record must lower it by at least 10⁻⁸ before rounding.</dd>
-<dt>Lower bound</dt><dd>The maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]) and volume bounds. The volume bound is <span style="white-space:nowrap"><i>μ</i> ≥ 1 − 2<i>n</i><sup>−1/(<i>d</i>−1)</sup></span>.</dd>
+<dt>Lower bound</dt><dd>The maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and <a href="#problem-sic">van den Berg</a> [vdB26] bounds. The volume bound is <span style="white-space:nowrap"><i>μ</i> ≥ 1 − 2<i>n</i><sup>−1/(<i>d</i>−1)</sup></span>.</dd>
 <dt>Creator</dt><dd>New submissions use three to five letters. Some historical labels identify a construction or source.</dd>
 <dt>Notes</dt><dd>○ marks an optimality proof published in a peer-reviewed journal or verified in Lean. ◇ marks a publicly available proposed proof for which neither form of verification has been documented. △ marks conjectured optimality. References link to supporting papers or websites.</dd>
 <dt>Coordinates</dt><dd>Download 2<i>dn</i> real numbers, one per line. The real components of all unit vectors appear in vector order, followed by their imaginary components in the same order.</dd>
@@ -76,11 +76,18 @@
 <h3>Eight lines in ℂ³</h3>
 <p>Does removing any one vector from any known equiangular tight frame of nine vectors in ℂ³ leave a Grassmannian frame of eight vectors?</p>
 <p class="source">[JKM19] · Independently conjectured by Henry Cohn.</p>
+<p><strong>○ Solved · Lean 4</strong> · Franciscus G. A. van den Berg [vdB26]</p>
+<p>Yes. The optimal coherence is 1/2. This is the case <i>d</i> = 3, <i>j</i> = 1 of the theorem below. The paper also gives a continuous family of optimal eight-line packings that cannot be obtained by deleting a line from a SIC.</p>
 </article>
 <article id="problem-sic">
 <h3>Removing one vector from a maximal equiangular tight frame</h3>
 <p>Suppose an equiangular tight frame of <i>d</i>² vectors exists in ℂ<sup><i>d</i></sup>. Does deleting any one vector from such a frame always give a Grassmannian frame of <i>d</i>² − 1 vectors?</p>
 <p class="source">Conjectured by Henry Cohn.</p>
+<p><strong>○ Solved · Lean 4</strong> · Franciscus G. A. van den Berg [vdB26]</p>
+<p>In fact, one can remove up to <i>d</i> − 2 lines. For every <i>d</i> ≥ 3 and integer 0 ≤ <i>j</i> ≤ <i>d</i> − 2, any collection of <i>d</i>² − <i>j</i> unit vectors in ℂ<sup><i>d</i></sup> has coherence</p>
+<math display="block"><mi>μ</mi><mo>≥</mo><mfrac><mn>1</mn><msqrt><mi>d</mi><mo>+</mo><mn>1</mn></msqrt></mfrac><mo>.</mo></math>
+<p>Whenever a SIC exists, deleting any <i>j</i> of its lines attains this bound. The lower bound itself requires no SIC existence assumption.</p>
+<p>Corollary 4 settles 15 leaderboard entries, from eight lines in ℂ³ through 44–48 lines in ℂ⁷. See <a href="https://zenodo.org/records/24783190">the Lean files and Table 1</a>.</p>
 </article>
 <article id="problem-3-5">
 <h3>Five lines in ℂ³</h3>

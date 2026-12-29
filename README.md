@@ -24,8 +24,8 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
 <h3>Open Problems</h3>
 <p>
 <ul>
-<li><b>Conjecture</b>: The frames of $8$ vectors in $C^3$ that result from removing a single vector from any of the known equiangular tight frames of $9$ vectors in $C^3$ are Grassmannian frames.</br><b>Sources</b>: [JKM19]<br>(independently conjectured by Henry Cohn)</li>
-<li><b>Conjecture</b>: Assume that an equiangular tight frame of $d^2$ vectors in $C^d$ exists. Then removing one vector from that equiangular tight frame results in a Grassmannian frame of $d^2-1$ vectors in $C^d$.</br><b>Source</b>: Conjectured by Henry Cohn.</li>
+<li><b>Conjecture</b>: The frames of $8$ vectors in $C^3$ that result from removing a single vector from any of the known equiangular tight frames of $9$ vectors in $C^3$ are Grassmannian frames.</br><b>Sources</b>: [JKM19]<br>(independently conjectured by Henry Cohn)<br>○ Solved by Franciscus G. A. van den Berg [vdB26]. The optimal coherence is 1/2.</li>
+<li><b>Conjecture</b>: Assume that an equiangular tight frame of $d^2$ vectors in $C^d$ exists. Then removing one vector from that equiangular tight frame results in a Grassmannian frame of $d^2-1$ vectors in $C^d$.</br><b>Source</b>: Conjectured by Henry Cohn.<br>○ Solved by van den Berg [vdB26]. For $d\geq 3$ and $0\leq j\leq d-2$, any $d^2-j$ unit vectors have coherence at least $1/\sqrt{d+1}$. Deleting any $j$ vectors from a SIC attains this bound.</li>
 <li><b>Conjecture</b>: The following is a Grassmannian frame of $5$ vectors in $C^3$:
   
   $$\left(\matrix{ a & b & b & c & c \cr b & a & b & c w & cw^2 \cr b & b & a & cw^2 & cw}\right),$$
@@ -45,7 +45,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
         <ul>
           <li> The Grassmannian frames for $d = n$ are orthonormal bases and for $d+1 = n$ are regular simplices, hence we do not list them.</li>
           <li> <b>Best Coherence</b> gives the best coherence of the packings which have been submitted for that $d$ and $n$. A new packing is considered better if it beats the previous packing in at least the eighth decimal place.</li>
-          <li> <b>Lower Bound</b> gives the maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]) and volume bounds. The volume bound is $\mu \geq 1-2n^{-1/(d-1)}$.</li>
+          <li> <b>Lower Bound</b> gives the maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and van den Berg [vdB26] bounds. The volume bound is $\mu \geq 1-2n^{-1/(d-1)}$.</li>
           <li> <b>Creator</b> identifies the creator of the packing. New submissions use three to five letters.
             <ul>
               <li> etf: A known equiangular tight frame.  See, e.g., [FM16] and the references therein.</li>
@@ -146,7 +146,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>3</td><td>5</td><td>0.43425855</td><td>0.41406779</td><td>dgm</td><td><a href="CurrentBestPackings/3x5_dgm.txt">File</a></td><td>&#9671; [MMA26]</td></tr>
 <tr><td>3</td><td>6</td><td>0.44721360</td><td>0.44721360</td><td>etf</td><td><a href="CurrentBestPackings/3x6_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>7</td><td>0.47140452</td><td>0.47140452</td><td>etf</td><td><a href="CurrentBestPackings/3x7_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>3</td><td>8</td><td>0.50000000</td><td>0.48795004</td><td>AUTO</td><td><a href="CurrentBestPackings/3x8_AUTO.txt">File</a></td><td>&#9651;</td></tr>
+<tr><td>3</td><td>8</td><td>0.50000000</td><td>0.50000000</td><td>AUTO</td><td><a href="CurrentBestPackings/3x8_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
 <tr><td>3</td><td>9</td><td>0.50000000</td><td>0.50000000</td><td>etf</td><td><a href="CurrentBestPackings/3x9_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>10</td><td>0.57735027</td><td>0.57735027</td><td>AUTO</td><td><a href="CurrentBestPackings/3x10_AUTO.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>11</td><td>0.57735027</td><td>0.57735027</td><td>AUTO</td><td><a href="CurrentBestPackings/3x11_AUTO.txt">File</a></td><td>&#9675;</td></tr>
@@ -196,8 +196,8 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>4</td><td>11</td><td>0.42514727</td><td>0.41833001</td><td>bmem</td><td><a href="CurrentBestPackings/4x11_bmem.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>12</td><td>0.42774232</td><td>0.42640143</td><td>JJ</td><td><a href="CurrentBestPackings/4x12_JJ.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>13</td><td>0.43301270</td><td>0.43301270</td><td>etf</td><td><a href="CurrentBestPackings/4x13_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>4</td><td>14</td><td>0.44721360</td><td>0.43852901</td><td>AUTO</td><td><a href="CurrentBestPackings/4x14_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>15</td><td>0.44721360</td><td>0.44320263</td><td>AUTO</td><td><a href="CurrentBestPackings/4x15_AUTO.txt">File</a></td><td>&#9651;</td></tr>
+<tr><td>4</td><td>14</td><td>0.44721360</td><td>0.44721360</td><td>AUTO</td><td><a href="CurrentBestPackings/4x14_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>4</td><td>15</td><td>0.44721360</td><td>0.44721360</td><td>AUTO</td><td><a href="CurrentBestPackings/4x15_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
 <tr><td>4</td><td>16</td><td>0.44721360</td><td>0.44721360</td><td>etf</td><td><a href="CurrentBestPackings/4x16_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>4</td><td>17</td><td>0.50000000</td><td>0.50000000</td><td>AUTO</td><td><a href="CurrentBestPackings/4x17_AUTO.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>4</td><td>18</td><td>0.50000000</td><td>0.50000000</td><td>AUTO</td><td><a href="CurrentBestPackings/4x18_AUTO.txt">File</a></td><td>&#9675;</td></tr>
@@ -248,9 +248,9 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>19</td><td>0.39763025</td><td>0.39440532</td><td>AUTO</td><td><a href="CurrentBestPackings/5x19_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>20</td><td>0.39763025</td><td>0.39735971</td><td>JJ</td><td><a href="CurrentBestPackings/5x20_JJ.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>21</td><td>0.40000000</td><td>0.40000000</td><td>etf</td><td><a href="CurrentBestPackings/5x21_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>5</td><td>22</td><td>0.40824829</td><td>0.40237391</td><td>AUTO</td><td><a href="CurrentBestPackings/5x22_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>23</td><td>0.40824829</td><td>0.40451992</td><td>AUTO</td><td><a href="CurrentBestPackings/5x23_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>24</td><td>0.40824829</td><td>0.40646942</td><td>AUTO</td><td><a href="CurrentBestPackings/5x24_AUTO.txt">File</a></td><td>&#9651;</td></tr>
+<tr><td>5</td><td>22</td><td>0.40824829</td><td>0.40824829</td><td>AUTO</td><td><a href="CurrentBestPackings/5x22_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>5</td><td>23</td><td>0.40824829</td><td>0.40824829</td><td>AUTO</td><td><a href="CurrentBestPackings/5x23_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>5</td><td>24</td><td>0.40824829</td><td>0.40824829</td><td>AUTO</td><td><a href="CurrentBestPackings/5x24_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
 <tr><td>5</td><td>25</td><td>0.40824829</td><td>0.40824829</td><td>etf</td><td><a href="CurrentBestPackings/5x25_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>5</td><td>26</td><td>0.44721360</td><td>0.44721360</td><td>AUTO</td><td><a href="CurrentBestPackings/5x26_AUTO.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>5</td><td>27</td><td>0.44721360</td><td>0.44721360</td><td>AUTO</td><td><a href="CurrentBestPackings/5x27_AUTO.txt">File</a></td><td>&#9675;</td></tr>
@@ -302,10 +302,10 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>29</td><td>0.37267800</td><td>0.37000643</td><td>AUTO</td><td><a href="CurrentBestPackings/6x29_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>30</td><td>0.37267800</td><td>0.37139068</td><td>AUTO</td><td><a href="CurrentBestPackings/6x30_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>31</td><td>0.37267800</td><td>0.37267800</td><td>etf</td><td><a href="CurrentBestPackings/6x31_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>6</td><td>32</td><td>0.37796447</td><td>0.37387825</td><td>AUTO</td><td><a href="CurrentBestPackings/6x32_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>33</td><td>0.37796447</td><td>0.37500000</td><td>AUTO</td><td><a href="CurrentBestPackings/6x33_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>34</td><td>0.37796447</td><td>0.37605072</td><td>AUTO</td><td><a href="CurrentBestPackings/6x34_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>35</td><td>0.37796447</td><td>0.37703695</td><td>AUTO</td><td><a href="CurrentBestPackings/6x35_AUTO.txt">File</a></td><td>&#9651;</td></tr>
+<tr><td>6</td><td>32</td><td>0.37796447</td><td>0.37796447</td><td>AUTO</td><td><a href="CurrentBestPackings/6x32_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>6</td><td>33</td><td>0.37796447</td><td>0.37796447</td><td>AUTO</td><td><a href="CurrentBestPackings/6x33_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>6</td><td>34</td><td>0.37796447</td><td>0.37796447</td><td>AUTO</td><td><a href="CurrentBestPackings/6x34_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>6</td><td>35</td><td>0.37796447</td><td>0.37796447</td><td>AUTO</td><td><a href="CurrentBestPackings/6x35_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
 <tr><td>6</td><td>36</td><td>0.37796447</td><td>0.37796447</td><td>etf</td><td><a href="CurrentBestPackings/6x36_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>37</td><td>0.40824829</td><td>0.40824829</td><td>orth</td><td><a href="CurrentBestPackings/6x37_orth.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>38</td><td>0.41682055</td><td>0.40824829</td><td>hlc</td><td><a href="CurrentBestPackings/6x38_hlc.txt">File</a></td><td></td></tr>
@@ -355,11 +355,11 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>7</td><td>41</td><td>0.35355339</td><td>0.34846603</td><td>AUTO</td><td><a href="CurrentBestPackings/7x41_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>42</td><td>0.35355339</td><td>0.34921515</td><td>AUTO</td><td><a href="CurrentBestPackings/7x42_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>43</td><td>0.35355339</td><td>0.34992711</td><td>AUTO</td><td><a href="CurrentBestPackings/7x43_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>44</td><td>0.35355339</td><td>0.35060460</td><td>AUTO</td><td><a href="CurrentBestPackings/7x44_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>45</td><td>0.35355339</td><td>0.35125009</td><td>AUTO</td><td><a href="CurrentBestPackings/7x45_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>46</td><td>0.35355339</td><td>0.35186578</td><td>AUTO</td><td><a href="CurrentBestPackings/7x46_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>47</td><td>0.35355339</td><td>0.35245369</td><td>AUTO</td><td><a href="CurrentBestPackings/7x47_AUTO.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>48</td><td>0.35355339</td><td>0.35301567</td><td>AUTO</td><td><a href="CurrentBestPackings/7x48_AUTO.txt">File</a></td><td>&#9651;</td></tr>
+<tr><td>7</td><td>44</td><td>0.35355339</td><td>0.35355339</td><td>AUTO</td><td><a href="CurrentBestPackings/7x44_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>7</td><td>45</td><td>0.35355339</td><td>0.35355339</td><td>AUTO</td><td><a href="CurrentBestPackings/7x45_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>7</td><td>46</td><td>0.35355339</td><td>0.35355339</td><td>AUTO</td><td><a href="CurrentBestPackings/7x46_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>7</td><td>47</td><td>0.35355339</td><td>0.35355339</td><td>AUTO</td><td><a href="CurrentBestPackings/7x47_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
+<tr><td>7</td><td>48</td><td>0.35355339</td><td>0.35355339</td><td>AUTO</td><td><a href="CurrentBestPackings/7x48_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
 <tr><td>7</td><td>49</td><td>0.35355339</td><td>0.35355339</td><td>etf</td><td><a href="CurrentBestPackings/7x49_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>8</td><td>15</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/8x15_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>8</td><td>16</td><td>0.25819889</td><td>0.25819889</td><td>etf</td><td><a href="CurrentBestPackings/8x16_etf.txt">File</a></td><td>&#9675;</td></tr>
@@ -429,6 +429,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 [Sloane2] Neil J. A. Sloane: &ldquo;How to pack lines, planes, $3$-spaces, etc.&rdquo; <a href="http://neilsloane.com/grass/">http://neilsloane.com/grass/</a></br>
 [Sphere] Henry Cohn: <a href="https://spherical-codes.org/">Spherical Codes</a></br>
 [TDHS05] Joel A. Tropp, Inderjit S. Dhillon, Robert W. Heath, Jr., and Thomas Strohmer: &ldquo;Designing structured tight frames via alternating projection.&rdquo; <i>IEEE Trans. Info. Theory</i> 51(1), 188&ndash;209 (2005)</br>
+[vdB26] Franciscus G. A. van den Berg. <a href="https://zenodo.org/records/24783190">Removing up to <i>d</i>−2 lines from a SIC is optimal (with a proof of Cohn’s conjecture on 8 lines in ℂ³)</a>. Zenodo, v5 (3 December 2026). Preprint and Lean 4 formalization. The author acknowledges substantial AI assistance.</br>
 [Zauner.jl] Steve Flammia et al.: <a href="https://github.com/sflammia/Zauner.jl">Zauner.jl GitHub</a>
 </p>
 
