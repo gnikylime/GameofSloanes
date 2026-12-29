@@ -342,10 +342,10 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>41</td><td>0.42928569</td><td>0.40824829</td><td>krf</td><td><a href="CurrentBestPackings/6x41_krf.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>42</td><td>0.43116291</td><td>0.40824829</td><td>bmea</td><td><a href="CurrentBestPackings/6x42_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
 <tr><td>6</td><td>43</td><td>0.44034431</td><td>0.41217007</td><td>seng</td><td><a href="CurrentBestPackings/6x43_seng.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>44</td><td>0.44095855</td><td>0.41585133</td><td>rfd</td><td><a href="CurrentBestPackings/6x44_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
-<tr><td>6</td><td>45</td><td>0.44095855</td><td>0.41931393</td><td>rfd</td><td><a href="CurrentBestPackings/6x45_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
-<tr><td>6</td><td>46</td><td>0.44095855</td><td>0.42257713</td><td>rfd</td><td><a href="CurrentBestPackings/6x46_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
-<tr><td>6</td><td>47</td><td>0.44095855</td><td>0.42565792</td><td>rfd</td><td><a href="CurrentBestPackings/6x47_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
+<tr><td>6</td><td>44</td><td>0.44095855</td><td>0.41585133</td><td></td><td><a href="CurrentBestPackings/6x44_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
+<tr><td>6</td><td>45</td><td>0.44095855</td><td>0.41931393</td><td></td><td><a href="CurrentBestPackings/6x45_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
+<tr><td>6</td><td>46</td><td>0.44095855</td><td>0.42257713</td><td></td><td><a href="CurrentBestPackings/6x46_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
+<tr><td>6</td><td>47</td><td>0.44095855</td><td>0.42565792</td><td></td><td><a href="CurrentBestPackings/6x47_rfd.txt">File</a></td><td>AUTO <a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>48</td><td>0.44095855</td><td>0.42857143</td><td>rfd</td><td><a href="CurrentBestPackings/6x48_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>49</td><td>0.46307493</td><td>0.43133109</td><td>seng</td><td><a href="CurrentBestPackings/6x49_seng.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>9</td><td>0.19601846</td><td>0.19428362</td><td>JJ</td><td><a href="CurrentBestPackings/7x9_JJ.txt">File</a></td><td></td></tr>
