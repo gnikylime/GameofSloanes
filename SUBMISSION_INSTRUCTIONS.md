@@ -1,0 +1,55 @@
+# Submit a complex projective packing
+
+Submissions are public. GitHub hosts the archive, performs numerical checks and prepares proposed updates. A maintainer reviews each record. The browser checker is optional and works locally on your device.
+
+## For contributors and AI assistants
+
+1. Start from the latest main branch of [Game of Sloanes](https://github.com/gnikylime/GameofSloanes). Fork the repository if needed. Use a new branch. Obtain the contributor’s permission before publishing.
+2. Add one or more new text files directly to `SubmittedPackings/`. Leave the README, current records, scripts and workflows untouched. Use a separate pull request for each claim of optimality.
+3. Optionally run the local check below. Open a pull request targeting main with the fields below in its description. A human can also upload through GitHub’s file interface and propose a change.
+4. Read the automated comparison on the pull request. If corrections are needed, update your branch. The maintainer reviews the generated draft separately. Do not merge the original submission.
+
+## File format
+
+Name each file `dxn_init.txt`, e.g. `5x85_BGMPV.txt`. Here d is the dimension, n the number of vectors and init the creator label of three to five ASCII letters. Case is preserved. Older records may have other labels.
+
+Supply exactly 2dn finite numbers, one per line, in decimal or scientific notation. Write the d real components of the first vector, then the second, through the last. Follow with the imaginary components in the same order. Include all zeros. Each vector must have norm one within 10⁻⁸.
+
+For a complex NumPy array Phi with vectors as columns, the following writes a file in the required order. Replace ABC with your own label.
+
+```python
+import numpy as np
+d, n = Phi.shape
+assert np.all(np.abs(np.linalg.norm(Phi, axis=0) - 1) <= 1e-8)
+entries = np.r_[Phi.real.ravel(order="F"), Phi.imag.ravel(order="F")]
+np.savetxt(f"SubmittedPackings/{d}x{n}_ABC.txt", entries, fmt="%.17g")
+```
+
+Automatic checks cover existing records with d ≥ 2 and n ≥ d+2. Use at most ten files of distinct sizes per request, each at most 2 MB, n ≤ 512 and dn ≤ 50,000. For new sizes or larger submissions contact the maintainers about manual review. Provide evidence of optimality for sporadic entries.
+
+## Pull request description
+
+Use the three lines below as plain text. Leave unused links blank. Use one set of links for the entire request.
+
+```text
+Claim: ordinary
+Paper:
+GitHub:
+```
+
+- Choose `ordinary`, `conjectural` (△), `proposed` (◇) or `proven` (○). Every optimality claim requires an explanatory paper. Include the relevant theorem or section in the text below the fields.
+- Use ◇ for a publicly available proposed proof pending verification. For ○, provide a peer-reviewed journal publication or a Lean verification. Include the journal citation or a link to the Lean code and checking instructions below the fields. A maintainer reviews the evidence. AI involvement does not determine the symbol.
+- Paper accepts an HTTPS arXiv abstract link or DOI link. GitHub accepts an HTTPS repository URL. For ordinary records either link, both or neither may be supplied.
+- Only the submitted size receives the requested symbol after review. Derived records keep the creator, cite the source and carry AUTO in Notes.
+
+## Optional local check
+
+From the repository root with Python 3.12 and NumPy installed, run the following with your actual filename.
+
+```bash
+python engine/packings.py . SubmittedPackings/5x85_BGMPV.txt --audit /tmp/packing-audit.csv
+```
+
+Coherence is the largest absolute inner product between distinct normalized vectors. A new value must be at least 10⁻⁸ below the previous full-precision value. Display rounding does not decide a win. Near-threshold results may require precision review.
+
+After each win the engine tests the best single-vector deletion against the next smaller record. It stops at the first loss, missing size or table boundary. In batches, larger entries are processed first and later comparisons use the updated board. A preliminary browser comparison evaluates one file against the published snapshot.

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/x-icon" href="mycsu_logo.ico">
+<title>Game of Sloanes · Complex projective packings</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><nav><span>PROJECTIVE GEOMETRY</span><a href="https://github.com/gnikylime/GameofSloanes">GitHub ↗</a></nav>
+<h1>Game of Sloanes</h1>
+<p>Best known packings of <i>n</i> lines in ℂ<sup>d</sup>. The goal is to minimize the largest absolute inner product between distinct unit vectors. See [JKM19].</p>
+<a class="button" href="#checker">Check a packing ↓</a> <a class="guide" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">How to submit ↗</a> <a class="guide" href="#legend">Legend and Citations ↓</a> <a class="guide" href="#problems">Open problems ↓</a>
+</div></header>
+<main class="wrap">
+<h2 id="leaderboard">Leaderboard <small id="count" aria-live="polite"></small></h2>
+<div class="filters">
+<label>Dimension d<select id="dim"><option value="">All</option></select></label>
+<label>Vectors n<input id="vectors" type="number" min="1" placeholder="Any"></label>
+<label>Creator or filename<input type="search" id="search" placeholder="e.g. BGMPV"></label>
+<label>Optimality<select id="kind"><option value="">All</option><option value="○">○ Verified</option><option value="◇">◇ Proof proposed</option><option value="△">△ Conjectural</option><option value="none">Unmarked</option></select></label>
+<button id="clear">Reset</button></div>
+<div class="scroll" tabindex="0" aria-label="Scrollable leaderboard"><table><thead><tr>
+<th><button data-key="d">d</button></th><th><button data-key="n">n</button></th>
+<th><button data-key="mu">Coherence</button></th><th><button data-key="bound">Lower bound</button></th>
+<th><button data-key="creator">Creator</button></th><th>Notes</th><th>Coordinates</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="legend">○ Verified &nbsp; · &nbsp; ◇ Proof proposed &nbsp; · &nbsp; △ Conjecturally optimal &nbsp; · &nbsp; AUTO Derived by removing vectors</p>
+<section id="checker"><h2>Check a packing</h2>
+<p>Drop a text file here or choose one below. Your coordinates stay in this browser. A record requires an improvement of at least 10⁻⁸ before rounding.</p>
+<label class="drop">Packing file<input type="file" id="file" accept=".txt"></label>
+<details><summary>Filename and coordinate order</summary>Use <code>dxn_init.txt</code>, such as <code>5x85_BGMPV.txt</code>, with three to five letters. Write 2dn numbers, one per line. Give all real components of vector 1, then vector 2, through vector n. Repeat for the imaginary components. Each norm must be within 10⁻⁸ of one.</details>
+<p id="status" role="status">Checking is a preview. GitHub Actions verifies submitted coordinates independently.</p>
+<div id="comparison"></div>
+<a class="button" href="https://github.com/gnikylime/GameofSloanes/blob/main/SUBMISSION_INSTRUCTIONS.md">Submission instructions ↗</a>
+</section>
+<section id="legend">
+<h2>Legend and Citations</h2>
+<nav aria-label="Legend sections"><a href="#columns">Reading the table</a><a href="#creators">Creator labels</a><a href="#papers">Papers and websites</a></nav>
+<h3 id="columns">Reading the table</h3>
+<p>The leaderboard covers 2 ≤ <i>d</i> ≤ 7 and <i>d</i> + 2 ≤ <i>n</i> ≤ 49, plus selected other sizes. We omit <i>n</i> = <i>d</i> and <i>n</i> = <i>d</i> + 1 because orthonormal bases and regular simplices, respectively, are optimal.</p>
+<dl>
+<dt>Coherence</dt><dd>The smallest coherence submitted for this dimension and number of vectors. A new record must lower it by at least 10⁻⁸ before rounding.</dd>
+<dt>Lower bound</dt><dd>The maximum of the applicable Bukh–Cox, Welch–Rankin, orthoplex, Levenshtein (including higher orders [GPTIver]), volume and <a href="#problem-sic">van den Berg</a> [vdB26] bounds. The volume bound is <span style="white-space:nowrap"><i>μ</i> ≥ 1 − 2<i>n</i><sup>−1/(<i>d</i>−1)</sup></span>. For dimension two we also use <a href="#tammes">spherical codes</a>. In that case, there are preprints containing not-yet-verified bounds for some <i>n</i>. As they are not yet verified, we have not included them in the table. <a href="#tammes">See below</a>.</dd>
+<dt>Creator</dt><dd>New submissions use three to five letters. Some historical labels identify a construction or source.</dd>
+<dt>Notes</dt><dd>○ marks an optimality proof published in a peer-reviewed journal or verified in Lean. ◇ marks a publicly available proposed proof for which neither form of verification has been documented. △ marks conjectured optimality. References link to supporting papers or websites.</dd>
+<dt>Coordinates</dt><dd>Download 2<i>dn</i> real numbers, one per line. The real components of all unit vectors appear in vector order, followed by their imaginary components in the same order.</dd>
+</dl>
+<h3 id="creators">Creator labels and constructions</h3>
+<dl>
+<dt>etf</dt><dd>An equiangular tight frame. See [FM16] and references therein.</dd>
+<dt>orth</dt><dd>A largest known collection in ℂ<sup><i>d</i></sup> attaining the orthoplex bound. For prime-power <i>d</i>, a complete set of mutually unbiased bases gives <i>d</i>² + <i>d</i> vectors [KlRo04].</dd>
+<dt>Lev</dt><dd>A packing attaining the second Levenshtein bound.</dd>
+<dt>Lev+</dt><dd>A packing attaining a higher order Levenshtein bound. [GPTIver]</dd>
+<dt>B-C</dt><dd>A packing attaining the Bukh–Cox bound [BC20].</dd>
+<dt>AUTO</dt><dd>Deleting one vector from a record with <i>n</i> + 1 vectors improved the record for <i>n</i> vectors. Older entries list AUTO as the creator. New entries keep the original creator and show AUTO in Notes.</dd>
+<dt>njas</dt><dd>In ℂ², optimal line packings correspond to optimal spherical codes on S². These entries use Neil J. A. Sloane’s best-known codes [Sloane1].</dd>
+<dt>dgm · ejk · JJ</dt><dd>Dustin G. Mixon, Emily J. King and John Jasper, respectively.</dd>
+<dt>hlc</dt><dd>Henry Cohn</dd>
+<dt>gKmR</dt><dd>Gene Kopp and Michael Ren</dd>
+<dt>jrr</dt><dd>Juan Román-Roche and Sebastián Roca-Jerat, using [FrameOpt].</dd>
+<dt>bmem</dt><dd>Bastien Massion and Estelle Massart</dd>
+<dt>BGMPV</dt><dd>The construction from [BGM+22].</dd>
+<dt>CID+21</dt><dd>Former record from [CID+21], since surpassed.</dd>
+<dt>ral</dt><dd>Rafael Amichis Luengo · <a href="https://github.com/tretoef-estrella/sloane-coherence-records">Packing data</a> · <a href="ral-license.txt">MIT license</a></dd>
+<dt>oai</dt><dd>ChatGPT Pro prompted by Dustin G. Mixon</dd>
+</dl>
+<p>For optimal packings with <i>n</i> = <i>d</i>² and Julia code for computing further examples, see [Zauner.jl]. Related collections include [FSDH], [Grassl] and [Flamm]. For spherical codes, see [Sphere].</p>
+<h3 id="tammes">Bounds from spherical codes</h3>
+<p>For ℂ², the Bloch sphere correspondence gives <i>μ</i>(2, <i>n</i>) = cos(<i>T</i>(<i>n</i>)/2), where <i>T</i>(<i>n</i>) is the largest possible minimum angle for <i>n</i> points on S². An upper bound on this angle gives a lower bound on coherence.</p>
+<ul>
+<li>Exact optima for 7–9 [SW51], 10–11 [Dan86], 13 [MT12], 14 [MT15] and 24 points [Rob61]. See also [Sphere].</li>
+<li>For 15–17 points we use [BV08], Table 5.3. For 22 points we use [DK21], Table 1.</li>
+<li>For 18–21 and 23 points we use [Rob61], §9.1. For 25–49 points we use §9.5. See [Star], equations (15) and (16).</li>
+</ul>
+<details><summary>Stronger bounds reported in preprints for 15–23 points</summary>
+<p>The leaderboard uses the journal bounds above. The following proposed bounds are rounded to eight decimals. The 15- and 16-point papers claim optimality. The remaining papers give lower bounds only. The 16-point replay is conditional on the enumeration and search programs.</p>
+<div style="overflow:auto"><table><thead><tr><th>n</th><th>Reported bound</th><th>Source</th></tr></thead><tbody>
+<tr><td>15</td><td>0.89235808</td><td>[mt0]</td></tr>
+<tr><td>16</td><td>0.89785706</td><td>[Kep26] [Uy26]</td></tr>
+<tr><td>17</td><td>0.90087825</td><td>[Xia26]</td></tr>
+<tr><td>18</td><td>0.90621741</td><td>[Xia26]</td></tr>
+<tr><td>19</td><td>0.91050657</td><td>[Xia26]</td></tr>
+<tr><td>20</td><td>0.91433808</td><td>[Xia26]</td></tr>
+<tr><td>21</td><td>0.91872196</td><td>[Xia26]</td></tr>
+<tr><td>22</td><td>0.92251014</td><td>[Xia26]</td></tr>
+<tr><td>23</td><td>0.92547176</td><td>[Xia26]</td></tr>
+</tbody></table></div><p>For 17–23 points the angle bounds in [Xia26] improve on the earlier thresholds in [NO26] and [Hash26].</p></details>
+<h3 id="papers">Review paper</h3>
+<!-- bibliography -->
+<a href="#leaderboard">Back to the leaderboard ↑</a>
+</section>
+<section id="problems">
+<h2>Open Problems and Solved Conjectures</h2>
+<p>These questions come from the <a href="https://github.com/gnikylime/GameofSloanes#open-problems">original list of open problems</a>. We retain the original conjectures here so that solutions and their verification history can be recorded alongside them.</p>
+<aside><strong>Help verify a proof in Lean</strong>
+<p>We welcome Lean formalizations of proofs marked ◇. Please <a href="https://github.com/gnikylime/GameofSloanes/issues/new">open a GitHub issue</a> with the packing size, the paper and theorem, a link to the Lean source at a specific revision, and instructions for checking it.</p></aside>
+<article id="problem-3-8">
+<h3>Eight lines in ℂ³</h3>
+<p>Does removing any one vector from any known equiangular tight frame of nine vectors in ℂ³ leave a Grassmannian frame of eight vectors?</p>
+<p class="source">[JKM19] · Independently conjectured by Henry Cohn.</p>
+<p><strong>○ Solved · Lean 4</strong> · Franciscus G. A. van den Berg [vdB26]</p>
+<p>Yes. The optimal coherence is 1/2. This is the case <i>d</i> = 3, <i>j</i> = 1 of the theorem below. The paper also gives a continuous family of optimal eight-line packings that cannot be obtained by deleting a line from a SIC.</p>
+</article>
+<article id="problem-sic">
+<h3>Removing one vector from a maximal equiangular tight frame</h3>
+<p>Suppose an equiangular tight frame of <i>d</i>² vectors exists in ℂ<sup><i>d</i></sup>. Does deleting any one vector from such a frame always give a Grassmannian frame of <i>d</i>² − 1 vectors?</p>
+<p class="source">Conjectured by Henry Cohn.</p>
+<p><strong>○ Solved · Lean 4</strong> · Franciscus G. A. van den Berg [vdB26]</p>
+<p>In fact, one can remove up to <i>d</i> − 2 lines. For every <i>d</i> ≥ 3 and integer 0 ≤ <i>j</i> ≤ <i>d</i> − 2, any collection of <i>d</i>² − <i>j</i> unit vectors in ℂ<sup><i>d</i></sup> has coherence</p>
+<math display="block"><mi>μ</mi><mo>≥</mo><mfrac><mn>1</mn><msqrt><mi>d</mi><mo>+</mo><mn>1</mn></msqrt></mfrac><mo>.</mo></math>
+<p>Whenever a SIC exists, deleting any <i>j</i> of its lines attains this bound. The lower bound itself requires no SIC existence assumption.</p>
+<p>Corollary 4 settles 15 leaderboard entries, from eight lines in ℂ³ through 44–48 lines in ℂ⁷. See <a href="https://zenodo.org/records/24783190">the Lean files and Table 1</a>.</p>
+</article>
+<article id="problem-lev-deletions">
+<h3>When does deleting vectors preserve optimality?</h3>
+<p>Deleting up to <i>d</i> − 2 vectors from a SIC in ℂ<sup><i>d</i></sup> preserves optimality [vdB26]. Similarly, after deleting up to <i>q</i> − 1 vectors from a complete set of mutually unbiased bases in ℂ<sup><i>q</i></sup> (<i>q</i> an odd prime power), more than <i>q</i>² vectors remain, so the orthoplex bound still certifies optimality.</p>
+<p><strong>Question.</strong> Suppose a packing of <i>n</i> lines attains the second or a higher-order Levenshtein bound. How many vectors can we delete while retaining optimality? In particular, which of the resulting AUTO entries are Grassmannian frames?</p>
+<p>Write <i>μ</i><sub>*</sub>(<i>d</i>, <i>n</i>) for the minimum coherence of <i>n</i> lines in ℂ<sup><i>d</i></sup>. For each example, what is the largest integer <i>j</i> for which the indicated equality holds?</p>
+<ul>
+<li><i>μ</i><sub>*</sub>(4, 40 − <i>j</i>) = 1/√3. The AUTO entries cover 1 ≤ <i>j</i> ≤ 9.</li>
+<li><i>μ</i><sub>*</sub>(5, 45 − <i>j</i>) = 1/2. The AUTO entries cover 1 ≤ <i>j</i> ≤ 6.</li>
+</ul>
+<p>Equality at a given <i>j</i> would certify every deletion of at most <i>j</i> vectors, since deleting vectors cannot increase coherence. The records at (4, 30) and (5, 38) already have strictly smaller coherence, so 9 and 6 are upper limits. The actual thresholds may be smaller.</p>
+<p class="source">Open problem proposed by Game of Sloanes team. See also [RJRR25].</p>
+</article>
+<article id="problem-3-5">
+<h3>Five lines in ℂ³</h3>
+<p>Do the columns of the following matrix form a Grassmannian frame?</p>
+<math display="block" aria-label="Three by five synthesis matrix"><mrow><mo>(</mo><mtable columnspacing="0.85em">
+<mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi></mtd><mtd><mi>c</mi></mtd></mtr>
+<mtr><mtd><mi>b</mi></mtd><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi><mi>w</mi></mtd><mtd><mi>c</mi><msup><mi>w</mi><mn>2</mn></msup></mtd></mtr>
+<mtr><mtd><mi>b</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>a</mi></mtd><mtd><mi>c</mi><msup><mi>w</mi><mn>2</mn></msup></mtd><mtd><mi>c</mi><mi>w</mi></mtd></mtr>
+</mtable><mo>)</mo></mrow></math>
+<div class="constants">
+<math display="block"><mi>a</mi><mo>=</mo><mfrac><mrow><msqrt><mn>13</mn></msqrt><mo>+</mo><msqrt><mn>2</mn><mo>+</mo><msqrt><mn>13</mn></msqrt></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>
+<math display="block"><mi>b</mi><mo>=</mo><msqrt><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></msqrt></math>
+<math display="block"><mi>c</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac></math>
+<math display="block"><mi>w</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup></math>
+</div>
+<p class="source">Original conjecture [JKM19]</p>
+<p><strong>◇ Proposed proof of optimality</strong> · 6 October 2026</p>
+<p>The AI-assisted proof submitted by zzzcy #308 to MinMax Arena [MMA26] gives a proposed minimum coherence of <span style="white-space:nowrap">(√13 − 1)/6</span>. MinMax Arena reports checking the lower-bound argument by hand and independently replaying its Bernstein certificate. A Lean formalization is welcome.</p>
+</article>
+<article id="problem-5-85">
+<h3>85 lines in ℂ⁵</h3>
+<p>Is the <a href="CurrentBestPackings/5x85_BGMPV.txt" download>listed configuration of 85 vectors</a> a Grassmannian frame? It combines the root vectors of the 45 reflections of order two generating the unitary reflection group <i>W</i>(<i>K</i>₅) with 40 vectors, one from each antipodal pair of minimal vectors of the Coxeter–Todd lattice <i>O</i>₁₀.</p>
+<p class="source">△ Conjectural · [BGM+22]</p>
+</article>
+<article id="problem-subspaces">
+<h3>Bounds for subspace packings</h3>
+<p>How can the Levenshtein and Bukh–Cox bounds be generalized from line packings to arbitrary subspace packings?</p>
+<p class="source">[JKM19]</p>
+</article>
+<a href="#leaderboard">Back to the leaderboard ↑</a>
+</section>
+<footer>John Jasper, Emily J. King and Dustin G. Mixon · CC BY 4.0 · <a href="#papers">Papers and references</a>
+<p>OpenAI’s ChatGPT (Codex) assisted with the design and development of this website, the packing checker, and the automated leaderboard updates.</p></footer>
+</main>
+<script src="checker.js"></script><script src="board.js"></script>
+</html>

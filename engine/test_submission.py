@@ -1,0 +1,60 @@
+import base64
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import submission as sub
+
+
+class Submissions(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.pr = dict(changed_files=1, body="Claim: ordinary\nPaper:\nGitHub:",
+                       head={"sha": "a"*40}, state="open",
+                       base={"ref":"main","repo":{"full_name":sub.REPO}})
+        self.files = [dict(status="added", filename="SubmittedPackings/2x4_ABCDE.txt",
+                           sha="f"*40, additions=16)]
+        raw = (sub.ROOT/"CurrentBestPackings/2x4_etf.txt").read_bytes()
+        self.blob = dict(size=len(raw), encoding="base64", content=base64.b64encode(raw).decode())
+
+    def test_reject_mixed_changes(self):
+        self.files[0]["filename"] = "engine/submission.py"
+        with self.assertRaises(ValueError):
+            sub.prepare(self.root, self.pr, self.files, lambda sha: self.blob)
+
+    def test_claim(self):
+        self.pr["body"] = "Claim: proven"
+        with self.assertRaisesRegex(ValueError, "paper"):
+            sub.prepare(self.root, self.pr, self.files, lambda sha: self.blob)
+
+    def test_no_improvement(self):
+        wins, report = sub.prepare(sub.ROOT, self.pr, self.files, lambda sha: self.blob)
+        self.assertEqual(wins, [])
+        self.assertIn("No automatic update", report)
+
+    def test_draft(self):
+        folder = self.root/"CurrentBestPackings"
+        folder.mkdir()
+        np.savetxt(folder/"2x4_OLD.txt", np.r_[np.tile([1,0],4),np.zeros(8)])
+        (self.root/"README.md").write_text(
+            '<tr><td>2</td><td>4</td><td>1.00000000</td><td>0.57735027</td>'
+            '<td>OLD</td><td><a href="CurrentBestPackings/2x4_OLD.txt">File</a></td>'
+            '<td></td></tr>\nLast updated: 2026-01-01')
+        event = self.root/"event"
+        event.write_text(json.dumps(dict(number=42, pull_request=self.pr)))
+        env = dict(GITHUB_EVENT_PATH=str(event), GITHUB_STEP_SUMMARY=str(self.root/"summary"),
+                   GITHUB_RUN_ID="51", GITHUB_RUN_ATTEMPT="1")
+        with patch.dict(os.environ,env), patch.object(sub,"ROOT",self.root), \
+                patch.object(sub,"api",side_effect=[self.files,self.pr,self.blob,self.pr,{"sha":"base"}]), \
+                patch.object(sub,"gh",return_value="draft") as gh, \
+                patch.object(sub.subprocess,"check_output",return_value="base") as git:
+            sub.main()
+        self.assertIn("--draft",gh.call_args_list[0].args)
+        self.assertIn("HEAD:refs/heads/packing/submission-42-51-1",git.call_args.args[0])
+        self.assertTrue((folder/"2x4_ABCDE.txt").exists())
