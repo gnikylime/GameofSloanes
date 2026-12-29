@@ -15,7 +15,7 @@ class Submissions(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.pr = dict(changed_files=1, body="Claim: ordinary\nPaper:\nGitHub:",
+        self.pr = dict(changed_files=1, user={"id": 123}, body="Claim: ordinary\nPaper:\nGitHub:",
                        head={"sha": "a"*40}, state="open",
                        base={"ref":"main","repo":{"full_name":sub.REPO}})
         self.files = [dict(status="added", filename="SubmittedPackings/2x4_ABCDE.txt",
@@ -38,6 +38,18 @@ class Submissions(unittest.TestCase):
         self.assertEqual(wins, [])
         self.assertIn("No automatic update", report)
 
+    def test_no_mention_without_improvement(self):
+        event = self.root/"event"
+        event.write_text(json.dumps(dict(number=42, pull_request=self.pr)))
+        env = dict(GITHUB_EVENT_PATH=str(event), GITHUB_STEP_SUMMARY=str(self.root/"summary"),
+                   GITHUB_RUN_ID="51", GITHUB_RUN_ATTEMPT="1")
+        with patch.dict(os.environ, env), patch.object(sub, "api", side_effect=[
+                self.files, self.pr, self.blob]), patch.object(sub, "gh") as gh:
+            sub.main()
+        gh.assert_called_once()
+        self.assertIn("No automatic update", gh.call_args.args[-1])
+        self.assertNotIn("@gnikylime", gh.call_args.args[-1])
+
     def test_feedback_and_cleanup(self):
         event = self.root/"event"
         self.pr["body"] = "Claim: ordinary\nPaper:\nGitHub: https://example.org"
@@ -48,6 +60,7 @@ class Submissions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sub.main()
             self.assertIn("SUBMISSION_INSTRUCTIONS.md", gh.call_args.args[-1])
+            self.assertNotIn("@gnikylime", gh.call_args.args[-1])
             self.assertIn("retry", gh.call_args.args[-1])
             self.assertIn("Do not merge", gh.call_args.args[-1])
         self.files[0]["status"] = "removed"
@@ -57,11 +70,12 @@ class Submissions(unittest.TestCase):
             gh.assert_not_called()
 
     def test_draft(self):
+        self.pr["body"] += "\r\nAdditional note: Ada, with Claude."
         folder = self.root/"CurrentBestPackings"
         folder.mkdir()
         np.savetxt(folder/"2x4_OLD.txt", np.r_[np.tile([1,0],4),np.zeros(8)])
         (self.root/"README.md").write_text(
-            '<tr><td>2</td><td>4</td><td>1.00000000</td><td>0.57735027</td>'
+            '<!-- creator credits -->\n<tr><td>2</td><td>4</td><td>1.00000000</td><td>0.57735027</td>'
             '<td>OLD</td><td><a href="CurrentBestPackings/2x4_OLD.txt">File</a></td>'
             '<td></td></tr>\nLast updated: 2026-01-01')
         event = self.root/"event"
@@ -74,9 +88,14 @@ class Submissions(unittest.TestCase):
                 patch.object(sub.subprocess,"check_output",return_value="base") as git:
             sub.main()
         receipt = json.loads((self.root/"packing-history.jsonl").read_text())["publication"]
-        self.assertEqual(receipt, dict(number=42, sha="a"*40, description=sub.digest(self.pr["body"]),
+        self.assertEqual(receipt, dict(creator_account_id=123, number=42, sha="a"*40, description=sub.digest(self.pr["body"]),
                                        branch="packing/submission-42-51-1"))
+        self.assertIn('data-creator="ABCDE">Ada, with Claude.', (self.root/"README.md").read_text())
         self.assertIn("--draft",gh.call_args_list[0].args)
+        body = gh.call_args_list[0].args[-1]
+        self.assertTrue(body.startswith("Source #42 at " + "a"*40 + "."))
+        self.assertEqual(body.count("@gnikylime"), 1)
+        self.assertNotIn("@gnikylime", gh.call_args_list[-1].args[-1])
         self.assertIn("HEAD:refs/heads/packing/submission-42-51-1",git.call_args.args[0])
         self.assertTrue((folder/"2x4_ABCDE.txt").exists())
 
@@ -180,3 +199,59 @@ class Publication(unittest.TestCase):
             exists.return_value = False
             self.pub.main()
             finish.assert_called_once()
+
+
+class CreatorNotes(unittest.TestCase):
+    def test_optional_and_length(self):
+        from creator_notes import parse_note
+        template = (sub.ROOT / ".github/pull_request_template.md").read_text()
+        self.assertEqual(sub.metadata(template)["note"], "")
+        self.assertEqual(sub.metadata("Claim: ordinary\nPaper:\nGitHub:")["note"], "")
+        self.assertEqual(parse_note("Additional note: " + "é"*100), "é"*100)
+        for bad in ("X"*101, "https://example.org", "www.example.org", "<b>Joe</b>",
+                    "[link](url)", "name\u202e", "Joe\nAdditional note: Ana"):
+            with self.assertRaises(ValueError):
+                parse_note("Additional note: " + bad)
+
+    def test_credit_preserves_sources(self):
+        from creator_notes import add_credit, render_credits
+        readme = (sub.ROOT / "README.md").read_text()
+        page = (sub.ROOT / "site/index.html").read_text()
+        self.assertEqual(add_credit(readme, "SGO", "Shivang Goria, with Claude."), readme)
+        note = "Zoë O’Neil & José, with GPT-5.6"
+        with self.assertRaisesRegex(ValueError, "Shivang Goria, with Claude"):
+            add_credit(readme, "SGO", note)
+        changed = add_credit(readme, "Zoe", note)
+        self.assertEqual(add_credit(changed, "Zoe", note), changed)
+        result = render_credits(changed, page)
+        self.assertIn("Zoë O’Neil &amp; José", result)
+        self.assertIn("https://github.com/shivanggoria/24-lines", result)
+        self.assertEqual(result.count("<dt>SGO</dt>"), 1)
+
+    def test_credit_policy(self):
+        from creator_notes import add_credit, review_credit
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = "<!-- creator credits -->"
+            page = root / "README.md"
+            page.write_text(marker)
+            self.assertEqual(review_credit(root, "ABC", "", 1), (1, ""))
+            page.write_text("<td>ABC</td>" + marker)
+            self.assertIn("Confirm", review_credit(root, "ABC", "Alice", 1)[1])
+            row = dict(creator="ABC", status="submitted", publication={"creator_account_id": 1})
+            (root/"packing-history.jsonl").write_text(json.dumps(row))
+            self.assertEqual(review_credit(root, "ABC", "", 1), (1, ""))
+            owner, message = review_credit(root, "ABC", "", 2)
+            self.assertEqual(owner, 1)
+            self.assertIn("permission", message)
+            original = add_credit(marker, "ABC", "AliceBravo withChatGPT")
+            self.assertEqual(add_credit(original, "ABC", ""), original)
+            self.assertEqual(add_credit(original, "ABC", "AliceBravo withChatGPT"), original)
+            with self.assertRaises(sub.CreditConflict) as caught:
+                add_credit(original, "ABC", "Bob")
+            self.assertEqual(str(caught.exception),
+                "The creator label `ABC` is already associated with a different note, namely "
+                "`AliceBravo withChatGPT`. Please choose another three-to-five-letter creator label or use the existing note.")
+            for label in ("auto", "EtF", "MUB", "sic", "LEV", "orth"):
+                with self.assertRaisesRegex(ValueError, "reserved"):
+                    review_credit(root, label, "", 1)
