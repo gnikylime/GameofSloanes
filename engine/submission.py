@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-from creator_notes import add_credit, parse_note
+from creator_notes import CreditConflict, add_credit, parse_note, review_credit
 from publication import digest
 from submission_guard import HELP, DIRECTIONS
 from intake import LIMIT, unpack
@@ -70,6 +70,11 @@ def prepare(root, pr, files, get_blob, publication=None):
             if size in inputs:
                 raise ValueError("Submit one packing per size.")
             inputs[size] = (x, source)
+        # Resolve labels against the original table, before any winning row is added.
+        credits = {}
+        for x, source in inputs.values():
+            label = source.stem.split("_")[1]
+            credits[label] = review_credit(root, label, note, (pr.get("user") or {}).get("id"))
         # Larger submissions can improve the baseline for smaller ones.
         for size in sorted(inputs, reverse=True):
             x, source = inputs[size]
@@ -77,8 +82,16 @@ def prepare(root, pr, files, get_blob, publication=None):
             for key, _, value, status in evaluate(x, scores):
                 old = f"{scores[key]:.14g}" if key in scores else "—"
                 report.append(f"|{key[0]}×{key[1]} ({source.name})|{old}|{value:.14g}|{status}|")
-            wins.extend(update(root, source, options["claim"], options["paper"], options["github"],
-                               publication=publication))
+            label = source.stem.split("_")[1]
+            owner, _ = credits[label]
+            receipt = dict(publication, creator_account_id=owner) if publication else None
+            changes = update(root, source, options["claim"], options["paper"], options["github"],
+                             publication=receipt)
+            wins.extend(changes)
+    for label in sorted({win["creator"] for win in wins}):
+        warning = credits[label][1]
+        if warning:
+            report.append(f"\n**Attribution review required.** {warning}")
     if note and wins:
         labels = {win["creator"] for win in wins if win["status"] == "submitted"}
         if len(labels) != 1:
@@ -113,7 +126,7 @@ def main():
         wins, report = prepare(ROOT, pr, files, lambda sha: api(f"git/blobs/{sha}"), receipt)
     except ValueError as exc:
         # Never interpolate contributor text into shell commands or comments.
-        message = re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
+        message = str(exc) if isinstance(exc, CreditConflict) else re.sub(r"[^a-zA-Z0-9 .,():_×–-]", "", str(exc))[:180]
         gh("pr", "comment", str(num), "--repo", REPO, "--body", "Packing check failed. " + message
            + f"\n\n{HELP} [Submission instructions]({DIRECTIONS})"
            + "\n\nCorrect the description or push corrected files to this branch to retry. " + guidance)

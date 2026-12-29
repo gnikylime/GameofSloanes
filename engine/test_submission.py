@@ -15,7 +15,7 @@ class Submissions(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.pr = dict(changed_files=1, body="Claim: ordinary\nPaper:\nGitHub:",
+        self.pr = dict(changed_files=1, user={"id": 123}, body="Claim: ordinary\nPaper:\nGitHub:",
                        head={"sha": "a"*40}, state="open",
                        base={"ref":"main","repo":{"full_name":sub.REPO}})
         self.files = [dict(status="added", filename="SubmittedPackings/2x4_ABCDE.txt",
@@ -75,7 +75,7 @@ class Submissions(unittest.TestCase):
                 patch.object(sub.subprocess,"check_output",return_value="base") as git:
             sub.main()
         receipt = json.loads((self.root/"packing-history.jsonl").read_text())["publication"]
-        self.assertEqual(receipt, dict(number=42, sha="a"*40, description=sub.digest(self.pr["body"]),
+        self.assertEqual(receipt, dict(creator_account_id=123, number=42, sha="a"*40, description=sub.digest(self.pr["body"]),
                                        branch="packing/submission-42-51-1"))
         self.assertIn('data-creator="ABCDE">Ada, with Claude.', (self.root/"README.md").read_text())
         self.assertIn("--draft",gh.call_args_list[0].args)
@@ -202,9 +202,39 @@ class CreatorNotes(unittest.TestCase):
         page = (sub.ROOT / "site/index.html").read_text()
         self.assertEqual(add_credit(readme, "SGO", "Shivang Goria, with Claude."), readme)
         note = "Zoë O’Neil & José, with GPT-5.6"
-        changed = add_credit(readme, "SGO", note)
-        self.assertEqual(add_credit(changed, "SGO", note), changed)
+        with self.assertRaisesRegex(ValueError, "Shivang Goria, with Claude"):
+            add_credit(readme, "SGO", note)
+        changed = add_credit(readme, "Zoe", note)
+        self.assertEqual(add_credit(changed, "Zoe", note), changed)
         result = render_credits(changed, page)
         self.assertIn("Zoë O’Neil &amp; José", result)
         self.assertIn("https://github.com/shivanggoria/24-lines", result)
         self.assertEqual(result.count("<dt>SGO</dt>"), 1)
+
+    def test_credit_policy(self):
+        from creator_notes import add_credit, review_credit
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = "<!-- creator credits -->"
+            page = root / "README.md"
+            page.write_text(marker)
+            self.assertEqual(review_credit(root, "ABC", "", 1), (1, ""))
+            page.write_text("<td>ABC</td>" + marker)
+            self.assertIn("Confirm", review_credit(root, "ABC", "Alice", 1)[1])
+            row = dict(creator="ABC", status="submitted", publication={"creator_account_id": 1})
+            (root/"packing-history.jsonl").write_text(json.dumps(row))
+            self.assertEqual(review_credit(root, "ABC", "", 1), (1, ""))
+            owner, message = review_credit(root, "ABC", "", 2)
+            self.assertEqual(owner, 1)
+            self.assertIn("permission", message)
+            original = add_credit(marker, "ABC", "AliceBravo withChatGPT")
+            self.assertEqual(add_credit(original, "ABC", ""), original)
+            self.assertEqual(add_credit(original, "ABC", "AliceBravo withChatGPT"), original)
+            with self.assertRaises(sub.CreditConflict) as caught:
+                add_credit(original, "ABC", "Bob")
+            self.assertEqual(str(caught.exception),
+                "The creator label `ABC` is already associated with a different note, namely "
+                "`AliceBravo withChatGPT`. Please choose another three-to-five-letter creator label or use the existing note.")
+            for label in ("auto", "EtF", "MUB", "sic", "LEV", "orth"):
+                with self.assertRaisesRegex(ValueError, "reserved"):
+                    review_credit(root, label, "", 1)
