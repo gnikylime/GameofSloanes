@@ -215,7 +215,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>3</td><td>43</td><td>0.78370816</td><td>0.76223193</td><td>hlc</td><td><a href="CurrentBestPackings/3x43_hlc.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>44</td><td>0.78689372</td><td>0.76498773</td><td>hlc</td><td><a href="CurrentBestPackings/3x44_hlc.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>45</td><td>0.78689437</td><td>0.76759188</td><td>JJ</td><td><a href="CurrentBestPackings/3x45_JJ.txt">File</a></td><td></td></tr>
-<tr><td>3</td><td>46</td><td>0.79428367</td><td>0.77005497</td><td>bmea</td><td><a href="CurrentBestPackings/3x46_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
+<tr><td>3</td><td>46</td><td>0.79420459</td><td>0.77005497</td><td>oai</td><td><a href="CurrentBestPackings/3x46_oai.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>47</td><td>0.79684232</td><td>0.77238685</td><td>owhs</td><td><a href="CurrentBestPackings/3x47_owhs.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>48</td><td>0.79779113</td><td>0.77459667</td><td>ejkOp</td><td><a href="CurrentBestPackings/3x48_ejkOp.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>49</td><td>0.80114374</td><td>0.77669287</td><td>ejkOp</td><td><a href="CurrentBestPackings/3x49_ejkOp.txt">File</a></td><td></td></tr>
@@ -241,9 +241,9 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>4</td><td>25</td><td>0.56646398</td><td>0.53452248</td><td>lfrg</td><td><a href="CurrentBestPackings/4x25_lfrg.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>26</td><td>0.57132173</td><td>0.53935989</td><td>kfr</td><td><a href="CurrentBestPackings/4x26_kfr.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>27</td><td>0.57499638</td><td>0.54373907</td><td>hlc</td><td><a href="CurrentBestPackings/4x27_hlc.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>28</td><td>0.57711706</td><td>0.54772256</td><td>bmea</td><td><a href="CurrentBestPackings/4x28_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
-<tr><td>4</td><td>29</td><td>0.57732630</td><td>0.55136195</td><td>kfr</td><td><a href="CurrentBestPackings/4x29_kfr.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>30</td><td>0.57735006</td><td>0.55470020</td><td>hlc</td><td><a href="CurrentBestPackings/4x30_hlc.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>28</td><td>0.57711668</td><td>0.54772256</td><td>oai</td><td><a href="CurrentBestPackings/4x28_oai.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>29</td><td>0.57732551</td><td>0.55136195</td><td>oai</td><td><a href="CurrentBestPackings/4x29_oai.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>30</td><td>0.57735004</td><td>0.55470020</td><td>oai</td><td><a href="CurrentBestPackings/4x30_oai.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>31</td><td>0.57735027</td><td>0.55777335</td><td>AUTO</td><td><a href="CurrentBestPackings/4x31_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>32</td><td>0.57735027</td><td>0.56061191</td><td>AUTO</td><td><a href="CurrentBestPackings/4x32_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>33</td><td>0.57735027</td><td>0.56324185</td><td>AUTO</td><td><a href="CurrentBestPackings/4x33_AUTO.txt">File</a></td><td></td></tr>
@@ -295,7 +295,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>35</td><td>0.49849441</td><td>0.47140452</td><td>seng</td><td><a href="CurrentBestPackings/5x35_seng.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>36</td><td>0.49919937</td><td>0.47519096</td><td>JJK</td><td><a href="CurrentBestPackings/5x36_JJK.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>37</td><td>0.49947368</td><td>0.47871355</td><td>kfr</td><td><a href="CurrentBestPackings/5x37_kfr.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>38</td><td>0.49997808</td><td>0.48199920</td><td>lfrg</td><td><a href="CurrentBestPackings/5x38_lfrg.txt">File</a></td><td></td></tr>
+<tr><td>5</td><td>38</td><td>0.49997806</td><td>0.48199920</td><td>oai</td><td><a href="CurrentBestPackings/5x38_oai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>39</td><td>0.50000000</td><td>0.48507125</td><td>AUTO</td><td><a href="CurrentBestPackings/5x39_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>40</td><td>0.50000000</td><td>0.48795004</td><td>AUTO</td><td><a href="CurrentBestPackings/5x40_AUTO.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>41</td><td>0.50000000</td><td>0.49065338</td><td>AUTO</td><td><a href="CurrentBestPackings/5x41_AUTO.txt">File</a></td><td></td></tr>
@@ -306,7 +306,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>46</td><td>0.52188522</td><td>0.50202841</td><td>jrr</td><td><a href="CurrentBestPackings/5x46_jrr.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>47</td><td>0.52899064</td><td>0.50395263</td><td>sol</td><td><a href="CurrentBestPackings/5x47_sol.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>48</td><td>0.53375737</td><td>0.50578054</td><td>ejkOp</td><td><a href="CurrentBestPackings/5x48_ejkOp.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>49</td><td>0.54003193</td><td>0.50751922</td><td>krf</td><td><a href="CurrentBestPackings/5x49_krf.txt">File</a></td><td></td></tr>
+<tr><td>5</td><td>49</td><td>0.53930664</td><td>0.50751922</td><td>oai</td><td><a href="CurrentBestPackings/5x49_oai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>50</td><td>0.54310545</td><td>0.50917508</td><td>JJK</td><td><a href="CurrentBestPackings/5x50_JJK.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>85</td><td>0.57735027</td><td>0.55455001</td><td>BGMPV</td><td><a href="CurrentBestPackings/5x85_BGMPV.txt">File</a></td><td>&#9651;[BGM+22]</td></tr>
 <tr><td>6</td><td>8</td><td>0.22400924</td><td>0.22400924</td><td>B-C</td><td><a href="CurrentBestPackings/6x8_B-C.txt">File</a></td><td>&#9675;</td></tr>
@@ -341,7 +341,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>37</td><td>0.40824829</td><td>0.40824829</td><td>orth</td><td><a href="CurrentBestPackings/6x37_orth.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>38</td><td>0.41673032</td><td>0.40824829</td><td>bmea</td><td><a href="CurrentBestPackings/6x38_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
 <tr><td>6</td><td>39</td><td>0.41972592</td><td>0.40824829</td><td>ejkOp</td><td><a href="CurrentBestPackings/6x39_ejkOp.txt">File</a></td><td></td></tr>
-<tr><td>6</td><td>40</td><td>0.42447041</td><td>0.40824829</td><td>seng</td><td><a href="CurrentBestPackings/6x40_seng.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>40</td><td>0.42446334</td><td>0.40824829</td><td>oai</td><td><a href="CurrentBestPackings/6x40_oai.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>41</td><td>0.42895410</td><td>0.40824829</td><td>JJK</td><td><a href="CurrentBestPackings/6x41_JJK.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>42</td><td>0.43116291</td><td>0.40824829</td><td>bmea</td><td><a href="CurrentBestPackings/6x42_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
 <tr><td>6</td><td>43</td><td>0.44034418</td><td>0.41217007</td><td>JJK</td><td><a href="CurrentBestPackings/6x43_JJK.txt">File</a></td><td></td></tr>
@@ -350,7 +350,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>46</td><td>0.44095855</td><td>0.42257713</td><td>AUTO</td><td><a href="CurrentBestPackings/6x46_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>47</td><td>0.44095855</td><td>0.42565792</td><td>AUTO</td><td><a href="CurrentBestPackings/6x47_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>48</td><td>0.44095855</td><td>0.42857143</td><td>rfd</td><td><a href="CurrentBestPackings/6x48_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
-<tr><td>6</td><td>49</td><td>0.46268758</td><td>0.43133109</td><td>JJK</td><td><a href="CurrentBestPackings/6x49_JJK.txt">File</a></td><td></td></tr>
+<tr><td>6</td><td>49</td><td>0.46252838</td><td>0.43133109</td><td>oai</td><td><a href="CurrentBestPackings/6x49_oai.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>9</td><td>0.19601846</td><td>0.19428362</td><td>JJ</td><td><a href="CurrentBestPackings/7x9_JJ.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>10</td><td>0.22157245</td><td>0.21951220</td><td>hlc</td><td><a href="CurrentBestPackings/7x10_hlc.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>11</td><td>0.23931889</td><td>0.23904572</td><td>hlc</td><td><a href="CurrentBestPackings/7x11_hlc.txt">File</a></td><td></td></tr>
@@ -367,8 +367,8 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>7</td><td>22</td><td>0.32062556</td><td>0.31943828</td><td>ejkOp</td><td><a href="CurrentBestPackings/7x22_ejkOp.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>23</td><td>0.32492678</td><td>0.32232919</td><td>ejkOp</td><td><a href="CurrentBestPackings/7x23_ejkOp.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>24</td><td>0.32763936</td><td>0.32494624</td><td>ejkOp</td><td><a href="CurrentBestPackings/7x24_ejkOp.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>25</td><td>0.33145191</td><td>0.32732684</td><td>JJK</td><td><a href="CurrentBestPackings/7x25_JJK.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>26</td><td>0.33307180</td><td>0.32950179</td><td>seng</td><td><a href="CurrentBestPackings/7x26_seng.txt">File</a></td><td></td></tr>
+<tr><td>7</td><td>25</td><td>0.33144437</td><td>0.32732684</td><td>oai</td><td><a href="CurrentBestPackings/7x25_oai.txt">File</a></td><td></td></tr>
+<tr><td>7</td><td>26</td><td>0.33305694</td><td>0.32950179</td><td>oai</td><td><a href="CurrentBestPackings/7x26_oai.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>27</td><td>0.33331171</td><td>0.33149677</td><td>jrr</td><td><a href="CurrentBestPackings/7x27_jrr.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>28</td><td>0.33333333</td><td>0.33333333</td><td>etf</td><td><a href="CurrentBestPackings/7x28_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>7</td><td>29</td><td>0.34000046</td><td>0.33502970</td><td>bmea</td><td><a href="CurrentBestPackings/7x29_bmea.txt">File</a></td><td><a href="https://github.com/TheBenMeadows/packing-records">GitHub</a></td></tr>
