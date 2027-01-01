@@ -61,4 +61,4 @@ python engine/packings.py . SubmittedPackings/5x85_BGMPV.txt --audit /tmp/packin
 
 Coherence is the largest absolute inner product between distinct normalized vectors. A new value must be at least 10⁻⁸ below the previous full-precision value. Display rounding does not decide a win. Near-threshold results may require precision review.
 
-After each win the engine tests the best single-vector deletion against the next smaller record. It stops at the first loss, missing size or table boundary. In batches, larger entries are processed first and later comparisons use the updated board. A preliminary browser comparison evaluates one file against the published snapshot.
+Only regular sizes (2 ≤ d ≤ 7 and d + 2 ≤ n ≤ 49) receive AUTO testing. After each win the engine tests the best single-vector deletion if the next smaller record exists within this range. It stops at the first loss or gap. Sporadic packings such as 16×80 compete only at their submitted size. In batches, larger entries are processed first and later comparisons use the updated board. A preliminary browser comparison evaluates one file against the published snapshot.

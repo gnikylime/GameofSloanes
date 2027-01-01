@@ -16,5 +16,14 @@ const xy = [0,45,90,135,2,3].map(a=>a*Math.PI/180).flatMap(t=>[Math.cos(t),Math.
 const input = xy.concat(Array(12).fill(0)).join('\n');
 const board = [1,.9999,.8].map((mu,i)=>({d:2,n:6-i,mu}));
 assert.equal(check('2x6_AbcdE.txt',input,board).map(r=>r[3]).join(','),'Improved,AUTO,AUTO');
+assert.equal(check('2x6_ABC.txt',input,[board[0]]).length,1);
+assert.equal(check('2x6_ABC.txt',input,[])[0][3],'Unlisted');
+for(const [d,n] of [[16,80],[8,16],[5,50]]){
+  const text=fs.readFileSync(path.join(root,records.find(r=>r.d===d && r.n===n).path),'utf8');
+  const mock=[{d,n,mu:1},{d,n:n-1,mu:1}];
+  const result=check(d+'x'+n+'_ABC.txt',text,mock);
+  assert.equal(result.length,1);
+  assert.equal(result[0][3],'Improved');
+}
 assert.throws(()=>check('2x6_XX.txt',input,board));
 assert.throws(()=>check('2x6_ABC.txt',input+'\n2',board));

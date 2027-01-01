@@ -23,7 +23,17 @@ class Tests(unittest.TestCase):
         records[2,5] = .9
         self.assertEqual([r[-1] for r in evaluate(x,records)],['submitted','stop'])
         del records[2,5]
-        self.assertEqual(list(evaluate(x,records))[-1][-1],'missing record')
+        self.assertEqual([r[-1] for r in evaluate(x,records)],['submitted'])
+        self.assertEqual(next(evaluate(x,{}))[-1],'missing record')
+
+    def test_sporadic(self):
+        from unittest.mock import patch
+        for d,n in [(16,80),(8,16),(5,50)]:
+            x = np.random.default_rng(1).normal(size=(n,d))
+            x /= np.linalg.norm(x,axis=1)[:,None]
+            with patch('packings.delete_best', side_effect=AssertionError):
+                for records in ({(d,n):1.}, {(d,n):1.,(d,n-1):1.}):
+                    self.assertEqual([r[-1] for r in evaluate(x,records)],['submitted'])
 
     def test_boundary(self):
         self.assertTrue(improves(STEP,0))

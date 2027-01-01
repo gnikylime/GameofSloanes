@@ -45,7 +45,8 @@ function comparePacking(name, text, records) {
     const status=old===undefined?'Unlisted':Math.abs(gap)<1e-14?'Precision review':
       gap<0?'No improvement':ids.length===n?'Improved':'AUTO';
     result.push([d+' × '+ids.length,value.toFixed(12),old?.toFixed(12)??'—',status]);
-    if(!['Improved','AUTO'].includes(status) || ids.length===d+2) break;
+    if(!['Improved','AUTO'].includes(status) || d>7 || ids.length>49 || ids.length<=d+2) break;
+    if(!records.some(r=>r.d===d && r.n===ids.length-1)) break;
     let best=value, remove=ids.at(-1);
     for(const k of [p,q]){
       const test=maximum(k).value;
