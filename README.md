@@ -118,6 +118,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
               <li> oai: ChatGPT Pro prompted by Dustin G. Mixon</li>
               <li> JJK: <span data-creator="JJK">James Kelly, with Claude</span></li>
               <li> ejkOp: <span data-creator="ejkOp">Emily J King with Opus</span></li>
+              <li> cldai: <span data-creator="cldai">Josiah Park, with Claude</span></li>
               <!-- creator credits -->
             </ul>
           </li>
@@ -292,7 +293,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>4</td><td>47</td><td>0.63981556</td><td>0.60634728</td><td>oai</td><td><a href="CurrentBestPackings/4x47_oai.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>48</td><td>0.64342550</td><td>0.60979106</td><td>ral</td><td><a href="CurrentBestPackings/4x48_ral.txt">File</a></td><td><a href="https://github.com/tretoef-estrella/sloane-coherence-records">GitHub</a></td></tr>
 <tr><td>4</td><td>49</td><td>0.64631920</td><td>0.61308219</td><td>oai</td><td><a href="CurrentBestPackings/4x49_oai.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>64</td><td>0.68584439</td><td>0.64867751</td><td>seng</td><td><a href="CurrentBestPackings/4x64_seng.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>64</td><td>0.68453988</td><td>0.64867751</td><td>cldai</td><td><a href="CurrentBestPackings/4x64_cldai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>7</td><td>0.26635681</td><td>0.26447408</td><td>dgm</td><td><a href="CurrentBestPackings/5x7_dgm.txt">File</a></td><td>&#9671; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>5</td><td>8</td><td>0.29520808</td><td>0.29277002</td><td>hlc</td><td><a href="CurrentBestPackings/5x8_hlc.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>9</td><td>0.32011714</td><td>0.31622777</td><td>hlc</td><td><a href="CurrentBestPackings/5x9_hlc.txt">File</a></td><td></td></tr>
@@ -456,7 +457,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
     </tbody>
   </table>
 </div>
-<div><p>Last updated: 2026-12-30.</p></div>
+<div><p>Last updated: 2027-01-01.</p></div>
 
 
 
