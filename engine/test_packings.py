@@ -28,12 +28,19 @@ class Tests(unittest.TestCase):
 
     def test_sporadic(self):
         from unittest.mock import patch
-        for d,n in [(16,80),(8,16),(5,50)]:
+        for d,n in [(16,80),(8,16),(5,51)]:
             x = np.random.default_rng(1).normal(size=(n,d))
             x /= np.linalg.norm(x,axis=1)[:,None]
             with patch('packings.delete_best', side_effect=AssertionError):
                 for records in ({(d,n):1.}, {(d,n):1.,(d,n-1):1.}):
                     self.assertEqual([r[-1] for r in evaluate(x,records)],['submitted'])
+
+    def test_deletion_into_regular_range(self):
+        x = np.random.default_rng(1).normal(size=(50,5))
+        x /= np.linalg.norm(x,axis=1)[:,None]
+        scores = {(5,50):1., (5,49):1., (5,48):0.}
+        self.assertEqual([(key,status) for key,_,_,status in evaluate(x,scores)],
+                         [((5,50),'submitted'), ((5,49),'AUTO'), ((5,48),'stop')])
 
     def test_boundary(self):
         self.assertTrue(improves(STEP,0))

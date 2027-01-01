@@ -65,10 +65,11 @@ def evaluate(x,records):
             return
         ok = improves(records[key],g.max())
         yield key,ids.copy(),g.max(),('AUTO' if len(ids)<n else 'submitted') if ok else 'stop'
-        # Sporadic entries compete only at their submitted size.
-        if not ok or not (2 <= d <= 7 and d+2 < len(ids) <= 49):
+        # The deletion target must be a listed regular size.
+        target = len(ids) - 1
+        if not ok or not (2 <= d <= 7 and d+2 <= target <= 49):
             return
-        if (d, len(ids)-1) not in records:
+        if (d, target) not in records:
             return
         _,k = delete_best(g)
         ids.pop(k)

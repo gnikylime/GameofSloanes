@@ -22,7 +22,8 @@ for(const [d,n] of [[16,80],[8,16],[5,50]]){
   const text=fs.readFileSync(path.join(root,records.find(r=>r.d===d && r.n===n).path),'utf8');
   const mock=[{d,n,mu:1},{d,n:n-1,mu:1}];
   const result=check(d+'x'+n+'_ABC.txt',text,mock);
-  assert.equal(result.length,1);
+  assert.equal(result.length,n===50 ? 2 : 1);
+  if(n===50) assert.equal(result[1][3],'AUTO');
   assert.equal(result[0][3],'Improved');
 }
 assert.throws(()=>check('2x6_XX.txt',input,board));
