@@ -43,7 +43,36 @@ See the <a href="SUBMISSION_INSTRUCTIONS.md">submission instructions for researc
   $$\left(\matrix{ a & b & b & c & c \cr b & a & b & c w & cw^2 \cr b & b & a & cw^2 & cw}\right),$$
 <br>
 $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-a^2}{2}}, \quad c = \frac{1}{\sqrt{3}},\quad w=e^{2\pi i/3}.$$
-<b>Source</b>: [JKM19]<br>&#9671; Proposed proof of optimality [MMA26] with coherence $(\sqrt{13}-1)/6$.</li>
+<b>Source</b>: [JKM19]<br>&#9671; Proposed proofs of optimality [MMA26] and <a href="#ref-KM27">[KM27]</a> with coherence $(\sqrt{13}-1)/6$.</li>
+<li><b><i>d</i> + 2 vectors in ℂ<sup><i>d</i></sup></b>
+<p>Let θ(<i>d</i>) be the smallest coherence of <i>n</i> = <i>d</i> + 2 unit vectors in ℂ<sup><i>d</i></sup>. Theorems 1 and 2 of <a href="#ref-KM27">[KM27]</a> give a value in every positive dimension except 8, 9, 11 and 12.</p>
+<p><strong>○ Verified in Lean.</strong> Write α = (1 + √3)/4. The Bukh–Cox bound θ(<i>d</i>) ≥ 1/(α<i>n</i> − 1) holds in every dimension, with equality exactly when <i>d</i> ≡ 2 (mod 4). In these dimensions Lean also verifies uniqueness up to unitary transformations, phases and permutations.</p>
+<p><strong>◇ Proposed optima in small dimensions.</strong> In addition to θ(1) = 1 and the verified cases <i>d</i> = 2, 6, the paper gives</p>
+<ul>
+<li>θ(3) = (√13 − 1)/6 and θ(4) = √(3/28),</li>
+<li>θ(5) = 0.2663568127… and θ(7) = 0.1960184552… (minimal polynomials on p. 47).</li>
+</ul>
+<p><strong>Dimensions <i>d</i> ≥ 13.</strong> Lean verifies the bounds 1/(α<i>n</i> − 1) ≤ θ(<i>d</i>) ≤ 1/(<i>L</i> − 1). The paper proposes equality at the upper end in the remaining residue classes. The value of <i>L</i> depends on <i>d</i> modulo 4.</p>
+<ul>
+<li>For <i>d</i> ≡ 0, <i>L</i> = (<i>n</i> + √(3<i>n</i>² − 8))/4.</li>
+<li>For <i>d</i> ≡ 2, <i>L</i> = α<i>n</i>.</li>
+<li>For odd <i>d</i>, take the largest real root of (<i>L</i> − <i>p</i>)²(<i>L</i> − 2<i>q</i>) = 3<i>pq</i>(<i>L</i> − <i>p</i> − <i>q</i>). If <i>d</i> ≡ 1, write <i>n</i> = 4<i>q</i> − 1 and set <i>p</i> = <i>q</i> − 1. If <i>d</i> ≡ 3, write <i>n</i> = 4<i>q</i> + 1 and set <i>p</i> = <i>q</i> + 1.</li>
+</ul>
+<p><strong>Four open dimensions.</strong> Table 1 of <a href="#ref-KM27">[KM27]</a> reports the following strict bounds from computer-assisted arguments awaiting independent review.</p>
+<ul>
+<li>0.1718785987 &lt; θ(8) &lt; 0.1727886772</li>
+<li>0.1537078168 &lt; θ(9) &lt; 0.1541338774</li>
+<li>0.1270945499 &lt; θ(11) &lt; 0.1276382591</li>
+<li>0.1169527174 &lt; θ(12) &lt; 0.1172955851</li>
+</ul>
+<p><strong>Open problems</strong></p>
+<ol>
+<li>Determine the exact optimal coherence in dimensions 8, 9, 11 and 12.</li>
+<li>Find a simpler, human-digestible proof of the results in <a href="#ref-KM27">[KM27]</a>.</li>
+<li>Formalize the optimality proofs in Lean for <i>d</i> ≢ 2 (mod 4) wherever an optimum is claimed.</li>
+<li>Independently verify all 29 cases of Part VII, including the reductions and the computations.</li>
+</ol>
+</li>
 <li><b>Conjecture</b>: The configuration of $85$ vectors in $C^5$ listed numerically in the leader board and explicitly constructed as the union of the root vectors corresponding to the $45$ $2$-reflections which generate the unitary reflection group $W(K_5)$ and $40$ vectors representing each antipodal pair of minimal vectors of the Coxeter-Todd lattice $O_{10}$ is a Grassmannian frame.</br><b>Source</b>: [BGM+22]</li>
 <li><b>Open Problem</b>: Generalize the Levenstein and Bukh-Cox bounds to general subspace packings.</br><b>Source</b>: [JKM19]</li>
 </ul>
@@ -128,7 +157,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
         </tr>
     </thead>
     <tbody>
-<tr><td>2</td><td>4</td><td>0.57735027</td><td>0.57735027</td><td>etf</td><td><a href="CurrentBestPackings/2x4_etf.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>2</td><td>4</td><td>0.57735027</td><td>0.57735027</td><td>etf</td><td><a href="CurrentBestPackings/2x4_etf.txt">File</a></td><td>&#9675; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>2</td><td>5</td><td>0.70710678</td><td>0.70710678</td><td>AUTO</td><td><a href="CurrentBestPackings/2x5_AUTO.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>2</td><td>6</td><td>0.70710678</td><td>0.70710678</td><td>orth</td><td><a href="CurrentBestPackings/2x6_orth.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>2</td><td>7</td><td>0.77786191</td><td>0.77786191</td><td>njas</td><td><a href="CurrentBestPackings/2x7_njas.txt">File</a></td><td>&#9675;</td></tr>
@@ -174,7 +203,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>2</td><td>47</td><td>0.96413753</td><td>0.96295258</td><td>njas</td><td><a href="CurrentBestPackings/2x47_njas.txt">File</a></td><td></td></tr>
 <tr><td>2</td><td>48</td><td>0.96418159</td><td>0.96370644</td><td>njas</td><td><a href="CurrentBestPackings/2x48_njas.txt">File</a></td><td></td></tr>
 <tr><td>2</td><td>49</td><td>0.96609820</td><td>0.96442980</td><td>njas</td><td><a href="CurrentBestPackings/2x49_njas.txt">File</a></td><td></td></tr>
-<tr><td>3</td><td>5</td><td>0.43425855</td><td>0.41406779</td><td>dgm</td><td><a href="CurrentBestPackings/3x5_dgm.txt">File</a></td><td>&#9671; [MMA26]</td></tr>
+<tr><td>3</td><td>5</td><td>0.43425855</td><td>0.41406779</td><td>dgm</td><td><a href="CurrentBestPackings/3x5_dgm.txt">File</a></td><td>&#9671; [MMA26] <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>3</td><td>6</td><td>0.44721360</td><td>0.44721360</td><td>etf</td><td><a href="CurrentBestPackings/3x6_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>7</td><td>0.47140452</td><td>0.47140452</td><td>etf</td><td><a href="CurrentBestPackings/3x7_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>3</td><td>8</td><td>0.50000000</td><td>0.50000000</td><td>AUTO</td><td><a href="CurrentBestPackings/3x8_AUTO.txt">File</a></td><td>&#9675; [vdB26]</td></tr>
@@ -219,7 +248,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>3</td><td>47</td><td>0.79684232</td><td>0.77238685</td><td>owhs</td><td><a href="CurrentBestPackings/3x47_owhs.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>48</td><td>0.79779113</td><td>0.77459667</td><td>ejkOp</td><td><a href="CurrentBestPackings/3x48_ejkOp.txt">File</a></td><td></td></tr>
 <tr><td>3</td><td>49</td><td>0.80114374</td><td>0.77669287</td><td>ejkOp</td><td><a href="CurrentBestPackings/3x49_ejkOp.txt">File</a></td><td></td></tr>
-<tr><td>4</td><td>6</td><td>0.32732684</td><td>0.32278096</td><td>dgm</td><td><a href="CurrentBestPackings/4x6_dgm.txt">File</a></td><td></td></tr>
+<tr><td>4</td><td>6</td><td>0.32732684</td><td>0.32278096</td><td>dgm</td><td><a href="CurrentBestPackings/4x6_dgm.txt">File</a></td><td>&#9671; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>4</td><td>7</td><td>0.35355339</td><td>0.35355339</td><td>etf</td><td><a href="CurrentBestPackings/4x7_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>4</td><td>8</td><td>0.37796447</td><td>0.37796447</td><td>etf</td><td><a href="CurrentBestPackings/4x8_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>4</td><td>9</td><td>0.40185012</td><td>0.39528471</td><td>hlc</td><td><a href="CurrentBestPackings/4x9_hlc.txt">File</a></td><td></td></tr>
@@ -264,7 +293,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>4</td><td>48</td><td>0.64342550</td><td>0.60979106</td><td>ral</td><td><a href="CurrentBestPackings/4x48_ral.txt">File</a></td><td><a href="https://github.com/tretoef-estrella/sloane-coherence-records">GitHub</a></td></tr>
 <tr><td>4</td><td>49</td><td>0.64631920</td><td>0.61308219</td><td>oai</td><td><a href="CurrentBestPackings/4x49_oai.txt">File</a></td><td></td></tr>
 <tr><td>4</td><td>64</td><td>0.68584439</td><td>0.64867751</td><td>seng</td><td><a href="CurrentBestPackings/4x64_seng.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>7</td><td>0.26635681</td><td>0.26447408</td><td>dgm</td><td><a href="CurrentBestPackings/5x7_dgm.txt">File</a></td><td></td></tr>
+<tr><td>5</td><td>7</td><td>0.26635681</td><td>0.26447408</td><td>dgm</td><td><a href="CurrentBestPackings/5x7_dgm.txt">File</a></td><td>&#9671; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>5</td><td>8</td><td>0.29520808</td><td>0.29277002</td><td>hlc</td><td><a href="CurrentBestPackings/5x8_hlc.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>9</td><td>0.32011714</td><td>0.31622777</td><td>hlc</td><td><a href="CurrentBestPackings/5x9_hlc.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>10</td><td>0.33333333</td><td>0.33333333</td><td>etf</td><td><a href="CurrentBestPackings/5x10_etf.txt">File</a></td><td>&#9675;</td></tr>
@@ -309,7 +338,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>49</td><td>0.53930664</td><td>0.50751922</td><td>oai</td><td><a href="CurrentBestPackings/5x49_oai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>50</td><td>0.54310545</td><td>0.50917508</td><td>JJK</td><td><a href="CurrentBestPackings/5x50_JJK.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>85</td><td>0.57735027</td><td>0.55455001</td><td>BGMPV</td><td><a href="CurrentBestPackings/5x85_BGMPV.txt">File</a></td><td>&#9651;[BGM+22]</td></tr>
-<tr><td>6</td><td>8</td><td>0.22400924</td><td>0.22400924</td><td>B-C</td><td><a href="CurrentBestPackings/6x8_B-C.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>6</td><td>8</td><td>0.22400924</td><td>0.22400924</td><td>B-C</td><td><a href="CurrentBestPackings/6x8_B-C.txt">File</a></td><td>&#9675; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>6</td><td>9</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/6x9_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>6</td><td>10</td><td>0.27220315</td><td>0.27216553</td><td>hlc</td><td><a href="CurrentBestPackings/6x10_hlc.txt">File</a></td><td></td></tr>
 <tr><td>6</td><td>11</td><td>0.28867513</td><td>0.28867513</td><td>etf</td><td><a href="CurrentBestPackings/6x11_etf.txt">File</a></td><td>&#9675;</td></tr>
@@ -351,7 +380,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>6</td><td>47</td><td>0.44095855</td><td>0.42565792</td><td>AUTO</td><td><a href="CurrentBestPackings/6x47_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>48</td><td>0.44095855</td><td>0.42857143</td><td>rfd</td><td><a href="CurrentBestPackings/6x48_rfd.txt">File</a></td><td><a href="https://github.com/RyanFDing/math-bounds-2026">GitHub</a></td></tr>
 <tr><td>6</td><td>49</td><td>0.46252838</td><td>0.43133109</td><td>oai</td><td><a href="CurrentBestPackings/6x49_oai.txt">File</a></td><td></td></tr>
-<tr><td>7</td><td>9</td><td>0.19601846</td><td>0.19428362</td><td>JJ</td><td><a href="CurrentBestPackings/7x9_JJ.txt">File</a></td><td></td></tr>
+<tr><td>7</td><td>9</td><td>0.19601846</td><td>0.19428362</td><td>JJ</td><td><a href="CurrentBestPackings/7x9_JJ.txt">File</a></td><td>&#9671; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>7</td><td>10</td><td>0.22157245</td><td>0.21951220</td><td>hlc</td><td><a href="CurrentBestPackings/7x10_hlc.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>11</td><td>0.23931889</td><td>0.23904572</td><td>hlc</td><td><a href="CurrentBestPackings/7x11_hlc.txt">File</a></td><td></td></tr>
 <tr><td>7</td><td>12</td><td>0.25510428</td><td>0.25482360</td><td>hlc</td><td><a href="CurrentBestPackings/7x12_hlc.txt">File</a></td><td></td></tr>
@@ -401,7 +430,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>9</td><td>37</td><td>0.29397237</td><td>0.29397237</td><td>etf</td><td><a href="CurrentBestPackings/9x37_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>9</td><td>73</td><td>0.31426968</td><td>0.31426968</td><td>etf</td><td><a href="CurrentBestPackings/9x73_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>9</td><td>81</td><td>0.31622777</td><td>0.31622777</td><td>etf</td><td><a href="CurrentBestPackings/9x81_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>10</td><td>12</td><td>0.13896315</td><td>0.13896315</td><td>B-C</td><td><a href="CurrentBestPackings/10x12_B-C.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>10</td><td>12</td><td>0.13896315</td><td>0.13896315</td><td>B-C</td><td><a href="CurrentBestPackings/10x12_B-C.txt">File</a></td><td>&#9675; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>10</td><td>16</td><td>0.20000000</td><td>0.20000000</td><td>etf</td><td><a href="CurrentBestPackings/10x16_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>10</td><td>19</td><td>0.22360680</td><td>0.22360680</td><td>etf</td><td><a href="CurrentBestPackings/10x19_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>10</td><td>25</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/10x25_etf.txt">File</a></td><td>&#9675;</td></tr>
@@ -414,14 +443,14 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>12</td><td>45</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/12x45_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>12</td><td>144</td><td>0.27735010</td><td>0.27735010</td><td>etf</td><td><a href="CurrentBestPackings/12x144_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>13</td><td>169</td><td>0.26726124</td><td>0.26726124</td><td>etf</td><td><a href="CurrentBestPackings/13x169_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>14</td><td>16</td><td>0.10072316</td><td>0.10072316</td><td>B-C</td><td><a href="CurrentBestPackings/14x16_B-C.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>14</td><td>16</td><td>0.10072316</td><td>0.10072316</td><td>B-C</td><td><a href="CurrentBestPackings/14x16_B-C.txt">File</a></td><td>&#9675; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>14</td><td>196</td><td>0.25819889</td><td>0.25819889</td><td>etf</td><td><a href="CurrentBestPackings/14x196_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>15</td><td>18</td><td>0.11111111</td><td>0.11111111</td><td>B-C</td><td><a href="CurrentBestPackings/15x18_B-C.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>15</td><td>225</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/15x225_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>16</td><td>21</td><td>0.12500000</td><td>0.12500000</td><td>etf</td><td><a href="CurrentBestPackings/16x21_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>16</td><td>80</td><td>0.23460267</td><td>0.22501758</td><td>seng</td><td><a href="CurrentBestPackings/16x80_seng.txt">File</a></td><td></td></tr>
 <tr><td>16</td><td>256</td><td>0.24253563</td><td>0.24253563</td><td>etf</td><td><a href="CurrentBestPackings/16x256_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>18</td><td>20</td><td>0.07898736</td><td>0.07898736</td><td>B-C</td><td><a href="CurrentBestPackings/18x20_B-C.txt">File</a></td><td>&#9675;</td></tr>
+<tr><td>18</td><td>20</td><td>0.07898736</td><td>0.07898736</td><td>B-C</td><td><a href="CurrentBestPackings/18x20_B-C.txt">File</a></td><td>&#9675; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>18</td><td>324</td><td>0.22941573</td><td>0.22941573</td><td>etf</td><td><a href="CurrentBestPackings/18x324_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>19</td><td>361</td><td>0.22360680</td><td>0.22360680</td><td>etf</td><td><a href="CurrentBestPackings/19x361_etf.txt">File</a></td><td>&#9675;</td></tr>
     </tbody>
@@ -460,6 +489,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 [GPTIver] Chat GPT prompted by Joey Iverson: &ldquo;Computing Levenshtein bounds for complex line packings&rdquo; <a href="site/papers/complex-levenshtein.pdf">[PDF]</a></br>
 [Grassl] Markus Grassl and Andrew J. Scott: &ldquo;SIC-POVMs&rdquo; <a href="http://sicpovm.markus-grassl.de/">http://sicpovm.markus-grassl.de/</a></br>
 [KlRo04] Andreas Klappenecker and Martin R&ouml;tteler: &ldquo;Constructions of mutually unbiased bases.&rdquo; (2004) in <i>Finite fields and applications</i>, <i>Lecture Notes in Comput. Sci.</i> 2948, 137&ndash;144, Springer, Berlin. <a href="https://arxiv.org/abs/quant-ph/0309120">[arXiv]</a></br>
+[KM27] <a name="ref-KM27"></a>Claude Opus 5.6 and GPT-6.3 Astra, prompted by Emily J. King and Dustin G. Mixon. <a href="https://zenodo.org/records/25856088">Optimal coherence of <i>d</i> + 2 vectors in ℂ<sup><i>d</i></sup></a>. Zenodo, version 1 (2027).</br>
 [MMA26] zzzcy #308 and MinMax Arena. <a href="https://minmaxarena.com/en/proofs/complex-projective-packing-d3-n5">P61 five complex lines in three dimensions: the optimum is proved</a> (6 October 2026). AI-assisted proof submission.</br>
 [MeDa14a] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems via sequential smooth optimization on the Grassmannian manifold.&rdquo; <i>IEEE Trans. Signal Process.</i> 62(5), 1305&ndash;1318 (2014)</br>
 [MeDa14b] Ahmed Medra and Timothy N. Davidson: &ldquo;Flexible codebook design for limited feedback systems.&rdquo; <a href="http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html">http://www.ece.mcmaster.ca/~davidson/pubs/Flexible_codebook_design.html</a></br>

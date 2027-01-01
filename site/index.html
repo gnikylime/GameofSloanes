@@ -152,7 +152,37 @@
 </div>
 <p class="source">Original conjecture [JKM19]</p>
 <p><strong>◇ Proposed proof of optimality</strong> · 6 October 2026</p>
-<p>The AI-assisted proof submitted by zzzcy #308 to MinMax Arena [MMA26] gives a proposed minimum coherence of <span style="white-space:nowrap">(√13 − 1)/6</span>. MinMax Arena reports checking the lower-bound argument by hand and independently replaying its Bernstein certificate. A Lean formalization is welcome.</p>
+<p>The AI-assisted proof submitted by zzzcy #308 to MinMax Arena [MMA26] gives a proposed minimum coherence of <span style="white-space:nowrap">(√13 − 1)/6</span>. MinMax Arena reports checking the lower-bound argument by hand and independently replaying its Bernstein certificate. The same value is proposed in [KM27]. A Lean formalization is welcome.</p>
+</article>
+<article id="problem-d-plus-two">
+<h3><i>d</i> + 2 vectors in ℂ<sup><i>d</i></sup></h3>
+<p>Let θ(<i>d</i>) be the smallest coherence of <i>n</i> = <i>d</i> + 2 unit vectors in ℂ<sup><i>d</i></sup>. Theorems 1 and 2 of [KM27] give a value in every positive dimension except 8, 9, 11 and 12.</p>
+<p><strong>○ Verified in Lean.</strong> Write α = (1 + √3)/4. The Bukh–Cox bound θ(<i>d</i>) ≥ 1/(α<i>n</i> − 1) holds in every dimension, with equality exactly when <i>d</i> ≡ 2 (mod 4). In these dimensions Lean also verifies uniqueness up to unitary transformations, phases and permutations.</p>
+<p><strong>◇ Proposed optima in small dimensions.</strong> In addition to θ(1) = 1 and the verified cases <i>d</i> = 2, 6, the paper gives</p>
+<ul>
+<li>θ(3) = (√13 − 1)/6 and θ(4) = √(3/28),</li>
+<li>θ(5) = 0.2663568127… and θ(7) = 0.1960184552… (minimal polynomials on p. 47).</li>
+</ul>
+<p><strong>Dimensions <i>d</i> ≥ 13.</strong> Lean verifies the bounds 1/(α<i>n</i> − 1) ≤ θ(<i>d</i>) ≤ 1/(<i>L</i> − 1). The paper proposes equality at the upper end in the remaining residue classes. The value of <i>L</i> depends on <i>d</i> modulo 4.</p>
+<ul>
+<li>For <i>d</i> ≡ 0, <i>L</i> = (<i>n</i> + √(3<i>n</i>² − 8))/4.</li>
+<li>For <i>d</i> ≡ 2, <i>L</i> = α<i>n</i>.</li>
+<li>For odd <i>d</i>, take the largest real root of (<i>L</i> − <i>p</i>)²(<i>L</i> − 2<i>q</i>) = 3<i>pq</i>(<i>L</i> − <i>p</i> − <i>q</i>). If <i>d</i> ≡ 1, write <i>n</i> = 4<i>q</i> − 1 and set <i>p</i> = <i>q</i> − 1. If <i>d</i> ≡ 3, write <i>n</i> = 4<i>q</i> + 1 and set <i>p</i> = <i>q</i> + 1.</li>
+</ul>
+<p><strong>Four open dimensions.</strong> Table 1 of [KM27] reports the following strict bounds from computer-assisted arguments awaiting independent review.</p>
+<ul>
+<li>0.1718785987 &lt; θ(8) &lt; 0.1727886772</li>
+<li>0.1537078168 &lt; θ(9) &lt; 0.1541338774</li>
+<li>0.1270945499 &lt; θ(11) &lt; 0.1276382591</li>
+<li>0.1169527174 &lt; θ(12) &lt; 0.1172955851</li>
+</ul>
+<p><strong>Open problems</strong></p>
+<ol>
+<li>Determine the exact optimal coherence in dimensions 8, 9, 11 and 12.</li>
+<li>Find a simpler, human-digestible proof of the results in [KM27].</li>
+<li>Formalize the optimality proofs in Lean for <i>d</i> ≢ 2 (mod 4) wherever an optimum is claimed.</li>
+<li>Independently verify all 29 cases of Part VII, including the reductions and the computations.</li>
+</ol>
 </article>
 <article id="problem-5-85">
 <h3>85 lines in ℂ⁵</h3>
