@@ -335,7 +335,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>5</td><td>45</td><td>0.50000000</td><td>0.50000000</td><td>Lev</td><td><a href="CurrentBestPackings/5x45_Lev.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>5</td><td>46</td><td>0.52188522</td><td>0.50202841</td><td>jrr</td><td><a href="CurrentBestPackings/5x46_jrr.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>47</td><td>0.52899064</td><td>0.50395263</td><td>sol</td><td><a href="CurrentBestPackings/5x47_sol.txt">File</a></td><td></td></tr>
-<tr><td>5</td><td>48</td><td>0.53375737</td><td>0.50578054</td><td>ejkOp</td><td><a href="CurrentBestPackings/5x48_ejkOp.txt">File</a></td><td></td></tr>
+<tr><td>5</td><td>48</td><td>0.53375725</td><td>0.50578054</td><td>cldai</td><td><a href="CurrentBestPackings/5x48_cldai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>49</td><td>0.53930664</td><td>0.50751922</td><td>oai</td><td><a href="CurrentBestPackings/5x49_oai.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>50</td><td>0.54310545</td><td>0.50917508</td><td>JJK</td><td><a href="CurrentBestPackings/5x50_JJK.txt">File</a></td><td></td></tr>
 <tr><td>5</td><td>85</td><td>0.57735027</td><td>0.55455001</td><td>BGMPV</td><td><a href="CurrentBestPackings/5x85_BGMPV.txt">File</a></td><td>&#9651;[BGM+22]</td></tr>
@@ -449,7 +449,7 @@ $$a = \frac{\sqrt{13}+\sqrt{2+\sqrt{13}}-1}{3\sqrt{3}}, \quad b = \sqrt{\frac{1-
 <tr><td>15</td><td>18</td><td>0.11111111</td><td>0.11111111</td><td>B-C</td><td><a href="CurrentBestPackings/15x18_B-C.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>15</td><td>225</td><td>0.25000000</td><td>0.25000000</td><td>etf</td><td><a href="CurrentBestPackings/15x225_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>16</td><td>21</td><td>0.12500000</td><td>0.12500000</td><td>etf</td><td><a href="CurrentBestPackings/16x21_etf.txt">File</a></td><td>&#9675;</td></tr>
-<tr><td>16</td><td>80</td><td>0.23460267</td><td>0.22501758</td><td>seng</td><td><a href="CurrentBestPackings/16x80_seng.txt">File</a></td><td></td></tr>
+<tr><td>16</td><td>80</td><td>0.23459958</td><td>0.22501758</td><td>cldai</td><td><a href="CurrentBestPackings/16x80_cldai.txt">File</a></td><td></td></tr>
 <tr><td>16</td><td>256</td><td>0.24253563</td><td>0.24253563</td><td>etf</td><td><a href="CurrentBestPackings/16x256_etf.txt">File</a></td><td>&#9675;</td></tr>
 <tr><td>18</td><td>20</td><td>0.07898736</td><td>0.07898736</td><td>B-C</td><td><a href="CurrentBestPackings/18x20_B-C.txt">File</a></td><td>&#9675; <a href="#ref-KM27">[KM27]</a></td></tr>
 <tr><td>18</td><td>324</td><td>0.22941573</td><td>0.22941573</td><td>etf</td><td><a href="CurrentBestPackings/18x324_etf.txt">File</a></td><td>&#9675;</td></tr>
