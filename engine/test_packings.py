@@ -1,5 +1,8 @@
-import unittest, tempfile, sys
-from packings import *
+import csv, re, sys, tempfile, unittest
+from pathlib import Path
+
+import numpy as np
+from packings import STEP, audit, delete_best, evaluate, gram, improves, read
 
 class Tests(unittest.TestCase):
     def test_deletion(self):
@@ -69,18 +72,26 @@ class Tests(unittest.TestCase):
 def exhaustive(g):
     return min(np.delete(np.delete(g,k,0),k,1).max() for k in range(len(g)))
 
+BOUND = re.compile(r'<tr><td>(\d+)</td><td>(\d+)</td><td>[.0-9]+</td><td>([.0-9]+)</td>')
+
 if __name__=='__main__':
     if len(sys.argv)>1:
         root = Path(sys.argv.pop())
+        bounds = {(int(d),int(n)): float(b) for d,n,b in BOUND.findall((root/'README.md').read_text())}
         with tempfile.TemporaryDirectory() as td:
             report = Path(td)/'audit.csv'
             records = audit(root,report)
+            assert bounds.keys() == records.keys(), 'Every row needs a numeric lower bound'
             with report.open() as f:
                 for row in csv.DictReader(f):
                     x,_,err = read(root/"CurrentBestPackings"/row["file"],True)
+                    n,d = x.shape
                     assert err <= STEP, row
-                    assert next(evaluate(x,records))[-1] == "stop", row
+                    assert records[d,n] >= bounds[d,n]-STEP, f"{row['file']} is below its lower bound"
+                    smaller = records.get((d,n-1))
+                    assert smaller is None or not improves(smaller,float(row['best_deletion'])), \
+                        f"Deleting a vector from {row['file']} beats the {d}x{n-1} record"
                     g = gram(x)
                     assert row['match']=='True' and exhaustive(g)==float(row['best_deletion']),row
-        print(len(records),'published values and exhaustive deletion checks passed')
+        print(len(records),'published values, lower bounds and exhaustive deletion checks passed')
     unittest.main()
